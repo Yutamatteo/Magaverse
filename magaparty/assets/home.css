@@ -31,13 +31,14 @@ body.mp {
 /* ── Barra ── */
 .mp-bar {
   position: absolute; inset: 0 0 auto 0; z-index: 5;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 5px;
 }
-.mp-back { text-decoration: none; font-weight: 700; font-size: 15px; color: rgba(244,234,219,.8); }
-.mp-back::before { content: "‹ "; }
+/* Bersagli alti 44 px; il padding della barra scende da 16 a 5 px, così il testo resta dov'era */
+.mp-back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; font-size: 15px; color: rgba(244,234,219,.8); }
+.mp-back::before { content: "‹ "; white-space: pre; }
 .mp-back:hover { color: var(--mv-sabbia); }
-.mp-social { display: flex; gap: 16px; font-size: 15px; }
-.mp-social a { text-decoration: none; color: rgba(244,234,219,.8); }
+.mp-social { display: flex; gap: 8px; margin-right: -4px; font-size: 15px; }
+.mp-social a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; text-decoration: none; color: rgba(244,234,219,.8); }
 .mp-social a:hover { color: var(--teal); }
 
 /* ── Hero notturno ── */
