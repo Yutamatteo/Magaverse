@@ -40,6 +40,7 @@ body.mp {
 .mp-social { display: flex; gap: 8px; margin-right: -4px; font-size: 15px; }
 .mp-social a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; text-decoration: none; color: rgba(244,234,219,.8); }
 .mp-social a:hover { color: var(--teal); }
+.mp-back:focus-visible, .mp-social a:focus-visible { outline: 2px solid var(--mv-sabbia); outline-offset: 2px; border-radius: 4px; }
 
 /* ── Hero notturno ── */
 .mp-hero {
