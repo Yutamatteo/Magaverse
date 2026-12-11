@@ -247,3 +247,46 @@ body.gala {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140'%3E%3Cg fill='none' stroke='%23E9C77B' stroke-width='1' font-family='Bodoni Moda,Didot,Georgia,serif' font-size='46' letter-spacing='2'%3E%3Ctext x='8' y='54'%3E31.12%3C/text%3E%3Ctext x='128' y='124'%3E31.12%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 140px; opacity: .6; will-change: transform;
   }
 }
+
+/* ── La notte: orari e informazioni ── */
+.notte { margin: 0 0 22px; display: grid; gap: 0; max-width: 46ch; }
+.notte > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(233,199,123,.18); }
+.notte dt { font-family: var(--serif); font-style: italic; color: var(--oro); }
+.notte dd { margin: 0; color: var(--avorio); }
+.notte dd.presto { color: rgba(246,239,228,.6); font-style: italic; }
+@media (max-width: 420px) { .notte > div { grid-template-columns: 1fr; gap: 2px; } }
+.gala-bar-centro { text-decoration: none; }
+.gala-bar-centro:hover { color: var(--avorio); }
+
+/* ── Biglietti ── */
+.biglietti { max-width: 1100px; margin: 0 auto; padding: 30px clamp(18px, 4vw, 48px) 90px; scroll-margin-top: 70px; }
+.biglietti-intro { margin: 0 0 28px; color: rgba(246,239,228,.8); }
+.biglietti-griglia { display: grid; gap: 20px; }
+@media (min-width: 860px) { .biglietti-griglia { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+.biglietto { border: 1px solid rgba(233,199,123,.28); border-radius: 14px; padding: 24px clamp(18px, 3vw, 28px); background: rgba(142,11,22,.12); }
+.biglietto h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--oro); }
+.biglietto > p { margin: 0 0 18px; color: rgba(246,239,228,.86); }
+.gala-btn { min-height: 48px; }
+.gala-btn-spento { background: transparent; color: rgba(246,239,228,.7); box-shadow: inset 0 0 0 1px rgba(246,239,228,.3); cursor: default; }
+.gala-btn-spento:hover { transform: none; background: transparent; }
+button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.gala .gala-btn:focus-visible, .contanti input:focus-visible, .contanti select:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+
+.contanti { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.contanti .campo { display: grid; gap: 6px; }
+.contanti .campo:nth-child(-n+2) { grid-column: span 1; }
+.contanti .spunta, .contanti button, .contanti-errore, .contanti-nota { grid-column: 1 / -1; }
+@media (max-width: 420px) { .contanti { grid-template-columns: 1fr; } }
+.contanti label { font-size: 15px; color: rgba(246,239,228,.8); }
+.contanti input[type=text], .contanti input[type=date], .contanti select {
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(233,199,123,.35); background: #120a0b; color: var(--avorio);
+  font: inherit; font-size: 16px; color-scheme: dark;
+}
+.contanti .spunta { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+.contanti .spunta input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--rosso); flex: none; }
+.contanti-errore { margin: 0; color: #ff8f99; font-weight: 600; min-height: 0; }
+.contanti-errore:empty { display: none; }
+.contanti-nota { margin: 0; font-size: 14px; color: rgba(246,239,228,.6); }
+.contanti-diretto { margin: 18px 0 0; font-size: 15px; color: rgba(246,239,228,.8); }
+.contanti-diretto a { color: var(--oro); display: inline-block; padding: 10px 0; }
