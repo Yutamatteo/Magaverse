@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>MagaCard — accesso staff</title>
-<link rel="icon" type="image/jpeg" href="../../assets/img/logo_maga.jpg">
+<link rel="icon" type="image/png" href="/magaparty/assets/img/icone/maga-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" integrity="sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+" crossorigin="anonymous"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 <style>
   body { align-items: flex-start; }
   .mc-wrap { max-width: 480px; padding-top: 12px; }
@@ -99,6 +99,7 @@
   #vista-messaggi textarea:focus, #vista-messaggi input[type=text]:focus { outline:none; border-color: var(--mc-magenta); }
   #vista-messaggi .mc-hint-piccolo { color: var(--mc-muted); font-size:12px; line-height:1.5; margin:-4px 0 14px; }
 </style>
+<link rel="stylesheet" href="/assets/legale.css">
 </head>
 <body>
 <div class="mc-wrap">
@@ -239,6 +240,10 @@
     <div id="vista-contanti" class="hidden">
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-contanti" placeholder="Cerca per nome, cognome o telefono..." style="flex:1; margin-bottom:0;">
+        <select class="mc-select-evento mc-filtro-piccolo" id="filtro-serata-contanti" style="margin-bottom:0;" aria-label="Serata">
+          <option value="maga-gala-2026">Maga Gala 2026</option>
+          <option value="halloween-2026">Halloween 2026</option>
+        </select>
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-stato-contanti" style="margin-bottom:0;">
           <option value="tutti">Tutti</option>
           <option value="non_pagato">Non pagato</option>
@@ -1564,7 +1569,8 @@ Lì trovi anche la planimetria della villa, piano per piano.
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
     const { data, error } = await sb
       .from('pagamenti_contanti')
-      .select('id, nome, cognome, email, telefono, data_nascita, instagram, prezzo, stato, created_at')
+      .select('id, nome, cognome, email, telefono, data_nascita, instagram, prezzo, stato, serata, created_at')
+      .eq('serata', document.getElementById('filtro-serata-contanti').value)
       .order('created_at', { ascending: false });
     if (error) {
       lista.innerHTML = `<div class="mc-empty">Errore nel caricamento: ${esc(error.message)}</div>`;
@@ -1627,6 +1633,8 @@ Lì trovi anche la planimetria della villa, piano per piano.
 
   document.getElementById('search-contanti').addEventListener('input', applicaFiltroContanti);
   document.getElementById('filtro-stato-contanti').addEventListener('change', applicaFiltroContanti);
+  // la serata si filtra lato database: cambiandola si ricarica l'elenco
+  document.getElementById('filtro-serata-contanti').addEventListener('change', caricaContanti);
 
   document.getElementById('btn-esporta-excel-contanti').addEventListener('click', () => {
     const items = filtraContanti();
@@ -1648,7 +1656,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
     const ws = XLSX.utils.json_to_sheet(righe);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Contanti');
-    XLSX.writeFile(wb, `contanti-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    XLSX.writeFile(wb, `contanti-${document.getElementById('filtro-serata-contanti').value}-${new Date().toISOString().slice(0, 10)}.xlsx`);
   });
 
   // Salva solo il prezzo, senza toccare lo stato: utile per fissare/
@@ -2080,5 +2088,6 @@ Lì trovi anche la planimetria della villa, piano per piano.
     caricaRegistro();
   };
 </script>
+<footer class="mv-legale"><p>Nello Ocean Beach di Amoroso Aniello &amp; C. S.a.s. &middot; Via Mare Ionio 20, 84098 Pontecagnano Faiano (SA) &middot; P.IVA e Registro Imprese di Salerno 05971100655 &middot; REA SA-487584</p><p class="mv-legale-link"><a href="/privacy.html">Privacy</a><span aria-hidden="true">&middot;</span><a href="/cookie.html">Cookie</a></p></footer>
 </body>
 </html>
