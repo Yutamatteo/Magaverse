@@ -55,7 +55,7 @@ function emailGala(row: any, qrImageUrl: string) {
       pagamento in contanti con noi.
     </p>
     <p style="font-size:15px;line-height:1.6;margin:0 0 20px">
-      Prezzo e consegna li concordiamo su WhatsApp: se non ti abbiamo ancora scritto, scrivici tu.
+      Prezzo e pagamento li concordiamo su WhatsApp: se non ti abbiamo ancora scritto, scrivici tu.
     </p>
     <p style="margin:0 0 22px">
       <a href="${wa}" style="display:inline-block;background:#E0182B;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:999px">Scrivici su WhatsApp</a>
@@ -68,7 +68,7 @@ function emailGala(row: any, qrImageUrl: string) {
     </div>
 
     <p style="font-size:13px;color:#c9bcae;line-height:1.6;margin:20px 0 0">
-      Il QR vale per una sola persona e una sola volta: non condividerlo. Ingresso solo per maggiorenni, con documento.
+      Il QR vale per una sola persona e una sola volta: non condividerlo. Ingresso solo per maggiorenni.
       Biglietti ufficiali online solo su Posto Riservato.
     </p>
   </div>`;

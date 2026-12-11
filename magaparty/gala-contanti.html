@@ -33,6 +33,7 @@
 .spunta-riga label { font-size: 15px; line-height: 1.45; color: rgba(246,239,228,.86); }
 .contanti-privacy { grid-column: 1 / -1; margin: -4px 0 0 36px; font-size: 14px; }
 .contanti-privacy a { color: var(--oro); display: inline-block; padding: 8px 0; }
+.contanti[hidden] { display: none; }
 .fatto { display: none; }
 .fatto.si { display: block; }
 .fatto h2 { font-family: var(--serif) !important; font-weight: 500 !important; font-stretch: 100% !important; letter-spacing: .01em !important; font-size: 32px !important; color: var(--oro); margin: 0 0 12px; }
@@ -111,6 +112,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (btn.disabled) return; // invio già in corso
     var el = form.elements;
     var v = function (n) { return String(el[n].value || '').trim(); };
     if (!v('nome')) return sbaglio(el.nome, 'Scrivi il tuo nome.');
