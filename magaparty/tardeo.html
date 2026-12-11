@@ -540,7 +540,7 @@
         wrap.style.display = e.target.value === 'altro' ? 'block' : 'none';
     });
 
-    // Sostituisci con i valori del tuo progetto Supabase (stesso progetto di MagaCard/Marea/Battigia/Ultima Onda)
+    // Chiave pubblica (anon): la sicurezza dei dati è affidata alle policy RLS su Supabase
     const SUPABASE_URL = "https://dkzzmxsreaegjagqbdnh.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_1FjHMhqLPVCC50fguLVmyw_XNfbv_9Q";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
