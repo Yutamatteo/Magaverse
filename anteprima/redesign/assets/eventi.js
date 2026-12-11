@@ -9,5 +9,5 @@ window.MAGAVERSE_EVENTI = [
     testo: "14 costumi in gara, 460 voti: guarda com'è andata." },
   { nome: "Maga Gala", data: "2026-12-31", quando: "Giovedì 31.12 · dalle 23",
     url: "/anteprima/redesign/magaparty/magagala.html",
-    testo: "Il Capodanno di Magaparty: dalle 23, open bar fino alle 5." }
+    testo: "Il Capodanno di Magaparty nella villa di Halloween: dalle 23, open bar fino alle 5." }
 ];
