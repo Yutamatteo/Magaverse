@@ -20,7 +20,7 @@ for f in files:
     os.makedirs(os.path.dirname(d),exist_ok=True)
     if f.endswith(('.html','.css','.js','.webmanifest')):
         t=open(s,encoding='utf-8').read()
-        t=re.sub(r'''(["'(])/(assets|magaparty|magacard|oceanbeach|index\.html|favicon|site\.webmanifest)''', lambda m: m.group(1)+P+'/'+m.group(2), t)
+        t=re.sub(r'''(["'(])/(assets|magaparty|magacard|oceanbeach|index\.html|privacy\.html|cookie\.html|favicon|site\.webmanifest)''', lambda m: m.group(1)+P+'/'+m.group(2), t)
         t=re.sub(r'''href="/"''', f'href="{P}/"', t)
         if f.endswith('.webmanifest'):  # l'app installata dall'anteprima deve aprire l'anteprima, non il sito vero
             t=re.sub(r'("start_url"\s*:\s*)"/"', lambda m: m.group(1)+f'"{P}/"', t)
