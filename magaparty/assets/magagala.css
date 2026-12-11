@@ -274,7 +274,6 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 
 .contanti { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
 .contanti .campo { display: grid; gap: 6px; }
-.contanti .spunta, .contanti button, .contanti-errore, .contanti-nota { grid-column: 1 / -1; }
 @media (max-width: 420px) { .contanti { grid-template-columns: 1fr; } }
 .contanti label { font-size: 15px; color: rgba(246,239,228,.8); }
 .contanti input[type=text], .contanti input[type=date], .contanti select {
@@ -282,10 +281,11 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
   border: 1px solid rgba(233,199,123,.35); background: #120a0b; color: var(--avorio);
   font: inherit; font-size: 16px; color-scheme: dark;
 }
-.contanti .spunta { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
-.contanti .spunta input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--rosso); flex: none; }
 .contanti-errore { margin: 0; color: #ff8f99; font-weight: 600; min-height: 0; }
 .contanti-errore:empty { display: none; }
 .contanti-nota { margin: 0; font-size: 14px; color: rgba(246,239,228,.6); }
 .contanti-diretto { margin: 18px 0 0; font-size: 15px; color: rgba(246,239,228,.8); }
 .contanti-diretto a { color: var(--oro); display: inline-block; padding: 10px 0; }
+.contanti button, .contanti-errore, .contanti-nota { grid-column: 1 / -1; }
+/* link della barra con area toccabile più alta, senza spostare il testo */
+.gala-back, .gala-bar-ig, a.gala-bar-centro { display: inline-block; padding: 10px 0; margin: -10px 0; }
