@@ -50,7 +50,7 @@ function emailGala(row: any, qrImageUrl: string) {
     <h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;margin:0 0 18px;color:#F6EFE4">Il tuo QR d'ingresso</h1>
 
     <p style="font-size:15px;line-height:1.6;margin:0 0 14px">
-      Ciao <strong>${esc(row.nome)}</strong>, abbiamo ricevuto la tua richiesta per il Maga Gala, giovedì 31 dicembre dalle 23 in Via Maiori 1, Magazzeno (la villa di Halloween in Villa).
+      Ciao <strong>${esc(row.nome)}</strong>, abbiamo ricevuto la tua richiesta per il Maga Gala, giovedì 31 dicembre dalle 23 in Via Maiori 1, Magazzeno.
       Ecco il QR da mostrare all'ingresso: <strong>non è ancora attivo</strong>. Lo attiviamo appena completi il
       pagamento in contanti con noi.
     </p>
