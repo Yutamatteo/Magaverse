@@ -67,7 +67,22 @@
   var R = radice();
   var LINK = '<a href="' + R + 'cookie.html">Informativa cookie</a> · <a href="' + R + 'privacy.html">Privacy</a>';
 
-  function chiudiBanner() { if (banner) { banner.remove(); banner = null; } }
+  // Finché il banner è aperto, la pagina ha in fondo uno spazio alto quanto lui: la riga legale resta leggibile.
+  // L'altezza si misura quando il banner compare e quando cambia (ResizeObserver), mai durante lo scroll.
+  var osservaBanner = null;
+  function riservaSpazio() {
+    var root = document.documentElement;
+    root.classList.add('mvcc-banner-aperto');
+    if (!window.ResizeObserver) { root.style.setProperty('--mvcc-h', banner.offsetHeight + 'px'); return; }
+    osservaBanner = new ResizeObserver(function () { if (banner) root.style.setProperty('--mvcc-h', banner.offsetHeight + 'px'); });
+    osservaBanner.observe(banner);
+  }
+  function chiudiBanner() {
+    if (osservaBanner) { osservaBanner.disconnect(); osservaBanner = null; }
+    document.documentElement.classList.remove('mvcc-banner-aperto');
+    document.documentElement.style.removeProperty('--mvcc-h');
+    if (banner) { banner.remove(); banner = null; }
+  }
   function scegli(m) { chiudiBanner(); chiudiDialogo(true); salva(m); }
 
   function mostraBanner() {
@@ -88,6 +103,7 @@
       else if (a === 'pers') mostraPreferenze();
     });
     document.body.appendChild(banner);
+    riservaSpazio();
   }
 
   function focusabili() { return Array.prototype.slice.call(dialogo.querySelectorAll('button, a[href], input')).filter(function (x) { return !x.disabled; }); }
