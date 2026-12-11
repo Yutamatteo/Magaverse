@@ -69,7 +69,7 @@
   }
 })();
 
-/* conto alla rovescia del Gala (solo la data di Capodanno: il resto è ancora segreto).
+/* conto alla rovescia del Gala (fino alla mezzanotte del 31.12).
    Un aggiornamento al secondo; le cifre ruotano solo quando il Gala è sullo schermo. */
 (function () {
   var c = document.querySelector('[data-conto]');

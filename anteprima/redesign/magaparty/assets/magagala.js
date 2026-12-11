@@ -175,39 +175,3 @@
     }).observe(tela);
   }
 })();
-
-/* Biglietti in contanti: il modulo prepara un messaggio WhatsApp, il sito non salva nulla */
-(function () {
-  'use strict';
-  var form = document.querySelector('[data-contanti]');
-  if (!form) return;
-  var NUMERO = '393927710510';
-  var FESTA = new Date(2026, 11, 31);
-  var errore = form.querySelector('[data-errore]');
-  function eta(nascita) {
-    var d = new Date(nascita + 'T00:00:00');
-    if (isNaN(d.getTime())) return -1;
-    var a = FESTA.getFullYear() - d.getFullYear();
-    var m = FESTA.getMonth() - d.getMonth();
-    if (m < 0 || (m === 0 && FESTA.getDate() < d.getDate())) a--;
-    return a;
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (n) { var el = form.elements[n]; return el ? String(el.value).trim() : ''; };
-    var nome = v('nome'), cognome = v('cognome'), nascita = v('nascita'), quanti = v('quanti') || '1';
-    var msg = '';
-    if (!nome || !cognome) msg = 'Scrivi nome e cognome.';
-    else if (!nascita) msg = 'Inserisci la data di nascita.';
-    else if (eta(nascita) < 18 || eta(nascita) > 110) msg = 'Il Maga Gala è solo per maggiorenni: devi avere 18 anni compiuti il 31 dicembre.';
-    else if (!form.elements.maggiorenne.checked) msg = 'Spunta la casella per continuare.';
-    errore.textContent = msg;
-    if (msg) return;
-    var p = nascita.split('-');
-    var testo = 'Ciao! Vorrei ' + (quanti === '1' ? '1 biglietto' : quanti + ' biglietti') +
-      ' per il Maga Gala del 31.12, pagando in contanti.\n' +
-      'Nome: ' + nome + ' ' + cognome + '\n' +
-      'Data di nascita: ' + p[2] + '/' + p[1] + '/' + p[0];
-    window.location.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(testo);
-  });
-})();
