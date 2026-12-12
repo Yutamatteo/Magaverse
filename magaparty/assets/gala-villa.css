@@ -152,3 +152,4 @@ body.gv {
 .gv-top-sipario a { color: rgba(246,239,228,.85); }
 .gv-brindisi { margin: 22px auto 0; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 2.2vw, 21px); color: rgba(246,239,228,.86); text-wrap: balance; }
 .gv .conto { flex-wrap: nowrap; gap: clamp(10px, 3.5vw, 44px); } .gv .conto > div { min-width: 0; } .gv .conto span { font-size: clamp(34px, 9vw, 76px); }
+.gv #saltafila .release { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }

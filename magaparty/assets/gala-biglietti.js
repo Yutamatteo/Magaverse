@@ -153,4 +153,38 @@
       });
     });
   }
+  /* saltafila: QR Magaverse via email, attivato dallo staff dopo il pagamento */
+  var fs = document.getElementById('form-saltafila');
+  if (fs) {
+    var es = document.getElementById('s-errore');
+    var bs = document.getElementById('s-invia');
+    var ets = bs.textContent;
+    var ms = preparaModulo(fs, es);
+    fs.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (bs.disabled) return;
+      if (!ms.base()) return;
+      if (!ms.v('nascita')) return ms.sbaglio(ms.el.nascita, 'Inserisci la data di nascita.');
+      var anni = eta(ms.v('nascita'));
+      if (anni < 18 || anni > 110) return ms.sbaglio(ms.el.nascita, 'Il Maga Gala è solo per maggiorenni: devi avere 18 anni compiuti il 31 dicembre.');
+      if (!ms.el.accetta_termini.checked) return ms.sbaglio(ms.el.accetta_termini, 'Spunta la casella per inviare la richiesta.');
+      ms.sbaglio(null, '');
+      bs.disabled = true; bs.textContent = 'Invio…';
+      chiama('rpc/richiedi_saltafila', {
+        p_nome: ms.v('nome'), p_cognome: ms.v('cognome'), p_email: ms.v('email'), p_telefono: ms.v('telefono'),
+        p_nascita: ms.v('nascita'), p_instagram: ms.v('instagram'), p_termini: true
+      }).then(function (r) {
+        bs.disabled = false; bs.textContent = ets;
+        r = r || {};
+        if (r.errore === 'troppi') return ms.sbaglio(null, 'Abbiamo già le tue richieste di oggi: controlla la tua email.');
+        if (r.errore === 'eta') return ms.sbaglio(ms.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
+        if (r.errore) return ms.sbaglio(null, 'Controlla i dati e riprova.');
+        document.getElementById('s-intro').hidden = true;
+        mostra(fs, document.getElementById('s-esito'));
+      }, function () {
+        bs.disabled = false; bs.textContent = ets;
+        ms.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+      });
+    });
+  }
 })();
