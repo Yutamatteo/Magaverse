@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<script>/* ANTEPRIMA: blocca le scritture verso Supabase */(function(){var f=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(/supabase\.co/.test(s)&&o&&o.method&&o.method!=='GET'){console.warn('Anteprima: invio bloccato',s);return Promise.reject(new Error('Anteprima: invio disattivato'))}return f.apply(this,arguments)}})();</script>
+<script>/* ANTEPRIMA: blocca le scritture verso Supabase */(function(){var f=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(/supabase\.co/.test(s)&&!/\/rest\/v1\/(rpc\/(gala_verifica_community|richiedi_saltafila|gala_richiesta_alloggi)|pagamenti_contanti)(\?|$)/.test(s)&&o&&o.method&&o.method!=='GET'){console.warn('Anteprima: invio bloccato',s);return Promise.reject(new Error('Anteprima: invio disattivato'))}return f.apply(this,arguments)}})();</script>
 <style>@view-transition{navigation:auto}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,7 +46,7 @@
 <script src="/anteprima/redesign/assets/consenso.js" defer></script>
 <link rel="stylesheet" href="/anteprima/redesign/assets/legale.css">
 </head>
-<body class="gala gv"><div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99999;background:#FFC23D;color:#0E1224;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:.92">Anteprima · i form non inviano dati</div>
+<body class="gala gv"><div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99999;background:#FFC23D;color:#0E1224;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:.92">Anteprima · i moduli del Gala inviano dati veri</div>
 <a class="skip" href="#biglietti">Vai ai biglietti</a>
 
 
