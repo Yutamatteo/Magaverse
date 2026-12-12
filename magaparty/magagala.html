@@ -47,12 +47,41 @@
 <body class="gala gv">
 <a class="skip" href="#biglietti">Vai ai biglietti</a>
 
-<div class="gv-top">
-    <a href="index.html">‹ Magaparty</a>
-    <a href="https://www.instagram.com/_magaparty">Instagram</a>
-</div>
 
-<nav class="gv-nav" aria-label="Sezioni della pagina">
+<main>
+    <!-- Il sipario: chiuso all'arrivo, si apre un poco, scorrendo si apre del tutto -->
+    <section class="sipario" id="info" data-sipario aria-labelledby="gala-titolo">
+        <div class="sipario-fermo">
+            <div class="gv-top gv-top-sipario">
+                <a href="index.html">‹ Magaparty</a>
+                <a href="https://www.instagram.com/_magaparty">Instagram</a>
+            </div>
+            <canvas class="polvere" data-polvere aria-hidden="true"></canvas>
+            <div class="sipario-luce" aria-hidden="true"></div>
+            <div class="sipario-faro" data-faro aria-hidden="true"><div class="sipario-faro-trama"></div></div>
+
+            <div class="gala-titolo-box">
+                <p class="gala-sopra">Magaparty presenta</p>
+                <h1 id="gala-titolo" class="gala-titolo">
+                    <span class="gala-maga">Maga</span>
+                    <span class="gala-gala">Gala</span>
+                </h1>
+                <p class="gala-sotto">Capodanno · 31.12 · dalle 23</p>
+            </div>
+
+            <div class="telo telo-sx" aria-hidden="true"></div>
+            <div class="telo telo-dx" aria-hidden="true"></div>
+            <div class="mantovana" aria-hidden="true"></div>
+
+            <p class="sipario-data" aria-hidden="true">31.12 · Maga Gala · Capodanno</p>
+
+            <a class="gala-btn sipario-biglietti" href="#biglietti">Prendi il biglietto</a>
+
+            <p class="sipario-indizio" aria-hidden="true">Scorri per aprire il sipario</p>
+        </div>
+    </section>
+
+    <nav class="gv-nav" aria-label="Sezioni della pagina">
     <div class="gv-nav-in">
         <a href="#info" class="gv-pill" data-nav="info">Info</a>
         <a href="#la-notte" class="gv-pill" data-nav="la-notte">La notte</a>
@@ -62,21 +91,6 @@
     </div>
 </nav>
 
-<main>
-    <section class="gv-hero" id="info" aria-labelledby="gala-titolo">
-        <canvas class="polvere" data-polvere aria-hidden="true"></canvas>
-        <div class="gv-bolle" aria-hidden="true"><span style="left:8%;--d:14px;animation-delay:0s"></span><span style="left:19%;--d:-10px;animation-delay:1.3s"></span><span style="left:31%;--d:16px;animation-delay:2.6s"></span><span style="left:46%;--d:-14px;animation-delay:.7s"></span><span style="left:58%;--d:12px;animation-delay:3.4s"></span><span style="left:70%;--d:-12px;animation-delay:1.9s"></span><span style="left:82%;--d:10px;animation-delay:4.2s"></span><span style="left:93%;--d:-8px;animation-delay:2.9s"></span></div>
-        <div class="gv-hero-in">
-            <span class="gv-occhiello">Magaparty presenta</span>
-            <h1 id="gala-titolo" class="gv-titolo"><span class="gv-maga">Maga</span> <span class="gv-gala">Gala</span></h1>
-            <p class="gv-sotto">Giovedì 31 dicembre, dalle 23 · Via Maiori 1, Magazzeno</p>
-            <div class="gv-hero-cta">
-                <a class="gala-btn" href="#biglietti">Prendi il biglietto</a>
-                <a class="gala-btn gala-btn-vuoto" href="#planimetria">Esplora la villa</a>
-            </div>
-            <span class="gv-scorri">Scorri<span class="gv-linea"></span></span>
-        </div>
-    </section>
 
     <section class="gv-conto-fascia" aria-labelledby="mezzanotte-titolo">
         <div class="gv-conto-carta" data-reveal>

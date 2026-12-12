@@ -146,3 +146,7 @@ body.gv {
 @media (prefers-reduced-motion: reduce) {
   .gv-piano, .gv-scheda, .gv-pin { transition: none; }
 }
+
+/* il sipario resta la prima schermata: i due link in alto ci stanno sopra, il menu a pillole arriva dopo */
+.gv-top-sipario { position: absolute; top: 0; left: 0; right: 0; z-index: 8; }
+.gv-top-sipario a { color: rgba(246,239,228,.85); }
