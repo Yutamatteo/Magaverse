@@ -88,6 +88,7 @@
         <a href="#la-notte" class="gv-pill" data-nav="la-notte">La notte</a>
         <a href="#planimetria" class="gv-pill" data-nav="planimetria">Planimetria</a>
         <a href="#biglietti" class="gv-pill" data-nav="biglietti">Biglietti</a>
+        <a href="#saltafila" class="gv-pill" data-nav="saltafila">Saltafila</a>
         <a href="#dormire" class="gv-pill" data-nav="dormire">Dove dormire</a>
     </div>
 </nav>
@@ -342,6 +343,35 @@
                 <span class="gala-btn gala-btn-spento" id="c-esito-spento" hidden></span>
                 <p class="contanti-nota" id="c-esito-nota"></p>
                 <button type="button" class="gala-btn gala-btn-vuoto" id="c-riprova" hidden>Riprova con altri dati</button>
+            </div>
+        </article>
+    </section>
+
+    <section class="biglietti alloggi" id="saltafila" aria-labelledby="saltafila-titolo">
+        <span class="gv-label">Saltafila</span>
+        <h2 id="saltafila-titolo" class="gala-h2" data-rise>Al bar, senza fila</h2>
+        <ul class="release" aria-label="Prezzi del saltafila">
+            <li class="release-community"><span>In prevendita</span><b>20 €</b></li>
+            <li><span>Durante la serata</span><b>30 €</b></li>
+        </ul>
+        <article class="biglietto" aria-labelledby="s-titolo">
+            <h3 id="s-titolo">Prendilo adesso</h3>
+            <p id="s-intro">Una fila dedicata al bar per tutta la notte. Compila i tuoi dati: ti mandiamo via email il QR Magaverse. Ti contattiamo per il pagamento e, appena lo riceviamo, lo attiviamo.</p>
+            <form class="contanti" id="form-saltafila" novalidate>
+                <div class="campo"><label for="s-nome">Nome</label><input type="text" id="s-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="s-cognome">Cognome</label><input type="text" id="s-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo campo-largo"><label for="s-email">Email (qui arriva il QR)</label><input type="email" id="s-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="s-telefono">Telefono</label><input type="tel" id="s-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="s-nascita">Data di nascita</label><input type="date" id="s-nascita" name="nascita" required></div>
+                <div class="campo campo-largo"><label for="s-instagram">Instagram (facoltativo)</label><input type="text" id="s-instagram" name="instagram" placeholder="@nomeutente" autocomplete="off"></div>
+                <div class="spunta-riga"><input type="checkbox" id="s-termini" name="accetta_termini" required><label for="s-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per gestire il saltafila del Maga Gala.</label></div>
+                <p class="contanti-privacy"><a href="/anteprima/redesign/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="s-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="s-invia">Richiedi il saltafila</button>
+            </form>
+            <div class="esito" id="s-esito" tabindex="-1" hidden>
+                <h4>Richiesta inviata</h4>
+                <p>Controlla la tua email, anche nello spam: trovi il QR Magaverse. Non è ancora attivo: ti contattiamo per il pagamento e, appena lo riceviamo, lo attiviamo.</p>
             </div>
         </article>
     </section>
