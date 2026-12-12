@@ -28,7 +28,7 @@
 .cap-link { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .cap-btn {
   display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-  padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px;
+  padding: 12px 20px; min-height: 44px; border-radius: 999px; font-weight: 700; font-size: 15px;
   transition: transform .3s cubic-bezier(.19,1,.22,1), background-color .2s;
 }
 .cap-btn:hover { transform: translateY(-2px); }

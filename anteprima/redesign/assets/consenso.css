@@ -49,7 +49,7 @@ html.mvcc-banner-aperto body { padding-bottom: calc(var(--mvcc-h, 0px) + 16px) !
 .mvcc-aperto body { overflow: hidden; }
 .mvcc-foot {
   background: none; border: 0; padding: 8px 4px; margin: 0; font: inherit; color: inherit; opacity: .85;
-  text-decoration: underline; cursor: pointer; min-height: 32px;
+  text-decoration: underline; cursor: pointer; min-height: 44px; /* bersaglio di tocco */
 }
 .mvcc-footriga { text-align: center; padding: 14px 10px 22px; font: 13px system-ui, sans-serif; background: #0E1224; color: #F4EADB; }
 @media (min-width: 700px) { .mvcc-banner { left: 16px; right: auto; bottom: 16px; } .mvcc-ov { align-items: center; } }

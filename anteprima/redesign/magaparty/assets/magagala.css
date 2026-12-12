@@ -130,6 +130,17 @@ body.gala {
   background: rgba(7,4,5,.82); box-shadow: 0 0 0 1px rgba(233,199,123,.35);
   opacity: calc(1 - (var(--apri) - .22) * 4);
 }
+/* Azione sopra la piega: resta visibile (e raggiungibile) per tutta la scena, sotto la targhetta della data,
+   fuori dall'area che il banner cookie copre in basso sul telefono. */
+.sipario-biglietti {
+  position: absolute; z-index: 7; left: 50%; translate: -50% 0; white-space: nowrap;
+  top: calc(clamp(70px, 12vh, 120px) + 18px + 52px);
+}
+/* Schermi larghi in orizzontale: in alto il pulsante coprirebbe "Magaparty presenta" (titolo più in alto);
+   va in basso a destra, sopra "Scorri per aprire il sipario" e dal lato opposto al banner cookie (in basso a sinistra). */
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  .sipario-biglietti { top: auto; bottom: 72px; left: auto; right: 24px; translate: none; }
+}
 .sipario-indizio {
   position: absolute; z-index: 6; bottom: 28px; left: 0; right: 0; margin: 0; text-align: center;
   font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--oro);

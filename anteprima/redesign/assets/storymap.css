@@ -127,6 +127,7 @@
   font-family:inherit; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; padding:9px 15px;
   border-radius:999px; border:1px solid var(--sm-line); background:var(--sm-surface); color:var(--sm-muted);
   cursor:pointer; transition:all .2s ease; text-decoration:none; display:inline-flex; align-items:center;
+  min-height:44px; /* bersaglio di tocco */
 }
 .sm-pill.is-active{ background:var(--sm-accent); color:#20120A; border-color:var(--sm-accent); }
 
