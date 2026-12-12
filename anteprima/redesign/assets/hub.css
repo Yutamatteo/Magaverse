@@ -269,6 +269,9 @@ body.hub {
 .hub-footer p { margin: 0; }
 .hub-footer nav { display: flex; gap: 18px; }
 .hub-footer a { text-decoration: none; }
+/* area toccabile di 44 px per i link social, senza cambiare l'aspetto */
+.hub-footer nav a { position: relative; }
+.hub-footer nav a::after { content: ""; position: absolute; inset: -11px -4px; }
 .hub-footer a:hover { color: var(--mv-sabbia); }
 
 @media (max-width: 480px) {
