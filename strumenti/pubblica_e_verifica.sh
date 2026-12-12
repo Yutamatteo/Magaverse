@@ -32,14 +32,16 @@ fi
 SECCO=0; [ "${MV_PROVA_SECCO:-}" = "1" ] && SECCO=1
 # stampa l'hash online; se curl fallisce (rete, 404) non stampa nulla e restituisce 1
 hash_online() {
-  local C; C=$(curl -sf -m 20 "$ONLINE/$PAG?x=$RANDOM") || return 1
-  printf '%s' "$C" | tr -d '\015' | sha256sum | cut -d' ' -f1
+  # su file temporaneo: $(...) toglierebbe i newline finali e l'hash non coinciderebbe mai con quello locale
+  local T; T=$(mktemp) || return 1
+  curl -sf -m 20 -o "$T" "$ONLINE/$PAG?x=$RANDOM" || { rm -f "$T"; return 1; }
+  tr -d '\015' < "$T" | sha256sum | cut -d' ' -f1; rm -f "$T"
 }
 # solo pagina: hash online PRIMA di pubblicare, per accorgersi se il controllo finale non prova nulla
 HO_PRIMA=""
 if [ -n "$PAG" ] && [ -z "$TESTO" ]; then
   if HO_PRIMA=$(hash_online); then :; else
-    HO_PRIMA=""; echo "ERRORE: impossibile leggere $ONLINE/$PAG (curl fallito: rete o pagina non ancora online)"
+    HO_PRIMA=""; echo "AVVISO: impossibile leggere $ONLINE/$PAG (curl fallito: rete o pagina non ancora online)"
     [ "$SECCO" = "1" ] && { echo "prova a secco: nessuna pubblicazione"; exit 1; }
   fi
 fi
