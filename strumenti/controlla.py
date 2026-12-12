@@ -88,8 +88,8 @@ async def main(pagine, foto, solo_tel, veloce):
                 errs = []
                 pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:120]))
                 pg.on("console", lambda m, errs=errs: errs.append(m.text[:120]) if m.type == "error" else None)
-                await pg.goto(f"{BASE or f'http://localhost:{PORTA}'}/{pag}", wait_until="networkidle")
-                await pg.wait_for_timeout(800)
+                await pg.goto(f"{BASE or f'http://localhost:{PORTA}'}/{pag}", wait_until="load")
+                await pg.wait_for_timeout(800)  # dopo il load: script e immagini tardive (networkidle andava in timeout con WebGL e connessioni aperte)
                 sw = await pg.evaluate("[document.documentElement.scrollWidth, innerWidth]")
                 largo = sw[0] > sw[1]
                 # Serate passate: niente inviti a iscriversi né prezzi visibili in #prezzi/#form.
