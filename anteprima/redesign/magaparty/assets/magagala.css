@@ -152,8 +152,49 @@ body.gala {
   @keyframes gala-indizio { 50% { transform: translateY(6px); } }
   .mv-js:not(.mv-fallback) .gala-titolo-box { animation: gala-entra 1.6s cubic-bezier(.19,1,.22,1) .4s both; }
   @keyframes gala-entra { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
-  .gala-gala { animation: gala-luce 3.5s ease-in-out infinite alternate; }
-  @keyframes gala-luce { to { text-shadow: 0 0 52px rgba(224,24,43,.8), 0 0 3px rgba(255,140,140,.8); } }
+  /* il bagliore rosso pulsa con l'opacità di un alone dietro il titolo, non con l'ombra del testo
+     (animare text-shadow ridisegnava il titolo gigante a ogni fotogramma) */
+  .gala-titolo::before {
+    content: ""; position: absolute; inset: 20% 5% 0 15%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(224,24,43,.38), transparent);
+    opacity: .2; will-change: opacity; animation: gala-alone 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes gala-alone { to { opacity: 1; } }
+}
+
+/* Apertura del sipario legata allo scroll, in CSS: transform e opacity sul compositore, senza
+   JavaScript a ogni fotogramma. Valori = quelli di --apri da .22 (socchiuso) a 1 (aperto).
+   Dove animation-timeline non c'è (Firefox, Safari vecchi) resta il calcolo di magagala.js. */
+.gala-titolo-box { will-change: transform; }
+.sipario-luce { will-change: opacity; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mv-js .sipario { view-timeline: --sipario block; }
+    .mv-js .telo-sx, .mv-js .telo-dx {
+      animation: sip-telo linear both, sip-arrivo 1.3s cubic-bezier(.3,.7,.2,1) .35s both;
+      animation-timeline: --sipario, auto;
+      animation-range: contain 0% contain 100%, normal;
+    }
+    @keyframes sip-telo { from { transform: scaleX(.8108); } to { transform: scaleX(.14); } }
+    @keyframes sip-arrivo { from { scale: 1.2333 1; } to { scale: 1 1; } }
+    .mv-js:not(.mv-fallback) .gala-titolo-box {
+      animation: gala-entra 1.6s cubic-bezier(.19,1,.22,1) .4s both, sip-titolo linear both;
+      animation-timeline: auto, --sipario;
+      animation-range: normal, contain 0% contain 100%;
+    }
+    .mv-js.mv-fallback .gala-titolo-box { animation: sip-titolo linear both; animation-timeline: --sipario; animation-range: contain 0% contain 100%; }
+    @keyframes sip-titolo { from { transform: scale(.9264); } to { transform: scale(1.02); } }
+    .mv-js .sipario-luce { animation: sip-luce linear both; animation-timeline: --sipario; animation-range: contain 0% contain 100%; }
+    @keyframes sip-luce { from { opacity: .571; } to { opacity: 1; } }
+    .mv-js .sipario-data { animation: sip-data linear both; animation-timeline: --sipario; animation-range: contain 0% contain 100%; }
+    @keyframes sip-data { 0% { opacity: 1; } 32% { opacity: 0; } 100% { opacity: 0; } }
+    .mv-js .sipario-indizio {
+      animation: gala-indizio 2.4s ease-in-out infinite, sip-indizio linear both;
+      animation-timeline: auto, --sipario;
+      animation-range: normal, contain 0% contain 100%;
+    }
+    @keyframes sip-indizio { 0% { opacity: .34; } 15% { opacity: 0; } 100% { opacity: 0; } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .mv-js .sipario { height: auto; }

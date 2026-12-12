@@ -76,7 +76,9 @@
 
   /* ---------- sipario guidato dallo scroll ---------- */
   var sipario = document.querySelector('[data-sipario]');
-  if (sipario && !riduci) {
+  /* dove c'è animation-timeline il sipario lo apre il CSS (magagala.css), senza JavaScript durante lo scroll */
+  var sipCss = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (sipario && !riduci && !sipCss) {
     var corrente = 0.22, obiettivo = 0.22, raf = 0;
     var leggi = function () {
       var r = sipario.getBoundingClientRect();
@@ -128,7 +130,7 @@
   var ctx = tela.getContext('2d');
   var granelli = [], W = 0, H = 0, scala = 1;
   function misura() {
-    scala = Math.min(window.devicePixelRatio || 1, 2);
+    scala = Math.min(window.devicePixelRatio || 1, 1.5);
     W = tela.clientWidth; H = tela.clientHeight;
     tela.width = Math.round(W * scala); tela.height = Math.round(H * scala);
     ctx.setTransform(scala, 0, 0, scala, 0, 0);
