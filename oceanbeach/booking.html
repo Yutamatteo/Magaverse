@@ -8,7 +8,9 @@
     <title>Prenota · Nello Ocean Beach</title>
 <link rel="canonical" href="https://www.magaverse.it/oceanbeach/booking.html">
 <meta property="og:url" content="https://www.magaverse.it/oceanbeach/booking.html">
-    <meta name="description" content="Scrivici su WhatsApp: compila il modulo e ti rispondiamo. Il lido riapre la prossima estate." />
+    <!-- Fuori stagione: pagina fuori da Google. A GIUGNO: togliere questo noindex, rimettere la pagina nella sitemap e riattivare il modulo (vedi commento sulla sezione del modulo). -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="Il lido riapre la prossima estate. Per informazioni scrivici su WhatsApp." />
     <meta property="og:title" content="Prenota · Nello Ocean Beach" />
     <meta property="og:image" content="https://www.magaverse.it/assets/img/nello-sunset.jpg" />
         <link rel="preload" href="/oceanbeach/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -84,7 +86,7 @@
     <div class="container">
         <span class="kicker">Prenotazione</span>
         <h1 class="h2" data-rise>Scrivici: ti rispondiamo su WhatsApp.</h1>
-        <p class="lead">Compila il modulo: il messaggio viene precompilato e inviato al nostro WhatsApp Business. Niente attese, niente email perse.</p>
+        <p class="lead">Il lido riapre la prossima estate. Per informazioni scrivici su WhatsApp.</p>
     </div>
     <div class="ob-onde" aria-hidden="true"></div>
 </section>
@@ -96,7 +98,8 @@
     </div>
 </aside>
 
-<section class="reveal" style="padding-top:8px;">
+<!-- Modulo di prenotazione nascosto fuori stagione (resta nel codice). A giugno: togliere display:none e hidden dalla section. -->
+<section class="reveal" style="padding-top:8px;display:none" hidden>
     <div class="container">
         <div class="contact-grid">
             <form id="booking-form" class="form-card" style="grid-column: 1;" novalidate>
