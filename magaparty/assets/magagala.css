@@ -306,3 +306,8 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 .release li { border: 1px solid rgba(233,199,123,.35); border-radius: 12px; padding: 14px 12px; text-align: center; }
 .release span { display: block; font-size: 15px; color: rgba(246,239,228,.8); }
 .release b { display: block; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--oro); }
+
+/* Telefono con banner cookie aperto: il salto a #biglietti atterra sulle due carte (online e contanti)
+   e non sul titolo, così "Richiedi il biglietto in contanti" resta sopra il banner fisso.
+   Chiuso il banner, torna il margine normale. I prezzi restano subito sopra. */
+@media (max-width: 600px) { html.mvcc-banner-aperto .biglietti { scroll-margin-top: -200px; } }
