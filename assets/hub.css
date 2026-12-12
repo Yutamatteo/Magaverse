@@ -349,7 +349,7 @@ body.hub {
 @font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 500; font-display: swap; src: url('/magaparty/assets/fonts/bodoni-moda-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Pinyon Script'; font-style: normal; font-weight: 400; font-display: swap; src: url('/magaparty/assets/fonts/pinyon-script-latin-400-normal.woff2') format('woff2'); }
 .hub-gala {
-  position: relative; overflow: hidden; isolation: isolate;
+  position: relative; overflow: hidden; overflow: clip; isolation: isolate; /* clip: non diventa contenitore di scroll, così view() segue la pagina */
   min-height: 100vh; min-height: 100svh;
   display: grid; place-items: center; text-align: center;
   padding: calc(clamp(60px, 11vh, 110px) + 46px) clamp(18px, 5vw, 56px) 56px;
@@ -405,6 +405,17 @@ body.hub {
   .mv-js .hg-conto { animation-delay: 1.15s; }
   .mv-js .hg-link { animation-delay: 1.25s; }
   @keyframes hg-sale { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  /* il blocco sta sotto il tramonto: dove si può, il sipario si apre seguendo lo scroll (sul compositore) */
+  @supports (animation-timeline: view()) {
+    .mv-js .hub-gala { view-timeline: --hg block; }
+    .mv-js .hg-telo { animation: hg-apri linear both; animation-timeline: --hg; animation-range: entry 0% cover 50%; }
+    .mv-js .hg-nome { animation: hg-nome linear both; animation-timeline: --hg; animation-range: entry 15% entry 75%; }
+    .mv-js .hg-quando, .mv-js .hg-frase, .mv-js .hg-conto, .mv-js .hg-link { animation: hg-sale linear both; animation-timeline: --hg; animation-delay: 0s; }
+    .mv-js .hg-quando { animation-range: entry 10% entry 60%; }
+    .mv-js .hg-frase { animation-range: entry 25% entry 75%; }
+    .mv-js .hg-conto { animation-range: entry 35% entry 85%; }
+    .mv-js .hg-link { animation-range: entry 40% entry 90%; }
+  }
 }
 @media (max-width: 600px) {
   .hg-nome b { font-size: 19vw; }
