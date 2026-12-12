@@ -107,7 +107,7 @@
       testo.textContent = 'Non ti troviamo tra chi è già venuto a una festa Magaparty.';
       link.textContent = prezzo ? 'Clicca qui per il biglietto a ' + prezzo + ' €' : 'Clicca qui per il biglietto';
       spento.textContent = (prezzo ? 'Biglietto a ' + prezzo + ' €' : 'Biglietto') + ' · link in arrivo';
-      nota.innerHTML = 'Sei già venuto ma non ti troviamo? Riprova con l\'email o il numero usati allora, oppure <a href="https://www.instagram.com/_magaparty">scrivici su Instagram</a>.';
+      nota.innerHTML = 'Sei già venuto ma non ti troviamo? Riprova con la stessa email e lo stesso numero usati allora, oppure <a href="https://www.instagram.com/_magaparty">scrivici su Instagram</a>.';
     }
     link.hidden = !buono;
     spento.hidden = buono;

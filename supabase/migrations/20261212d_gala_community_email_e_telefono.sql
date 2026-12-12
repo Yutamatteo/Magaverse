@@ -1,0 +1,8 @@
+-- Applicata il 12/12/2026 (migrazione "gala_community_email_e_telefono"), su indicazione di Matteo.
+-- Verifica community:
+-- 1) se la scheda in archivio ha email e telefono, devono coincidere tutti e due;
+-- 2) se ne ha uno solo, quello deve coincidere e serve la prova del nove:
+--    nome e cognome uguali (lista clienti: il nome completo contiene nome e cognome scritti),
+--    oppure stesso Instagram.
+-- Le schede con solo il nome (lista clienti senza email né telefono) non si possono verificare.
+-- Testo completo di mv_norm_txt e gala_verifica_community: cronologia migrazioni del progetto Supabase.
