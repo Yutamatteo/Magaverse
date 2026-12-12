@@ -81,15 +81,15 @@ body.gv {
 .gv-legenda .pt.stage { background: var(--oro); box-shadow: 0 0 0 3px rgba(233,199,123,.25); }
 .gv-legenda .pt.info { background: var(--avorio); opacity: .75; }
 
-.gv-mappa { display: grid; grid-template-areas: "pila"; max-width: 1180px; margin: 0 auto; padding: 20px 20px 70px; }
+.gv-mappa { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "pila"; max-width: 1180px; margin: 0 auto; padding: 20px 20px 70px; }
 .gv-racconto { grid-area: pila; padding-top: min(74vw, 460px); position: relative; z-index: 1; }
 .gv-palco-col { grid-area: pila; position: sticky; top: 64px; align-self: start; z-index: 3; padding-top: 8px; background: var(--gv-ink); }
 @media (min-width: 900px) {
-  .gv-mappa { grid-template-columns: 1fr 1.05fr; grid-template-areas: "racconto palco"; gap: 56px; }
+  .gv-mappa { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "racconto palco"; gap: 56px; }
   .gv-racconto { grid-area: racconto; padding-top: 0; }
   .gv-palco-col { grid-area: palco; top: 84px; background: none; }
 }
-.gv-livelli { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.gv-livelli { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
 .gv-livello { min-height: 44px; padding: 8px 12px; white-space: nowrap; border-radius: 999px; border: 1px solid var(--gv-linea); background: var(--gv-sup); color: var(--gv-tenue); font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .25s, color .25s; }
 .gv-livello.is-active { background: var(--oro); border-color: var(--oro); color: #2A1206; }
 .gv-palco { position: relative; aspect-ratio: 10 / 7; overflow: hidden; border-radius: 18px; border: 1px solid var(--gv-linea);
@@ -148,5 +148,7 @@ body.gv {
 }
 
 /* il sipario resta la prima schermata: i due link in alto ci stanno sopra, il menu a pillole arriva dopo */
-.gv-top-sipario { position: absolute; top: 0; left: 0; right: 0; z-index: 8; }
+.gv-top-sipario { position: absolute; top: 0; left: 0; right: 0; z-index: 8; justify-self: stretch; align-self: start; width: auto; max-width: none; padding-inline: clamp(20px, 4vw, 56px); }
 .gv-top-sipario a { color: rgba(246,239,228,.85); }
+.gv-brindisi { margin: 22px auto 0; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 2.2vw, 21px); color: rgba(246,239,228,.86); text-wrap: balance; }
+.gv .conto { flex-wrap: nowrap; gap: clamp(10px, 3.5vw, 44px); } .gv .conto > div { min-width: 0; } .gv .conto span { font-size: clamp(34px, 9vw, 76px); }

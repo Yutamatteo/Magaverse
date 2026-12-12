@@ -187,3 +187,8 @@ body.mp {
 .mp-gala-segno b { font-family: 'Bodoni Moda', serif; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #F6EFE4; font-size: clamp(40px, 5vw, 58px); }
 .mp-gala-segno i { font-family: 'Pinyon Script', cursive; font-style: normal; color: #E0182B; font-size: clamp(56px, 7vw, 80px); margin: -.15em 0 0 .6em; text-shadow: 0 0 24px rgba(224,24,43,.55); }
 .mp-evento-gala .mp-cta { color: #fff; }
+.mp-social .mp-gala { color: #E9C77B; font-weight: 600; white-space: nowrap; }
+@media (max-width: 400px) { .mp-social { gap: 2px; font-size: 14px; } .mp-back { font-size: 14px; } }
+/* telefoni stretti: TikTok resta nei social in fondo alla pagina, in alto c'è posto per il Maga Gala */
+@media (max-width: 385px) { .mp-social .mp-tiktok { display: none; } }
+@media (max-width: 340px) { .mp-bar { gap: 6px; } .mp-social a { padding-inline: 2px; } }
