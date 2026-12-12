@@ -14,7 +14,10 @@ html.mvcc-banner-aperto body { padding-bottom: calc(var(--mvcc-h, 0px) + 16px) !
   color: #F4EADB; font-size: 26px; line-height: 1; cursor: pointer; border-radius: 10px;
 }
 .mvcc-banner a, .mvcc-dlg a { color: #FFC23D; text-decoration: underline; }
-.mvcc-l { font-size: 12px; }
+.mvcc-l { font-size: 12px; margin-bottom: 14px !important; }
+/* Link legali: area toccabile di 44 px di altezza (padding compensato dal margine negativo: il testo non si sposta).
+   I pulsanti sotto vengono dopo nel DOM, quindi nelle zone sovrapposte vincono loro. */
+.mvcc-banner .mvcc-l a { display: inline-block; padding: 13px 6px; margin: -13px -6px; }
 .mvcc-b { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 /* Rifiuta e Accetta sono identici: stessa classe, nessuna differenza di colore, misura o peso */
 .mvcc-btn {
