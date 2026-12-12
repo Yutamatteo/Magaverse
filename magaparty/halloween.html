@@ -133,6 +133,9 @@ img{max-width:100%;}
 
 .hw-pin{ position:absolute; transform:translate(-50%,-50%); width:16px; height:16px; border-radius:50%; border:none; padding:0; cursor:pointer; background:var(--gold); opacity:0.85; transition:transform .25s ease, box-shadow .25s ease; }
 .hw-pin:hover{transform:translate(-50%,-50%) scale(1.2);}
+/* area toccabile di 44 px attorno al pallino, senza cambiarne l'aspetto */
+.hw-pin::after{ content:""; position:absolute; inset:-14px; border-radius:50%; }
+.hw-pin.pin--camera::after, .hw-pin.pin--stage::after{ inset:-12px; }
 .hw-pin.pin--camera{width:20px; height:20px;}
 .hw-pin.pin--camera.is-available{background:var(--moss); box-shadow:0 0 0 6px var(--moss-soft); animation:pinPulse 2.2s ease-in-out infinite;}
 .hw-pin.pin--camera.is-occupied{background:#5B5468; opacity:0.9;}
@@ -164,7 +167,7 @@ img{max-width:100%;}
 .closing{padding-block:70px 90px; text-align:center; border-top:1px solid var(--line);}
 .closing h2{font-size:clamp(1.5rem,3vw,2rem); font-weight:600;}
 .closing p{color:var(--muted); max-width:44ch; margin:16px auto 26px; font-size:14px; line-height:1.7;}
-.ghost-btn, .ghost-link{ display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; padding:13px 24px; border-radius:999px; border:1px solid var(--gold); color:var(--gold); background:transparent; cursor:pointer; transition:all .2s; text-decoration:none; }
+.ghost-btn, .ghost-link{ min-height:44px; display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; padding:13px 24px; border-radius:999px; border:1px solid var(--gold); color:var(--gold); background:transparent; cursor:pointer; transition:all .2s; text-decoration:none; }
 .ghost-btn:hover, .ghost-link:hover{background:var(--ember-soft); color:var(--ember); border-color:var(--ember);}
 .foot-note{margin-top:34px; font-size:12px; letter-spacing:0.08em; color:var(--muted); opacity:0.55;}
 
