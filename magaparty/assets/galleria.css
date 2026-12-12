@@ -66,7 +66,7 @@ body > .gal-visore { position: fixed !important; inset: 0 !important; width: 100
 .gal-telegram p { margin: 0; max-width: 52ch; font-size: 15px; line-height: 1.55; color: rgba(244, 234, 219, .72); }
 .gal-telegram a {
   display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
-  padding: 14px 22px; border-radius: 999px; background: #2AABEE; color: #fff;
+  padding: 14px 22px; min-height: 44px; border-radius: 999px; background: #2AABEE; color: #fff;
   font: 700 15px/1 'Archivo', system-ui, sans-serif; text-decoration: none;
   transition: transform .2s ease, background-color .2s ease;
 }
