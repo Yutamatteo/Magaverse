@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="/anteprima/redesign/assets/hub.css" />
     <script src="/anteprima/redesign/assets/golfo.js" defer></script>
     <script src="/anteprima/redesign/assets/motion.js" defer></script>
+    <script src="/anteprima/redesign/assets/hub-gala.js" defer></script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Magaverse","url":"https://www.magaverse.it/",
      "sameAs":["https://www.instagram.com/_magaparty","https://tiktok.com/@_magaparty"],
@@ -54,6 +55,25 @@
     </header>
 
     <main>
+        <!-- Maga Gala: il sipario del prossimo appuntamento, come nella home di Magaparty -->
+        <section class="hub-gala" aria-labelledby="hub-gala-titolo">
+            <div class="hg-luce" aria-hidden="true"></div>
+            <canvas class="hg-polvere" data-hg-polvere aria-hidden="true"></canvas>
+            <div class="hg-telo hg-telo-sx" aria-hidden="true"></div>
+            <div class="hg-telo hg-telo-dx" aria-hidden="true"></div>
+            <div class="hg-mantovana" aria-hidden="true"></div>
+            <div class="hg-testo">
+                <p class="hg-quando"><span>Prossimo appuntamento</span><span>Giovedì 31.12 · dalle 23</span></p>
+                <h2 id="hub-gala-titolo" class="hg-nome"><b>Maga</b><i>Gala</i></h2>
+                <p class="hg-frase">Il Capodanno di Magaparty: giovedì 31.12 opening alle 23 in Via Maiori 1, Magazzeno, open bar fino alle 5. A mezzanotte fuochi d'artificio e brindisi offerto. Biglietti online a breve.</p>
+                <p class="hg-conto" data-hg-conto="2027-01-01T00:00:00+01:00" aria-live="off"><b data-u="g">--</b> giorni <b data-u="h">--</b> ore <b data-u="m">--</b> minuti a mezzanotte</p>
+                <div class="hg-link">
+                    <a class="hg-btn" href="/anteprima/redesign/magaparty/magagala.html">Biglietti e dettagli</a>
+                    <a class="hg-btn hg-btn-vuoto" href="https://www.instagram.com/_magaparty">Avvisami su Instagram</a>
+                </div>
+            </div>
+        </section>
+
         <!-- La scena: scorrendo, il sole scende e arriva la notte -->
         <section class="golfo" data-golfo-scroll aria-label="Dal tramonto a notte fonda">
             <div class="golfo-fermo" data-golfo-radice>
@@ -121,12 +141,6 @@
                     <span class="mondo-cta">MagaCard · in arrivo</span>
                 </div>
             </a>
-        </section>
-        <section class="prossimo" aria-labelledby="prossimo-titolo">
-            <p class="prossimo-quando">Prossimo appuntamento · Capodanno</p>
-            <h2 id="prossimo-titolo" class="prossimo-nome"><b>Maga</b><i>Gala</i> <span>31.12</span></h2>
-            <p class="prossimo-frase">Il Capodanno di Magaparty: giovedì 31.12 opening alle 23 in Via Maiori 1, Magazzeno, open bar fino alle 5. A mezzanotte fuochi d'artificio e brindisi offerto. Biglietti online a breve.</p>
-            <a class="mondo-cta prossimo-cta" href="/anteprima/redesign/magaparty/magagala.html">Scopri il Maga Gala del 31.12</a>
         </section>
     </main>
 
