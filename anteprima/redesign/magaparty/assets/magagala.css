@@ -302,7 +302,37 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 .gala-back, .gala-bar-ig, a.gala-bar-centro { display: inline-block; padding: 10px 0; margin: -10px 0; }
 
 /* prezzi delle tre release */
-.release { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+.release { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+@media (max-width: 560px) { .release { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .release li { border: 1px solid rgba(233,199,123,.35); border-radius: 12px; padding: 14px 12px; text-align: center; }
 .release span { display: block; font-size: 15px; color: rgba(246,239,228,.8); }
 .release b { display: block; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--oro); }
+
+/* community in chiaro, release censurate */
+.release-community { border-color: var(--oro) !important; background: rgba(233,199,123,.08); }
+.release .censura { color: transparent; text-shadow: none; position: relative; user-select: none; }
+.release .censura::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: .62em; translate: 0 -50%; background: rgba(246,239,228,.82); border-radius: 2px; }
+.biglietti .biglietto { max-width: 760px; }
+
+/* moduli della pagina (community e alloggi) */
+.contanti input[type=email], .contanti input[type=tel], .contanti textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(233,199,123,.35); background: #120a0b; color: var(--avorio);
+  font: inherit; font-size: 16px; color-scheme: dark;
+}
+.contanti textarea { resize: vertical; }
+.contanti textarea:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.contanti .campo-largo { grid-column: 1 / -1; }
+.contanti [aria-invalid=true] { border-color: #ff8f99; }
+.spunta-riga { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; }
+.spunta-riga input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--rosso); flex: none; }
+.spunta-riga label { font-size: 15px; line-height: 1.45; color: rgba(246,239,228,.86); }
+.contanti-privacy { grid-column: 1 / -1; margin: -4px 0 0 36px; font-size: 14px; }
+.contanti-privacy a { color: var(--oro); display: inline-block; padding: 8px 0; }
+.contanti[hidden], .esito[hidden], .esito [hidden] { display: none !important; }
+.esito h4 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--oro); }
+.esito p { margin: 0 0 16px; color: rgba(246,239,228,.86); }
+.esito .contanti-nota { margin-top: 16px; }
+.esito .contanti-nota a { color: var(--oro); }
+.alloggi { padding-top: 0; }
+.in-prep { display: inline-block; margin-right: 8px; padding: 2px 10px; border: 1px solid rgba(233,199,123,.6); border-radius: 999px; font-size: 13px; color: var(--oro); vertical-align: 1px; }

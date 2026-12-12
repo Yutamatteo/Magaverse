@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#070405">
     <title>Maga Gala · Capodanno 31.12 · Magaparty</title>
 <meta property="og:url" content="https://www.magaverse.it/anteprima/redesign/magaparty/magagala.html">
-    <meta name="description" content="Maga Gala, il Capodanno di Magaparty: giovedì 31.12 dalle 23 in Via Maiori 1 a Magazzeno, open bar fino alle 5. Biglietti da 45 €: in contanti già aperti, online su Posto Riservato a breve.">
+    <meta name="description" content="Maga Gala, il Capodanno di Magaparty: giovedì 31.12 dalle 23 in Via Maiori 1 a Magazzeno, open bar fino alle 5. Biglietti da 45 € per la community, online su Posto Riservato.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="it_IT">
     <meta property="og:title" content="Maga Gala · Capodanno 31.12 · Magaparty">
@@ -26,7 +26,7 @@
      "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
      "location":{"@type":"Place","name":"Via Maiori 1, Magazzeno","address":{"@type":"PostalAddress","streetAddress":"Via Maiori 1","addressLocality":"Magazzeno","addressRegion":"SA","addressCountry":"IT"}},
      "image":"https://www.magaverse.it/magaparty/assets/img/og-magagala.jpg",
-     "offers":{"@type":"AggregateOffer","lowPrice":"45","highPrice":"55","priceCurrency":"EUR","offerCount":"3","url":"https://www.magaverse.it/magaparty/magagala.html"},
+     "offers":{"@type":"AggregateOffer","lowPrice":"45","priceCurrency":"EUR","url":"https://www.magaverse.it/magaparty/magagala.html"},
      "organizer":{"@type":"Organization","name":"Magaparty","url":"https://www.magaverse.it/magaparty/"},
      "url":"https://www.magaverse.it/magaparty/magagala.html"}
     </script>
@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="assets/magagala.css">
     <script src="/anteprima/redesign/assets/motion.js" defer></script>
     <script src="assets/magagala.js" defer></script>
+    <script src="assets/gala-biglietti.js" defer></script>
 <script src="/anteprima/redesign/assets/consenso.js" defer></script>
 <link rel="stylesheet" href="/anteprima/redesign/assets/legale.css">
 </head>
@@ -101,7 +102,7 @@
                 <div><dt>Open bar</dt><dd>Dalle 23 alle 5</dd></div>
                 <div><dt>Fino a quando</dt><dd>La musica si ferma quando in pista non resta più nessuno</dd></div>
                 <div><dt>Line-up</dt><dd class="presto">In arrivo</dd></div>
-                <div><dt>Biglietti</dt><dd>1ª release 45 € · 2ª release 50 € · 3ª release 55 €</dd></div>
+                <div><dt>Biglietti</dt><dd>45 € per la community, per gli altri a release</dd></div>
                 <div><dt>Ingresso</dt><dd>Solo maggiorenni</dd></div>
             </dl>
             <p data-reveal>Le novità le diciamo prima su Instagram e Telegram.</p>
@@ -122,28 +123,62 @@
 
     <section class="biglietti" id="biglietti" aria-labelledby="biglietti-titolo">
         <h2 id="biglietti-titolo" class="gala-h2" data-rise>Biglietti</h2>
-        <p class="biglietti-intro">I prezzi, poi due modi per entrare.</p>
+        <p class="biglietti-intro">Il prezzo più basso è per la community: chi è già venuto a una festa Magaparty.</p>
         <ul class="release" aria-label="Prezzi dei biglietti">
-            <li><span>1ª release</span><b>45 €</b></li>
-            <li><span>2ª release</span><b>50 €</b></li>
-            <li><span>3ª release</span><b>55 €</b></li>
+            <li class="release-community"><span>Community</span><b>45 €</b></li>
+            <li><span>1ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
+            <li><span>2ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
+            <li><span>3ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
         </ul>
-        <div class="biglietti-griglia">
-            <article class="biglietto" aria-labelledby="b-online">
-                <h3 id="b-online">Online</h3>
-                <p>I biglietti ufficiali si comprano su Posto Riservato.</p>
-                <!-- Quando arriva il link: al posto di questo span metti
-                     <a class="gala-btn" href="LINK">Compra su Posto Riservato</a> -->
-                <span class="gala-btn gala-btn-spento" data-posto-riservato>Link in arrivo</span>
-            </article>
 
-            <article class="biglietto" aria-labelledby="b-contanti">
-                <h3 id="b-contanti">In contanti</h3>
-                <p>Compili un modulo e ricevi via email il QR d'ingresso. Prezzo e pagamento li concordiamo su WhatsApp: quando hai pagato, il QR si attiva.</p>
-                <a class="gala-btn" href="gala-contanti.html">Richiedi il biglietto in contanti</a>
-                <p class="contanti-diretto">Preferisci scrivere tu? <a href="https://wa.me/393927710510">Scrivici su WhatsApp</a> al +39&nbsp;392&nbsp;771&nbsp;0510</p>
-            </article>
-        </div>
+        <article class="biglietto" aria-labelledby="b-community">
+            <h3 id="b-community">Biglietto community</h3>
+            <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti apriamo il link per comprarlo su Posto Riservato a 45&nbsp;€.</p>
+            <form class="contanti" id="form-community" novalidate>
+                <div class="campo"><label for="c-nome">Nome</label><input type="text" id="c-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="c-cognome">Cognome</label><input type="text" id="c-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo campo-largo"><label for="c-email">Email</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="c-telefono">Telefono</label><input type="tel" id="c-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="c-nascita">Data di nascita</label><input type="date" id="c-nascita" name="nascita" required></div>
+                <div class="campo campo-largo"><label for="c-instagram">Instagram (facoltativo)</label><input type="text" id="c-instagram" name="instagram" placeholder="@nomeutente" autocomplete="off"></div>
+                <p class="contanti-nota">Usa l'email o il numero con cui sei venuto alle altre feste.</p>
+                <div class="spunta-riga"><input type="checkbox" id="c-termini" name="accetta_termini" required><label for="c-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per verificare la mia partecipazione alle feste Magaparty e gestire il biglietto.</label></div>
+                <p class="contanti-privacy"><a href="/anteprima/redesign/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="c-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="c-invia">Verifica e sblocca il biglietto</button>
+            </form>
+            <div class="esito" id="c-esito" tabindex="-1" hidden>
+                <h4 id="c-esito-titolo"></h4>
+                <p id="c-esito-testo"></p>
+                <a class="gala-btn" id="c-esito-link" href="#" rel="noopener" target="_blank" hidden></a>
+                <span class="gala-btn gala-btn-spento" id="c-esito-spento" hidden></span>
+                <p class="contanti-nota" id="c-esito-nota"></p>
+                <button type="button" class="gala-btn gala-btn-vuoto" id="c-riprova" hidden>Riprova con altri dati</button>
+            </div>
+        </article>
+    </section>
+
+    <section class="biglietti alloggi" id="dormire" aria-labelledby="dormire-titolo">
+        <h2 id="dormire-titolo" class="gala-h2" data-rise>Dove dormire</h2>
+        <p class="biglietti-intro"><span class="in-prep">In preparazione</span> Stiamo preparando le soluzioni per dormire dopo la festa. Lascia i tuoi dati: ti ricontattiamo con tutte le informazioni appena sono pronte.</p>
+        <article class="biglietto" aria-label="Richiesta informazioni sugli alloggi">
+            <form class="contanti" id="form-alloggi" novalidate>
+                <div class="campo"><label for="a-nome">Nome</label><input type="text" id="a-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="a-cognome">Cognome</label><input type="text" id="a-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo"><label for="a-email">Email</label><input type="email" id="a-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="a-telefono">Telefono</label><input type="tel" id="a-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="a-persone">Quante persone</label><select id="a-persone" name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="10">più di 8</option></select></div>
+                <div class="campo campo-largo"><label for="a-note">Note (facoltativo)</label><textarea id="a-note" name="note" rows="3" maxlength="600" placeholder="Per esempio: camera doppia, arriviamo il 31 pomeriggio"></textarea></div>
+                <div class="spunta-riga"><input type="checkbox" id="a-termini" name="accetta_termini" required><label for="a-termini">Accetto che i miei dati vengano usati per ricontattarmi sugli alloggi del Maga Gala.</label></div>
+                <p class="contanti-privacy"><a href="/anteprima/redesign/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="a-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="a-invia">Ricontattatemi</button>
+            </form>
+            <div class="esito" id="a-esito" tabindex="-1" hidden>
+                <h4>Richiesta ricevuta</h4>
+                <p>Ti ricontattiamo appena le soluzioni per dormire sono pronte.</p>
+            </div>
+        </article>
     </section>
 </main>
 
