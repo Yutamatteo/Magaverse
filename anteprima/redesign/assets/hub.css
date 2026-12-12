@@ -278,6 +278,14 @@ body.hub {
   .hub-nav a { padding: 7px 10px; font-size: 14px; }
   .hub-logo { font-size: 19px; }
 }
+/* telefono: con quattro sezioni (Maga Gala, Feste, Lido, MagaCard) il logo resta solo il sole,
+   il nome si legge già nel titolo della pagina; area toccabile 44 x 44 */
+@media (max-width: 520px) {
+  .hub-nav { gap: 3px; }
+  .hub-nav a { white-space: nowrap; padding: 7px 9px; font-size: 13.5px; }
+  .hub-logo-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hub-logo { min-width: 44px; min-height: 44px; justify-content: center; }
+}
 
 /* ── Schermi bassi (telefono in orizzontale): la scena resta, il testo si stringe ── */
 @media (max-height: 520px) and (orientation: landscape) {
