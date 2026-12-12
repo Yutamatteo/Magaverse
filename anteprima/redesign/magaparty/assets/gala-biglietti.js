@@ -3,18 +3,20 @@
    link di Posto Riservato e prezzi delle release non stanno in questa pagina. */
 (function () {
   'use strict';
-  var URL_SB = 'https://dkzzmxsreaegjagqbdnh.supabase.co/rest/v1/';
+  /* stessa libreria ufficiale (e stessa chiave pubblica) del modulo dei contanti, che funziona da Halloween:
+     una fetch scritta a mano mandava la chiave nel formato sbagliato e il server rifiutava la chiamata */
+  var URL = 'https://dkzzmxsreaegjagqbdnh.supabase.co';
   var CHIAVE = 'sb_publishable_1FjHMhqLPVCC50fguLVmyw_XNfbv_9Q';
+  var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(URL, CHIAVE) : null;
   var FESTA = new Date(2026, 11, 31);
 
-  function chiama(percorso, corpo, minimo) {
-    var h = { 'apikey': CHIAVE, 'Authorization': 'Bearer ' + CHIAVE, 'Content-Type': 'application/json' };
-    if (minimo) h.Prefer = 'return=minimal';
-    return fetch(URL_SB + percorso, { method: 'POST', headers: h, body: JSON.stringify(corpo) })
-      .then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return minimo ? null : r.json();
-      });
+  function chiama(percorso, corpo) {
+    if (!sb) return Promise.reject(new Error('supabase non caricato'));
+    var nome = percorso.replace(/^rpc\//, '');
+    return sb.rpc(nome, corpo).then(function (res) {
+      if (res.error) throw res.error;
+      return res.data;
+    });
   }
 
   function eta(nascita) {
@@ -77,6 +79,7 @@
         if (r.errore === 'troppi') return m.sbaglio(null, 'Troppi tentativi con questo numero: riprova tra un\'ora.');
         if (r.errore === 'eta') return m.sbaglio(m.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
         if (r.errore) return m.sbaglio(null, 'Controlla i dati e riprova.');
+        if (typeof r.community !== 'boolean') return m.sbaglio(null, 'Verifica non riuscita: riprova tra poco.');
         esitoCommunity(r);
       }, function () {
         bc.disabled = false; bc.textContent = etc;
@@ -146,6 +149,7 @@
         r = r || {};
         if (r.errore === 'troppi') return a.sbaglio(null, 'Abbiamo già le tue richieste di oggi: ti ricontattiamo noi.');
         if (r.errore) return a.sbaglio(null, 'Controlla i dati e riprova.');
+        if (r.ok !== true) return a.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
         mostra(fa, document.getElementById('a-esito'));
       }, function () {
         ba.disabled = false; ba.textContent = eta2;
@@ -179,6 +183,7 @@
         if (r.errore === 'troppi') return ms.sbaglio(null, 'Abbiamo già le tue richieste di oggi: controlla la tua email.');
         if (r.errore === 'eta') return ms.sbaglio(ms.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
         if (r.errore) return ms.sbaglio(null, 'Controlla i dati e riprova.');
+        if (r.ok !== true) return ms.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
         document.getElementById('s-intro').hidden = true;
         mostra(fs, document.getElementById('s-esito'));
       }, function () {
