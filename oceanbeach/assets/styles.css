@@ -89,6 +89,10 @@ h1, h2, h3, h4, .serif { font-family: 'Playfair Display', Georgia, serif; letter
     transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--fg); }
+/* area toccabile di 44 px (voci alte 37, link 'Magaverse' alto 18) senza cambiare l'aspetto */
+.nav-links a, .nav-back { position: relative; }
+.nav-links a::after { content: ""; position: absolute; inset: -4px 0; }
+.nav-back::after { content: ""; position: absolute; inset: -13px -4px; }
 .nav-links a.active { color: var(--primary); font-weight: 500; }
 
 .nav-right { display: none; align-items: center; gap: 12px; }
