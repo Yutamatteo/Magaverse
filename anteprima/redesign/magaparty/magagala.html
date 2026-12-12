@@ -37,65 +37,64 @@
     <link rel="stylesheet" href="/anteprima/redesign/assets/transizioni.css">
     <link rel="stylesheet" href="/anteprima/redesign/assets/motion.css">
     <link rel="stylesheet" href="assets/magagala.css">
+    <link rel="stylesheet" href="assets/gala-villa.css">
     <script src="/anteprima/redesign/assets/motion.js" defer></script>
     <script src="assets/magagala.js" defer></script>
     <script src="assets/gala-biglietti.js" defer></script>
+    <script src="assets/gala-villa.js" defer></script>
 <script src="/anteprima/redesign/assets/consenso.js" defer></script>
 <link rel="stylesheet" href="/anteprima/redesign/assets/legale.css">
 </head>
-<body class="gala"><div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99999;background:#FFC23D;color:#0E1224;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:.92">Anteprima · i form non inviano dati</div>
+<body class="gala gv"><div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99999;background:#FFC23D;color:#0E1224;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:.92">Anteprima · i form non inviano dati</div>
 <a class="skip" href="#biglietti">Vai ai biglietti</a>
 
-<header class="gala-bar" data-barra>
-    <a href="index.html" class="gala-back">Magaparty</a>
-    <a class="gala-bar-centro" href="#biglietti">Biglietti</a>
-    <a href="https://www.instagram.com/_magaparty" class="gala-bar-ig">Instagram</a>
-</header>
+<div class="gv-top">
+    <a href="index.html">‹ Magaparty</a>
+    <a href="https://www.instagram.com/_magaparty">Instagram</a>
+</div>
+
+<nav class="gv-nav" aria-label="Sezioni della pagina">
+    <div class="gv-nav-in">
+        <a href="#info" class="gv-pill" data-nav="info">Info</a>
+        <a href="#la-notte" class="gv-pill" data-nav="la-notte">La notte</a>
+        <a href="#planimetria" class="gv-pill" data-nav="planimetria">Planimetria</a>
+        <a href="#biglietti" class="gv-pill" data-nav="biglietti">Biglietti</a>
+        <a href="#dormire" class="gv-pill" data-nav="dormire">Dove dormire</a>
+    </div>
+</nav>
 
 <main>
-    <!-- Il sipario: chiuso all'arrivo, si apre un poco, scorrendo si apre del tutto -->
-    <section class="sipario" data-sipario aria-labelledby="gala-titolo">
-        <div class="sipario-fermo">
-            <canvas class="polvere" data-polvere aria-hidden="true"></canvas>
-            <div class="sipario-luce" aria-hidden="true"></div>
-            <div class="sipario-faro" data-faro aria-hidden="true"><div class="sipario-faro-trama"></div></div>
-
-            <div class="gala-titolo-box">
-                <p class="gala-sopra">Magaparty presenta</p>
-                <h1 id="gala-titolo" class="gala-titolo">
-                    <span class="gala-maga">Maga</span>
-                    <span class="gala-gala">Gala</span>
-                </h1>
-                <p class="gala-sotto">Capodanno · 31.12 · dalle 23</p>
+    <section class="gv-hero" id="info" aria-labelledby="gala-titolo">
+        <canvas class="polvere" data-polvere aria-hidden="true"></canvas>
+        <div class="gv-bolle" aria-hidden="true"><span style="left:8%;--d:14px;animation-delay:0s"></span><span style="left:19%;--d:-10px;animation-delay:1.3s"></span><span style="left:31%;--d:16px;animation-delay:2.6s"></span><span style="left:46%;--d:-14px;animation-delay:.7s"></span><span style="left:58%;--d:12px;animation-delay:3.4s"></span><span style="left:70%;--d:-12px;animation-delay:1.9s"></span><span style="left:82%;--d:10px;animation-delay:4.2s"></span><span style="left:93%;--d:-8px;animation-delay:2.9s"></span></div>
+        <div class="gv-hero-in">
+            <span class="gv-occhiello">Magaparty presenta</span>
+            <h1 id="gala-titolo" class="gv-titolo"><span class="gv-maga">Maga</span> <span class="gv-gala">Gala</span></h1>
+            <p class="gv-sotto">Giovedì 31 dicembre, dalle 23 · Via Maiori 1, Magazzeno</p>
+            <div class="gv-hero-cta">
+                <a class="gala-btn" href="#biglietti">Prendi il biglietto</a>
+                <a class="gala-btn gala-btn-vuoto" href="#planimetria">Esplora la villa</a>
             </div>
-
-            <div class="telo telo-sx" aria-hidden="true"></div>
-            <div class="telo telo-dx" aria-hidden="true"></div>
-            <div class="mantovana" aria-hidden="true"></div>
-
-            <p class="sipario-data" aria-hidden="true">31.12 · Maga Gala · Capodanno</p>
-
-            <a class="gala-btn sipario-biglietti" href="#biglietti">Prendi il biglietto</a>
-
-            <p class="sipario-indizio" aria-hidden="true">Scorri per aprire il sipario</p>
+            <span class="gv-scorri">Scorri<span class="gv-linea"></span></span>
         </div>
     </section>
 
-    <section class="mezzanotte" aria-labelledby="mezzanotte-titolo">
-        <h2 id="mezzanotte-titolo" class="gala-h2" data-rise>Alla mezzanotte mancano</h2>
-        <div class="conto" data-conto data-a="2027-01-01T00:00:00+01:00" role="timer" aria-live="off">
-            <div><span data-u="g">--</span><small>giorni</small></div>
-            <div><span data-u="o">--</span><small>ore</small></div>
-            <div><span data-u="m">--</span><small>minuti</small></div>
-            <div><span data-u="s">--</span><small>secondi</small></div>
+    <section class="gv-conto-fascia" aria-labelledby="mezzanotte-titolo">
+        <div class="gv-conto-carta" data-reveal>
+            <h2 id="mezzanotte-titolo" class="gv-conto-label">Alla mezzanotte mancano</h2>
+            <div class="conto" data-conto data-a="2027-01-01T00:00:00+01:00" role="timer" aria-live="off">
+                <div><span data-u="g">--</span><small>giorni</small></div>
+                <div><span data-u="o">--</span><small>ore</small></div>
+                <div><span data-u="m">--</span><small>minuti</small></div>
+                <div><span data-u="s">--</span><small>secondi</small></div>
+            </div>
         </div>
-        <ul class="mv-sr"><li>Il sipario è chiuso. Ancora per poco.</li><li>Una data sola: 31.12. Il resto lo dice la notte.</li><li>Qualcosa si muove dietro le quinte.</li><li>Chi lo sa, non lo dice. Per ora.</li><li>Tieni libera la mezzanotte.</li></ul>
-        <p class="sussurri" data-sussurri aria-hidden="true"><span class="su">Il sipario è chiuso. Ancora per poco.</span><span>Una data sola: 31.12. Il resto lo dice la notte.</span><span>Qualcosa si muove dietro le quinte.</span><span>Chi lo sa, non lo dice. Per ora.</span><span>Tieni libera la mezzanotte.</span></p>
     </section>
 
-    <section class="cosa" id="cosa-sappiamo" aria-labelledby="cosa-titolo">
+    <section class="cosa" id="la-notte" aria-labelledby="cosa-titolo">
         <div class="cosa-testo">
-            <h2 id="cosa-titolo" class="gala-h2" data-rise>La notte</h2>
+            <span class="gv-label">La notte</span>
+            <h2 id="cosa-titolo" class="gala-h2">Un Gala, una villa, fino all'ultimo ballo</h2>
             <dl class="notte" data-reveal>
                 <div><dt>Quando</dt><dd>Giovedì 31 dicembre, dalle 23</dd></div>
                 <div><dt>Dove</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Maiori+1+Magazzeno+SA">Via Maiori 1, Magazzeno</a></dd></div>
@@ -112,7 +111,6 @@
                 <a class="gala-btn gala-btn-vuoto" href="https://t.me/MAGAPART">Telegram</a>
             </div>
         </div>
-
         <figure class="ultimo" data-reveal>
             <div class="ultimo-cornice" data-tilt="7">
                 <img src="assets/img/magagala-2025.webp" alt="Locandina del Maga Gala del 31 dicembre 2025: festa in villa, open bar" width="720" height="900" loading="lazy">
@@ -121,8 +119,182 @@
         </figure>
     </section>
 
+    <section class="gv-mappa-testa" id="planimetria" aria-labelledby="mappa-titolo">
+        <span class="gv-label">Planimetria</span>
+        <h2 id="mappa-titolo" class="gala-h2">Esplora la villa, piano per piano</h2>
+        <p>Tocca un punto per leggere cosa c'è. In oro i due stage della notte, in avorio gli altri spazi.</p>
+        <div class="gv-legenda"><span><i class="pt stage"></i>Stage</span><span><i class="pt info"></i>Spazio comune</span></div>
+    </section>
+
+    <section class="gv-mappa" data-sezione="planimetria" aria-label="Planimetria interattiva della villa">
+        <div class="gv-racconto">
+        <article class="gv-beat" data-level="terra">
+            <span class="gv-label">Piano terra</span>
+            <h3>Il cuore della festa</h3>
+            <p>Due bagni, il bar, la sala DJ con l'Aurum Stage, il terrazzino e la stanza del calcetto. Da qui si sale al primo piano per il secondo stage, o si esce in giardino.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="60.0" data-focus-y="10.0" data-pin="pin-ingresso">
+            <span class="gv-label">01 · Ingresso</span>
+            <p>L'ingresso della villa: da qui comincia la notte.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="67.5" data-focus-y="37.9" data-pin="pin-saladj">
+            <span class="gv-label">02 · Sala DJ</span>
+            <p>Luci basse e pista aperta: si balla finché c'è qualcuno in pista.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="67.5" data-focus-y="77.9" data-pin="pin-aurum">
+            <span class="gv-label">03 · Aurum Stage</span>
+            <p>Il palco del piano terra, a due passi dalla pista e dalle scale per il primo piano.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="35.0" data-focus-y="42.1" data-pin="pin-bar">
+            <span class="gv-label">04 · Bar</span>
+            <p>Open bar dalle 23 alle 5.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="12.5" data-focus-y="50.0" data-pin="pin-terrazzino">
+            <span class="gv-label">05 · Terrazzino</span>
+            <p>Una striscia di terrazza lungo tutto il piano terra, per una pausa lontano dalle casse.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="35.0" data-focus-y="75.0" data-pin="pin-calcetto">
+            <span class="gv-label">06 · Room Calcetto</span>
+            <p>La stanza del calcetto, al piano terra.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="27.5" data-focus-y="17.1" data-pin="pin-wc-donne">
+            <span class="gv-label">07 · WC Donne</span>
+            <p>Bagno del piano terra, accanto all'ingresso.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="42.5" data-focus-y="17.1" data-pin="pin-wc-uomini">
+            <span class="gv-label">08 · WC Uomini</span>
+            <p>Bagno del piano terra, accanto all'ingresso.</p>
+        </article>
+        <article class="gv-beat" data-level="primo">
+            <span class="gv-label">Primo piano</span>
+            <h3>Si sale, e la festa continua</h3>
+            <p>Il secondo stage della notte, il Nox Stage, con l'area living, il bagno del piano e il terrazzino chill.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="40.0" data-focus-y="28.6" data-pin="pin-nox">
+            <span class="gv-label">01 · Nox Stage</span>
+            <p>Il palco del primo piano: cambia la sala, cambia la musica.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="52.5" data-focus-y="71.4" data-pin="pin-living">
+            <span class="gv-label">02 · Area Living</span>
+            <p>Lo spazio per sedersi un momento senza perdere la festa di vista.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="17.5" data-focus-y="71.4" data-pin="pin-wc-primo">
+            <span class="gv-label">03 · WC</span>
+            <p>Il bagno del primo piano.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="85.0" data-focus-y="50.0" data-pin="pin-chill">
+            <span class="gv-label">04 · Terrazzino Chill</span>
+            <p>Più raccolto del terrazzino al piano terra, per una pausa più lunga.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino">
+            <span class="gv-label">Giardino</span>
+            <h3>Dove arrivi</h3>
+            <p>Il cancello, il controllo dei biglietti e il giardino della villa.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino" data-focus-x="67.5" data-focus-y="14.3" data-pin="pin-cancello">
+            <span class="gv-label">01 · Cancello d'ingresso</span>
+            <p>Il cancello del giardino: il primo punto della serata per chi arriva.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino" data-focus-x="49.0" data-focus-y="35.7" data-pin="pin-controllo">
+            <span class="gv-label">02 · Controllo biglietti</span>
+            <p>Qui si mostra il biglietto prima di entrare.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino" data-focus-x="72.0" data-focus-y="60.0" data-pin="pin-giardino">
+            <span class="gv-label">03 · Giardino</span>
+            <p>Cosa ci sarà in giardino lo diciamo presto.</p>
+        </article>
+        </div>
+
+        <div class="gv-palco-col">
+            <div class="gv-livelli" role="group" aria-label="Piano della villa">
+                <button type="button" class="gv-livello is-active" data-goto="terra">Piano terra</button>
+                <button type="button" class="gv-livello" data-goto="primo">Primo piano</button>
+                <button type="button" class="gv-livello" data-goto="giardino">Giardino</button>
+            </div>
+            <div class="gv-palco" id="gv-palco">
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+                    <pattern id="gvErba" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="rgba(143,184,138,.10)"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(143,184,138,.25)" stroke-width="1"/></pattern>
+                </defs></svg>
+
+                <div class="gv-piano is-active" data-layer="terra">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="plan-outline" x="50" y="50" width="900" height="600" rx="4"/>
+          <rect class="room t-out" x="50" y="50" width="150" height="600"/><text class="code" x="64" y="76">05</text><text class="lbl" x="125" y="150" transform="rotate(-90 125 150)">Terrazzino</text>
+          <rect class="room t-wet" x="200" y="50" width="150" height="140"/><text class="code" x="214" y="76">07</text><text class="lbl" x="275" y="178">WC Donne</text>
+          <rect class="room t-wet" x="350" y="50" width="150" height="140"/><text class="code" x="364" y="76">08</text><text class="lbl" x="425" y="178">WC Uomini</text>
+          <rect class="room t-bar" x="200" y="190" width="300" height="210"/><text class="code" x="214" y="216">04</text><text class="lbl" x="350" y="230">Bar</text>
+          <rect class="room t-ut" x="200" y="400" width="300" height="250"/><text class="code" x="214" y="426">06</text><text class="lbl" x="350" y="450">Room Calcetto</text>
+          <rect class="room" x="500" y="50" width="200" height="40"/><text class="code" x="514" y="76">01</text><text class="lbl ingresso" x="600" y="38">Ingresso</text>
+          <path class="porta" d="M 596 90 A 24 24 0 0 1 572 66"/><line class="porta-anta" x1="596" y1="90" x2="572" y2="66"/>
+          <rect class="room" x="500" y="90" width="350" height="350"/><text class="code" x="514" y="116">02</text><text class="lbl" x="675" y="150">Sala DJ</text>
+          <rect class="room is-stage" x="500" y="440" width="350" height="210"/><text class="code" x="514" y="466">03</text><text class="lbl stage" x="675" y="492">Aurum Stage</text>
+          <rect class="room t-ut" x="850" y="440" width="100" height="210"/><text class="lbl" x="900" y="480" font-size="12" transform="rotate(-90 900 480)">Scale ↑</text>
+          <g class="compass" transform="translate(905,90)"><circle r="22" fill="none" stroke="var(--oro)" stroke-width="1.3"/><line x1="0" y1="10" x2="0" y2="-14" stroke="var(--oro)" stroke-width="1.3"/><text x="0" y="-22" text-anchor="middle" fill="var(--oro)" font-size="12">N</text></g>
+          <g class="scalebar" transform="translate(70,618)"><line x1="0" y1="0" x2="60" y2="0"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="60" y1="-4" x2="60" y2="4"/><text x="30" y="16" text-anchor="middle">5 m</text></g>
+                    </svg>
+                    <div class="pins">
+          <button type="button" class="gv-pin pin--info" id="pin-ingresso" style="left:60.0%; top:10.0%" data-kind="info" data-name="Ingresso" data-desc="L'ingresso della villa: da qui comincia la notte." aria-label="Ingresso"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-saladj" style="left:67.5%; top:37.9%" data-kind="info" data-name="Sala DJ" data-desc="Luci basse e pista aperta: si balla finché c'è qualcuno in pista." aria-label="Sala DJ"></button>
+          <button type="button" class="gv-pin pin--stage" id="pin-aurum" style="left:67.5%; top:77.9%" data-kind="stage" data-name="Aurum Stage" data-desc="Il palco del piano terra, a due passi dalla pista e dalle scale per il primo piano." aria-label="Aurum Stage"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-bar" style="left:35.0%; top:42.1%" data-kind="info" data-name="Bar" data-desc="Open bar dalle 23 alle 5." aria-label="Bar"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-terrazzino" style="left:12.5%; top:50.0%" data-kind="info" data-name="Terrazzino" data-desc="Una striscia di terrazza lungo tutto il piano terra, per una pausa lontano dalle casse." aria-label="Terrazzino"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-calcetto" style="left:35.0%; top:75.0%" data-kind="info" data-name="Room Calcetto" data-desc="La stanza del calcetto, al piano terra." aria-label="Room Calcetto"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-wc-donne" style="left:27.5%; top:17.1%" data-kind="info" data-name="WC Donne" data-desc="Bagno del piano terra, accanto all'ingresso." aria-label="WC Donne"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-wc-uomini" style="left:42.5%; top:17.1%" data-kind="info" data-name="WC Uomini" data-desc="Bagno del piano terra, accanto all'ingresso." aria-label="WC Uomini"></button>
+                    </div>
+                </div>
+
+                <div class="gv-piano" data-layer="primo">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="plan-outline" x="50" y="50" width="900" height="600" rx="4"/>
+          <rect class="room is-stage" x="50" y="50" width="700" height="300"/><text class="code" x="64" y="76">01</text><text class="lbl stage" x="400" y="118">Nox Stage</text>
+          <rect class="room t-wet" x="50" y="350" width="250" height="300"/><text class="code" x="64" y="376">03</text><text class="lbl" x="175" y="400">WC</text>
+          <rect class="room" x="300" y="350" width="450" height="300"/><text class="code" x="314" y="376">02</text><text class="lbl" x="525" y="400">Area Living</text>
+          <rect class="room t-out" x="750" y="50" width="200" height="600"/><text class="code" x="764" y="76">04</text><text class="lbl" x="850" y="160" transform="rotate(-90 850 160)">Terrazzino Chill</text>
+          <g class="compass" transform="translate(905,90)"><circle r="22" fill="none" stroke="var(--oro)" stroke-width="1.3"/><line x1="0" y1="10" x2="0" y2="-14" stroke="var(--oro)" stroke-width="1.3"/><text x="0" y="-22" text-anchor="middle" fill="var(--oro)" font-size="12">N</text></g>
+          <g class="scalebar" transform="translate(70,618)"><line x1="0" y1="0" x2="60" y2="0"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="60" y1="-4" x2="60" y2="4"/><text x="30" y="16" text-anchor="middle">5 m</text></g>
+                    </svg>
+                    <div class="pins">
+          <button type="button" class="gv-pin pin--stage" id="pin-nox" style="left:40.0%; top:28.6%" data-kind="stage" data-name="Nox Stage" data-desc="Il palco del primo piano: cambia la sala, cambia la musica." aria-label="Nox Stage"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-living" style="left:52.5%; top:71.4%" data-kind="info" data-name="Area Living" data-desc="Lo spazio per sedersi un momento senza perdere la festa di vista." aria-label="Area Living"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-wc-primo" style="left:17.5%; top:71.4%" data-kind="info" data-name="WC" data-desc="Il bagno del primo piano." aria-label="WC"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-chill" style="left:85.0%; top:50.0%" data-kind="info" data-name="Terrazzino Chill" data-desc="Più raccolto del terrazzino al piano terra, per una pausa più lunga." aria-label="Terrazzino Chill"></button>
+                    </div>
+                </div>
+
+                <div class="gv-piano" data-layer="giardino">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="plan-outline" x="50" y="50" width="900" height="600" rx="4"/>
+          <rect x="400" y="50" width="550" height="600" fill="url(#gvErba)" opacity=".7"/>
+          <rect class="room" x="50" y="50" width="350" height="600"/><text class="lbl" x="225" y="100">Villa</text>
+          <rect class="room t-serv" x="400" y="50" width="550" height="100"/><text class="code" x="414" y="76">01</text><text class="lbl ingresso" x="675" y="38">Cancello d'ingresso</text>
+          <path class="porta" d="M 660 150 A 26 26 0 0 0 686 124"/><line class="porta-anta" x1="660" y1="150" x2="686" y2="124"/>
+          <rect class="room t-serv" x="400" y="150" width="180" height="200"/><text class="code" x="414" y="176">02</text><text class="lbl" x="490" y="315" font-size="13">Biglietti</text>
+          <rect class="room t-out" x="580" y="150" width="370" height="500"/><text class="code" x="594" y="176">03</text><text class="lbl" x="765" y="240">Giardino</text>
+          <g class="compass" transform="translate(905,90)"><circle r="22" fill="none" stroke="var(--oro)" stroke-width="1.3"/><line x1="0" y1="10" x2="0" y2="-14" stroke="var(--oro)" stroke-width="1.3"/><text x="0" y="-22" text-anchor="middle" fill="var(--oro)" font-size="12">N</text></g>
+          <g class="scalebar" transform="translate(70,618)"><line x1="0" y1="0" x2="60" y2="0"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="60" y1="-4" x2="60" y2="4"/><text x="30" y="16" text-anchor="middle">5 m</text></g>
+                    </svg>
+                    <div class="pins">
+          <button type="button" class="gv-pin pin--info" id="pin-cancello" style="left:67.5%; top:14.3%" data-kind="info" data-name="Cancello d'ingresso" data-desc="Il cancello del giardino: il primo punto della serata per chi arriva." aria-label="Cancello d'ingresso"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-controllo" style="left:49.0%; top:35.7%" data-kind="info" data-name="Controllo biglietti" data-desc="Qui si mostra il biglietto prima di entrare." aria-label="Controllo biglietti"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-giardino" style="left:72.0%; top:60.0%" data-kind="info" data-name="Giardino" data-desc="Cosa ci sarà in giardino lo diciamo presto." aria-label="Giardino"></button>
+                    </div>
+                </div>
+
+                <div class="gv-scheda" id="gv-scheda" role="dialog" aria-labelledby="gv-scheda-nome" aria-hidden="true">
+                    <div class="gv-scheda-top">
+                        <div><span class="gv-scheda-tipo" id="gv-scheda-tipo">Spazio comune</span><h4 id="gv-scheda-nome">—</h4></div>
+                        <button type="button" class="gv-chiudi" id="gv-chiudi" aria-label="Chiudi la scheda">&times;</button>
+                    </div>
+                    <p id="gv-scheda-desc"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="biglietti" id="biglietti" aria-labelledby="biglietti-titolo">
-        <h2 id="biglietti-titolo" class="gala-h2" data-rise>Biglietti</h2>
+        <span class="gv-label">Biglietti</span>
+        <h2 id="biglietti-titolo" class="gala-h2" data-rise>Scegli il tuo ingresso</h2>
         <p class="biglietti-intro">Il prezzo più basso è per la community: chi è già venuto a una festa Magaparty.</p>
         <ul class="release" aria-label="Prezzi dei biglietti">
             <li class="release-community"><span>Community</span><b>45 €</b></li>
@@ -159,7 +331,8 @@
     </section>
 
     <section class="biglietti alloggi" id="dormire" aria-labelledby="dormire-titolo">
-        <h2 id="dormire-titolo" class="gala-h2" data-rise>Dove dormire</h2>
+        <span class="gv-label">Dove dormire</span>
+        <h2 id="dormire-titolo" class="gala-h2" data-rise>Dormire dopo la festa</h2>
         <p class="biglietti-intro"><span class="in-prep">In preparazione</span> Stiamo preparando le soluzioni per dormire dopo la festa. Lascia i tuoi dati: ti ricontattiamo con tutte le informazioni appena sono pronte.</p>
         <article class="biglietto" aria-label="Richiesta informazioni sugli alloggi">
             <form class="contanti" id="form-alloggi" novalidate>

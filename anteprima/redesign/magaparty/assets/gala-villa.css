@@ -1,0 +1,148 @@
+/* MAGA GALA · stile "villa", a metà tra la pagina di Halloween e il Gala.
+   Struttura di Halloween (menu a pillole, hero, conto in una carta, planimetria che scorre)
+   con i colori del Gala: velluto scuro, oro, avorio. Si carica dopo magagala.css. */
+body.gv {
+  --gv-ink: #0E0709;
+  --gv-sup: #1A0D11;
+  --gv-sup2: #241318;
+  --gv-linea: rgba(233,199,123,.16);
+  --gv-tenue: rgba(246,239,228,.68);
+  background: var(--gv-ink);
+}
+.gv .gala-h2 { font-size: clamp(28px, 4.4vw, 46px) !important; text-wrap: balance; }
+.gv-label { display: block; margin-bottom: 12px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+
+/* barra in alto e menu a pillole (fondo pieno: niente filtri sfocati) */
+.gv-top { display: flex; justify-content: space-between; max-width: 1180px; margin: 0 auto; padding: 10px 20px; }
+.gv-top a { display: inline-block; padding: 10px 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gv-tenue); text-decoration: none; }
+.gv-top a:hover { color: var(--oro); }
+.gv-nav { position: sticky; top: 0; z-index: 30; background: rgba(14,7,9,.97); border-bottom: 1px solid var(--gv-linea); }
+.gv-nav-in { display: flex; gap: 8px; overflow-x: auto; max-width: 1180px; margin: 0 auto; padding: 10px 20px; scrollbar-width: none; }
+.gv-nav-in::-webkit-scrollbar { display: none; }
+.gv-pill { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gv-linea); color: var(--gv-tenue); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color .25s, color .25s, border-color .25s; }
+.gv-pill:hover { border-color: var(--oro); color: var(--avorio); }
+.gv-pill.is-active { background: var(--oro); border-color: var(--oro); color: #2A1206; }
+.gv-pill:focus-visible, .gv-livello:focus-visible, .gv-pin:focus-visible, .gv-chiudi:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.gv section[id], .gv .cosa { scroll-margin-top: 72px; }
+
+/* hero */
+.gv-hero { position: relative; overflow: hidden; padding: clamp(64px, 12vh, 120px) 20px clamp(56px, 9vh, 96px); text-align: center; border-bottom: 1px solid var(--gv-linea);
+  background: radial-gradient(ellipse 60% 55% at 50% -5%, rgba(233,199,123,.16), transparent 62%), radial-gradient(ellipse 70% 45% at 50% 110%, rgba(142,11,22,.42), transparent 70%), var(--gv-ink); }
+.gv-hero .polvere { z-index: 0; }
+.gv-hero-in { position: relative; z-index: 2; }
+.gv-occhiello { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--oro); }
+.gv-occhiello::before, .gv-occhiello::after { content: ""; width: 24px; height: 1px; background: var(--oro); opacity: .6; }
+.gv-titolo { margin: 0; line-height: .9; font-weight: 400; }
+.gv-maga { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 8vw, 92px); letter-spacing: .14em; text-transform: uppercase; color: var(--avorio); }
+.gv-gala { display: block; margin-top: -.08em; font-family: var(--corsivo); font-size: clamp(96px, 20vw, 220px); color: var(--oro); }
+.gv-sotto { max-width: 40ch; margin: 18px auto 0; font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.4vw, 23px); color: rgba(246,239,228,.86); }
+.gv-hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.gv-scorri { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 38px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gv-tenue); }
+.gv-linea { width: 1px; height: 34px; background: linear-gradient(var(--oro), transparent); }
+
+/* bollicine dorate che salgono: solo transform e opacity */
+.gv-bolle { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.gv-bolle span { position: absolute; bottom: -16px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(255,227,161,.75); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gv-bolle span { animation: gv-bolla 10s linear infinite; }
+  @keyframes gv-bolla { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .8; } 100% { transform: translate(var(--d, 12px), -540px); opacity: 0; } }
+  .gv-hero-in > * { animation: gv-entra .9s cubic-bezier(.2,.8,.2,1) both; }
+  .gv-hero-in > :nth-child(2) { animation-delay: .12s; }
+  .gv-hero-in > :nth-child(3) { animation-delay: .24s; }
+  .gv-hero-in > :nth-child(4) { animation-delay: .36s; }
+  .gv-hero-in > :nth-child(5) { animation-delay: .5s; }
+  @keyframes gv-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .gv-gala { animation: gv-brilla 4s ease-in-out infinite alternate; }
+  @keyframes gv-brilla { to { text-shadow: 0 0 38px rgba(233,199,123,.45); } }
+  .gv-linea { animation: gv-pulsa 2s ease-in-out infinite; }
+  @keyframes gv-pulsa { 50% { opacity: .3; } }
+  .gv-pin.pin--stage { animation: gv-pin 2.2s ease-in-out infinite; }
+  @keyframes gv-pin { 50% { box-shadow: 0 0 0 11px rgba(233,199,123,0); } }
+}
+
+/* conto alla rovescia in una carta */
+.gv-conto-fascia { padding: 56px 20px; }
+.gv-conto-carta { max-width: 620px; margin: 0 auto; padding: 26px 20px 30px; text-align: center; background: var(--gv-sup); border: 1px solid var(--gv-linea); border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(233,199,123,.22); }
+.gv-conto-label { margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--gv-linea); font-family: inherit; font-weight: 400; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--oro); }
+.gv .conto span { font-size: clamp(40px, 9vw, 76px); }
+.gv .conto small { font-size: 12px; }
+
+/* la notte */
+.gv .cosa { padding-top: 40px; border-bottom: 1px solid var(--gv-linea); }
+@media (min-width: 900px) { .gv .cosa { grid-template-columns: 1.1fr .9fr; } }
+
+/* planimetria */
+.gv-mappa-testa { max-width: 760px; margin: 0 auto; padding: 72px 20px 8px; text-align: center; }
+.gv-mappa-testa p { margin: 0 auto; max-width: 52ch; color: var(--gv-tenue); }
+.gv-legenda { display: flex; justify-content: center; gap: 18px; margin-top: 20px; font-size: 14px; color: var(--gv-tenue); }
+.gv-legenda span { display: inline-flex; align-items: center; gap: 8px; }
+.gv-legenda .pt { width: 10px; height: 10px; border-radius: 50%; }
+.gv-legenda .pt.stage { background: var(--oro); box-shadow: 0 0 0 3px rgba(233,199,123,.25); }
+.gv-legenda .pt.info { background: var(--avorio); opacity: .75; }
+
+.gv-mappa { display: grid; grid-template-areas: "pila"; max-width: 1180px; margin: 0 auto; padding: 20px 20px 70px; }
+.gv-racconto { grid-area: pila; padding-top: min(74vw, 460px); position: relative; z-index: 1; }
+.gv-palco-col { grid-area: pila; position: sticky; top: 64px; align-self: start; z-index: 3; padding-top: 8px; background: var(--gv-ink); }
+@media (min-width: 900px) {
+  .gv-mappa { grid-template-columns: 1fr 1.05fr; grid-template-areas: "racconto palco"; gap: 56px; }
+  .gv-racconto { grid-area: racconto; padding-top: 0; }
+  .gv-palco-col { grid-area: palco; top: 84px; background: none; }
+}
+.gv-livelli { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.gv-livello { min-height: 44px; padding: 8px 12px; white-space: nowrap; border-radius: 999px; border: 1px solid var(--gv-linea); background: var(--gv-sup); color: var(--gv-tenue); font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .25s, color .25s; }
+.gv-livello.is-active { background: var(--oro); border-color: var(--oro); color: #2A1206; }
+.gv-palco { position: relative; aspect-ratio: 10 / 7; overflow: hidden; border-radius: 18px; border: 1px solid var(--gv-linea);
+  background: radial-gradient(ellipse 65% 55% at 85% 10%, rgba(233,199,123,.08), transparent 62%), var(--gv-sup); }
+.gv-piano { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform-origin: 50% 50%; transition: opacity .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.gv-piano.is-active { opacity: 1; pointer-events: auto; }
+.gv-palco.is-zoom .gv-piano { transform: scale(1.35); }
+@media (max-width: 420px) { .gv-livello { font-size: 12px; letter-spacing: .04em; padding: 8px 10px; } }
+.gv-piano svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gv-piano .plan-outline { fill: none; stroke: var(--oro); stroke-width: 2; stroke-opacity: .4; }
+.gv-piano .room { fill: var(--gv-sup2); stroke: rgba(246,239,228,.12); stroke-width: 1.5; }
+.gv-piano .room.is-stage { fill: rgba(142,11,22,.55); stroke: var(--oro); stroke-opacity: .7; }
+.gv-piano .room.t-wet { fill: rgba(143,170,184,.08); }
+.gv-piano .room.t-bar { fill: rgba(233,199,123,.10); stroke: rgba(233,199,123,.4); }
+.gv-piano .room.t-out { fill: rgba(143,184,138,.10); stroke: rgba(143,184,138,.4); }
+.gv-piano .room.t-serv { fill: rgba(233,199,123,.06); stroke: rgba(233,199,123,.3); }
+.gv-piano .room.t-ut { fill: rgba(246,239,228,.05); }
+.gv-piano .code { fill: var(--oro); font-size: 13px; opacity: .7; }
+.gv-piano .lbl { fill: var(--avorio); font-size: 15px; text-anchor: middle; opacity: .9; }
+.gv-piano .lbl.stage { font-family: var(--corsivo); font-size: 40px; fill: var(--oro); opacity: 1; }
+.gv-piano .lbl.ingresso { fill: var(--oro); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.gv-piano .porta { fill: none; stroke: var(--oro); stroke-width: 1.3; stroke-opacity: .55; }
+.gv-piano .porta-anta { stroke: var(--oro); stroke-width: 1.6; stroke-opacity: .7; }
+.gv-piano .compass { opacity: .5; }
+.gv-piano .scalebar line { stroke: var(--gv-tenue); stroke-width: 1.5; }
+.gv-piano .scalebar text { fill: var(--gv-tenue); font-size: 12px; }
+.gv-pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 0; border-radius: 50%; background: var(--avorio); opacity: .85; cursor: pointer; transition: transform .25s ease; }
+.gv-pin::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
+.gv-pin:hover { transform: scale(1.2); }
+.gv-pin.pin--stage { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--oro); opacity: 1; box-shadow: 0 0 0 6px rgba(233,199,123,.22); }
+.gv-pin.acceso { transform: scale(1.4); z-index: 4; }
+.gv-scheda { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; padding: 14px 16px; background: rgba(26,13,17,.97); border: 1px solid var(--gv-linea); border-radius: 14px; opacity: 0; transform: translateY(120%); pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+.gv-scheda.aperta { opacity: 1; transform: none; pointer-events: auto; }
+.gv-scheda-top { display: flex; justify-content: space-between; gap: 10px; }
+.gv-scheda-tipo { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gv-tenue); }
+.gv-scheda-tipo.stage { color: var(--oro); }
+.gv-scheda h4 { margin: 4px 0 0; font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--avorio); }
+.gv-scheda h4.stage { font-family: var(--corsivo); font-weight: 400; font-size: 28px; color: var(--oro); }
+.gv-scheda p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--gv-tenue); }
+.gv-chiudi { width: 44px; height: 44px; margin: -10px -10px 0 0; border: 0; background: none; color: var(--gv-tenue); font-size: 22px; cursor: pointer; }
+.gv-beat { min-height: 54vh; display: flex; flex-direction: column; justify-content: center; padding: 6vh 0; }
+.gv-beat h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 3vw, 32px); color: var(--avorio); }
+.gv-beat p { margin: 10px 0 0; max-width: 44ch; font-size: 17px; color: var(--gv-tenue); }
+.gv-beat:not([data-pin]) .gv-label { color: var(--rosso); filter: brightness(1.35); }
+
+/* biglietti e alloggi nello stesso linguaggio a carte */
+.gv .biglietti { border-top: 1px solid var(--gv-linea); padding-top: 64px; }
+.gv .alloggi { border-top: 0; padding-top: 0; }
+.gv .biglietto { background: var(--gv-sup); border-color: var(--gv-linea); border-radius: 18px; }
+.gv .release li { background: var(--gv-sup); }
+.gv .release-community { background: rgba(233,199,123,.10) !important; }
+
+/* entrata delle sezioni allo scroll (storymap.js aggiunge .is-visible) */
+@media (prefers-reduced-motion: reduce) {
+  .gv-piano, .gv-scheda, .gv-pin { transition: none; }
+}
