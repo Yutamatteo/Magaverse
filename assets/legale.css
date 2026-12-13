@@ -1,0 +1,8 @@
+/* Riga legale in fondo a ogni pagina (art. 35 DPR 633/72, art. 2250 c.c.).
+   Fascia scura autonoma: resta leggibile su qualsiasi sfondo della pagina. */
+.mv-legale{display:block;box-sizing:border-box;width:100%;flex:0 0 100%;margin:0;padding:18px 20px 22px;background:#0E1224;color:#C9CDE0;font:400 12.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;overflow-wrap:anywhere}
+.mv-legale p{margin:0;max-width:760px;margin-inline:auto}
+.mv-legale-link{display:flex;justify-content:center;align-items:center}
+.mv-legale a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#F4EADB;text-decoration:underline;text-underline-offset:3px}
+.mv-legale a:focus-visible{outline:2px solid #FFC23D;outline-offset:-2px;border-radius:4px}
+body:has(>.mv-legale){flex-wrap:wrap}

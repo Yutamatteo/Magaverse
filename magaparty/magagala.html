@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<style>@view-transition{navigation:auto}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070405">
+    <title>Maga Gala · Capodanno da sogno · 31.12 · Magaparty</title>
+<meta property="og:url" content="https://www.magaverse.it/magaparty/magagala.html">
+    <meta name="description" content="Maga Gala, il Capodanno di Magaparty: giovedì 31.12 dalle 23 in Via Maiori 1 a Magazzeno, open bar fino alle 5, fuochi e brindisi a mezzanotte.">
+    <link rel="canonical" href="https://www.magaverse.it/magaparty/magagala.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Maga Gala · Capodanno da sogno · 31.12">
+    <meta property="og:description" content="Giovedì 31.12 dalle 23 in Via Maiori 1 a Magazzeno, open bar fino alle 5, fuochi d'artificio e brindisi a mezzanotte: il Capodanno di Magaparty.">
+    <meta property="og:image" content="https://www.magaverse.it/magaparty/assets/img/og-magagala-27.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="assets/img/icone/maga-64.png">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Event","name":"Maga Gala · Capodanno 31.12.2026",
+     "description":"Il Capodanno di Magaparty: dalle 23, open bar fino alle 5, fuochi d'artificio e brindisi offerto a mezzanotte.",
+     "startDate":"2026-12-31T23:00:00+01:00","eventStatus":"https://schema.org/EventScheduled",
+     "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+     "location":{"@type":"Place","name":"Via Maiori 1, Magazzeno","address":{"@type":"PostalAddress","streetAddress":"Via Maiori 1","addressLocality":"Magazzeno","addressRegion":"SA","addressCountry":"IT"}},
+     "image":"https://www.magaverse.it/magaparty/assets/img/og-magagala-27.jpg",
+     "offers":{"@type":"AggregateOffer","lowPrice":"45","highPrice":"50","priceCurrency":"EUR","url":"https://www.magaverse.it/magaparty/magagala.html"},
+     "organizer":{"@type":"Organization","name":"Magaparty","url":"https://www.magaverse.it/magaparty/"},
+     "url":"https://www.magaverse.it/magaparty/magagala.html"}
+    </script>
+    <script>document.documentElement.classList.add('mv-js');setTimeout(function(){if(!window.__mvOk)document.documentElement.classList.add('mv-fallback')},2500)</script>
+    <link rel="stylesheet" href="/assets/maga-base.css">
+    <link rel="stylesheet" href="/assets/transizioni.css">
+    <link rel="stylesheet" href="/assets/motion.css">
+    <link rel="stylesheet" href="assets/magagala.css">
+    <link rel="stylesheet" href="assets/gala-villa.css">
+    <link rel="stylesheet" href="/assets/gala27.css">
+    <link rel="preload" href="/magaparty/assets/fonts/IMFellEnglish-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/assets/motion.js" defer></script>
+    <script src="assets/magagala.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
+    <script src="assets/gala-biglietti.js" defer></script>
+    <script src="assets/gala-villa.js" defer></script>
+    <script src="/assets/gala27.js" defer></script>
+<script src="/assets/consenso.js" defer></script>
+<link rel="stylesheet" href="/assets/legale.css">
+</head>
+<body class="gala gv">
+<a class="skip" href="#biglietti">Vai ai biglietti</a>
+
+
+<main>
+    <!-- Il sipario: chiuso all'arrivo, si apre un poco, scorrendo si apre del tutto -->
+    <section class="sipario" id="info" data-sipario aria-labelledby="gala-titolo">
+        <div class="sipario-fermo">
+            <div class="gv-top gv-top-sipario">
+                <a href="index.html">‹ Magaparty</a>
+                <a href="https://www.instagram.com/_magaparty">Instagram</a>
+            </div>
+            <div class="sipario-luce" aria-hidden="true"></div>
+
+            <!-- dietro il sipario: la locandina del grafico che prende vita (assets/gala27.css) -->
+            <div class="gala-titolo-box">
+                <div class="g27">
+                    <img class="g27-logo" src="/magaparty/assets/gala27/logo-maga-gala.svg" alt="Maga Gala 27" width="600" height="240">
+                    <video class="g27-stelle" data-g27-video muted loop playsinline preload="metadata" poster="/magaparty/assets/gala27/stelle-ferme.webp" aria-hidden="true">
+                        <source src="/magaparty/assets/gala27/stelle.webm" type="video/webm">
+                        <source src="/magaparty/assets/gala27/stelle.mp4" type="video/mp4">
+                    </video>
+                    <img class="g27-maga" src="/magaparty/assets/gala27/logo-maga.svg" alt="Magaparty" width="386" height="214">
+                    <p class="g27-data">31 <i>dic</i> 2026</p>
+                    <h1 id="gala-titolo" class="g27-titolo"><span class="g27-sr">Maga Gala · </span>Capodanno <span><i>da</i> sogno</span></h1>
+                    <p class="g27-riga">open bar<img src="/magaparty/assets/gala27/separatore.svg" alt=" · ">posti limitati<img src="/magaparty/assets/gala27/separatore.svg" alt=" · ">non fartelo raccontare</p>
+                </div>
+            </div>
+
+            <div class="telo telo-sx" aria-hidden="true"></div>
+            <div class="telo telo-dx" aria-hidden="true"></div>
+            <div class="mantovana" aria-hidden="true"></div>
+
+            <p class="sipario-data" aria-hidden="true">31.12 · Maga Gala · Capodanno</p>
+
+            <a class="gala-btn sipario-biglietti" href="#biglietti">Prendi il biglietto</a>
+
+            <p class="sipario-indizio" aria-hidden="true">Scorri per aprire il sipario</p>
+        </div>
+    </section>
+
+    <nav class="gv-nav" aria-label="Sezioni della pagina">
+    <div class="gv-nav-in">
+        <a href="#info" class="gv-pill" data-nav="info">Info</a>
+        <a href="#la-notte" class="gv-pill" data-nav="la-notte">La notte</a>
+        <a href="#planimetria" class="gv-pill" data-nav="planimetria">Planimetria</a>
+        <a href="#biglietti" class="gv-pill" data-nav="biglietti">Biglietti</a>
+        <a href="#saltafila" class="gv-pill" data-nav="saltafila">Saltafila</a>
+        <a href="#dormire" class="gv-pill" data-nav="dormire">Dove dormire</a>
+    </div>
+</nav>
+
+
+    <section class="gv-conto-fascia" aria-labelledby="mezzanotte-titolo">
+        <div class="gv-conto-carta" data-reveal>
+            <h2 id="mezzanotte-titolo" class="gv-conto-label">Alla mezzanotte mancano</h2>
+            <div class="conto" data-conto data-a="2027-01-01T00:00:00+01:00" role="timer" aria-live="off">
+                <div><span data-u="g">--</span><small>giorni</small></div>
+                <div><span data-u="o">--</span><small>ore</small></div>
+                <div><span data-u="m">--</span><small>minuti</small></div>
+                <div><span data-u="s">--</span><small>secondi</small></div>
+            </div>
+            <p class="gv-brindisi">Allo scoccare: fuochi d'artificio e un brindisi offerto da noi per l'anno nuovo.</p>
+        </div>
+    </section>
+
+    <section class="cosa" id="la-notte" aria-labelledby="cosa-titolo">
+        <div class="cosa-testo">
+            <span class="gv-label">La notte</span>
+            <h2 id="cosa-titolo" class="gala-h2">Un Gala, una villa, fino all'ultimo ballo</h2>
+            <dl class="notte" data-reveal>
+                <div><dt>Quando</dt><dd>Giovedì 31 dicembre, dalle 23</dd></div>
+                <div><dt>Dove</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Maiori+1+Magazzeno+SA">Via Maiori 1, Magazzeno</a></dd></div>
+                <div><dt>Open bar</dt><dd>Dalle 23 alle 5</dd></div>
+                <div><dt>Mezzanotte</dt><dd>Fuochi d'artificio e brindisi offerto dall'organizzazione</dd></div>
+                <div><dt>Fino a quando</dt><dd>La musica si ferma quando in pista non resta più nessuno</dd></div>
+                <div><dt>Line-up</dt><dd class="presto">In arrivo</dd></div>
+                <div><dt>Biglietti</dt><dd>45 € per la community, 50 € la 1ª release</dd></div>
+                <div><dt>Ingresso</dt><dd>Solo maggiorenni</dd></div>
+            </dl>
+            <p data-reveal>Le novità le diciamo prima su Instagram e Telegram.</p>
+            <div class="cosa-cta" data-reveal>
+                <a class="gala-btn" href="#biglietti">Prendi il biglietto</a>
+                <a class="gala-btn gala-btn-vuoto" href="https://www.instagram.com/_magaparty">Instagram</a>
+                <a class="gala-btn gala-btn-vuoto" href="https://t.me/MAGAPART">Telegram</a>
+            </div>
+        </div>
+        <figure class="ultimo" data-reveal>
+            <div class="ultimo-cornice" data-tilt="7">
+                <img src="/magaparty/assets/gala27/locandina.webp" alt="Locandina del Maga Gala, Capodanno da sogno, 31 dicembre 2026: open bar, posti limitati, non fartelo raccontare" width="720" height="900" loading="lazy">
+            </div>
+            <figcaption>La locandina di quest'anno: Capodanno da sogno.</figcaption>
+        </figure>
+    </section>
+
+    <section class="gv-mappa-testa" id="planimetria" aria-labelledby="mappa-titolo">
+        <span class="gv-label">Planimetria</span>
+        <h2 id="mappa-titolo" class="gala-h2">Esplora la villa, piano per piano</h2>
+        <p>Tocca un punto per leggere cosa c'è. In oro i due stage della notte, in avorio gli altri spazi.</p>
+        <div class="gv-legenda"><span><i class="pt stage"></i>Stage</span><span><i class="pt info"></i>Spazio comune</span></div>
+    </section>
+
+    <section class="gv-mappa" data-sezione="planimetria" aria-label="Planimetria interattiva della villa">
+        <div class="gv-racconto">
+        <article class="gv-beat" data-level="terra">
+            <span class="gv-label">Piano terra</span>
+            <h3>Il cuore della festa</h3>
+            <p>Due bagni, il bar, la sala DJ con l'Aurum Stage, il terrazzino e la stanza del calcetto. Da qui si sale al primo piano per il secondo stage, o si esce in giardino.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="60.0" data-focus-y="10.0" data-pin="pin-ingresso">
+            <span class="gv-label">01 · Ingresso</span>
+            <p>L'ingresso della villa: da qui comincia la notte.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="67.5" data-focus-y="37.9" data-pin="pin-saladj">
+            <span class="gv-label">02 · Sala DJ</span>
+            <p>Luci basse e pista aperta: si balla finché c'è qualcuno in pista.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="67.5" data-focus-y="77.9" data-pin="pin-aurum">
+            <span class="gv-label">03 · Aurum Stage</span>
+            <p>Il palco del piano terra, a due passi dalla pista e dalle scale per il primo piano.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="35.0" data-focus-y="42.1" data-pin="pin-bar">
+            <span class="gv-label">04 · Bar</span>
+            <p>Open bar dalle 23 alle 5.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="12.5" data-focus-y="50.0" data-pin="pin-terrazzino">
+            <span class="gv-label">05 · Terrazzino</span>
+            <p>Una striscia di terrazza lungo tutto il piano terra, per una pausa lontano dalle casse.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="35.0" data-focus-y="75.0" data-pin="pin-calcetto">
+            <span class="gv-label">06 · Room Calcetto</span>
+            <p>La stanza del calcetto, al piano terra.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="27.5" data-focus-y="17.1" data-pin="pin-wc-donne">
+            <span class="gv-label">07 · WC Donne</span>
+            <p>Bagno del piano terra, accanto all'ingresso.</p>
+        </article>
+        <article class="gv-beat" data-level="terra" data-focus-x="42.5" data-focus-y="17.1" data-pin="pin-wc-uomini">
+            <span class="gv-label">08 · WC Uomini</span>
+            <p>Bagno del piano terra, accanto all'ingresso.</p>
+        </article>
+        <article class="gv-beat" data-level="primo">
+            <span class="gv-label">Primo piano</span>
+            <h3>Si sale, e la festa continua</h3>
+            <p>Il secondo stage della notte, il Nox Stage, con l'area living, il bagno del piano e il terrazzino chill.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="40.0" data-focus-y="28.6" data-pin="pin-nox">
+            <span class="gv-label">01 · Nox Stage</span>
+            <p>Il palco del primo piano: cambia la sala, cambia la musica.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="52.5" data-focus-y="71.4" data-pin="pin-living">
+            <span class="gv-label">02 · Area Living</span>
+            <p>Lo spazio per sedersi un momento senza perdere la festa di vista.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="17.5" data-focus-y="71.4" data-pin="pin-wc-primo">
+            <span class="gv-label">03 · WC</span>
+            <p>Il bagno del primo piano.</p>
+        </article>
+        <article class="gv-beat" data-level="primo" data-focus-x="85.0" data-focus-y="50.0" data-pin="pin-chill">
+            <span class="gv-label">04 · Terrazzino Chill</span>
+            <p>Più raccolto del terrazzino al piano terra, per una pausa più lunga.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino">
+            <span class="gv-label">Giardino</span>
+            <h3>Dove arrivi</h3>
+            <p>Il cancello, il controllo dei biglietti e il giardino della villa.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino" data-focus-x="67.5" data-focus-y="14.3" data-pin="pin-cancello">
+            <span class="gv-label">01 · Cancello d'ingresso</span>
+            <p>Il cancello del giardino: il primo punto della serata per chi arriva.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino" data-focus-x="49.0" data-focus-y="35.7" data-pin="pin-controllo">
+            <span class="gv-label">02 · Controllo biglietti</span>
+            <p>Qui si mostra il biglietto prima di entrare.</p>
+        </article>
+        <article class="gv-beat" data-level="giardino" data-focus-x="72.0" data-focus-y="60.0" data-pin="pin-giardino">
+            <span class="gv-label">03 · Giardino</span>
+            <p>Cosa ci sarà in giardino lo diciamo presto.</p>
+        </article>
+        </div>
+
+        <div class="gv-palco-col">
+            <div class="gv-livelli" role="group" aria-label="Piano della villa">
+                <button type="button" class="gv-livello is-active" data-goto="terra">Piano terra</button>
+                <button type="button" class="gv-livello" data-goto="primo">Primo piano</button>
+                <button type="button" class="gv-livello" data-goto="giardino">Giardino</button>
+            </div>
+            <div class="gv-palco" id="gv-palco">
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+                    <pattern id="gvErba" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="rgba(143,184,138,.10)"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(143,184,138,.25)" stroke-width="1"/></pattern>
+                </defs></svg>
+
+                <div class="gv-piano is-active" data-layer="terra">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="plan-outline" x="50" y="50" width="900" height="600" rx="4"/>
+          <rect class="room t-out" x="50" y="50" width="150" height="600"/><text class="code" x="64" y="76">05</text><text class="lbl" x="125" y="150" transform="rotate(-90 125 150)">Terrazzino</text>
+          <rect class="room t-wet" x="200" y="50" width="150" height="140"/><text class="code" x="214" y="76">07</text><text class="lbl" x="275" y="178">WC Donne</text>
+          <rect class="room t-wet" x="350" y="50" width="150" height="140"/><text class="code" x="364" y="76">08</text><text class="lbl" x="425" y="178">WC Uomini</text>
+          <rect class="room t-bar" x="200" y="190" width="300" height="210"/><text class="code" x="214" y="216">04</text><text class="lbl" x="350" y="230">Bar</text>
+          <rect class="room t-ut" x="200" y="400" width="300" height="250"/><text class="code" x="214" y="426">06</text><text class="lbl" x="350" y="450">Room Calcetto</text>
+          <rect class="room" x="500" y="50" width="200" height="40"/><text class="code" x="514" y="76">01</text><text class="lbl ingresso" x="600" y="38">Ingresso</text>
+          <path class="porta" d="M 596 90 A 24 24 0 0 1 572 66"/><line class="porta-anta" x1="596" y1="90" x2="572" y2="66"/>
+          <rect class="room" x="500" y="90" width="350" height="350"/><text class="code" x="514" y="116">02</text><text class="lbl" x="675" y="150">Sala DJ</text>
+          <rect class="room is-stage" x="500" y="440" width="350" height="210"/><text class="code" x="514" y="466">03</text><text class="lbl stage" x="675" y="492">Aurum Stage</text>
+          <rect class="room t-ut" x="850" y="440" width="100" height="210"/><text class="lbl" x="900" y="480" font-size="12" transform="rotate(-90 900 480)">Scale ↑</text>
+          <g class="compass" transform="translate(905,90)"><circle r="22" fill="none" stroke="var(--oro)" stroke-width="1.3"/><line x1="0" y1="10" x2="0" y2="-14" stroke="var(--oro)" stroke-width="1.3"/><text x="0" y="-22" text-anchor="middle" fill="var(--oro)" font-size="12">N</text></g>
+          <g class="scalebar" transform="translate(70,618)"><line x1="0" y1="0" x2="60" y2="0"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="60" y1="-4" x2="60" y2="4"/><text x="30" y="16" text-anchor="middle">5 m</text></g>
+                    </svg>
+                    <div class="pins">
+          <button type="button" class="gv-pin pin--info" id="pin-ingresso" style="left:60.0%; top:10.0%" data-kind="info" data-name="Ingresso" data-desc="L'ingresso della villa: da qui comincia la notte." aria-label="Ingresso"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-saladj" style="left:67.5%; top:37.9%" data-kind="info" data-name="Sala DJ" data-desc="Luci basse e pista aperta: si balla finché c'è qualcuno in pista." aria-label="Sala DJ"></button>
+          <button type="button" class="gv-pin pin--stage" id="pin-aurum" style="left:67.5%; top:77.9%" data-kind="stage" data-name="Aurum Stage" data-desc="Il palco del piano terra, a due passi dalla pista e dalle scale per il primo piano." aria-label="Aurum Stage"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-bar" style="left:35.0%; top:42.1%" data-kind="info" data-name="Bar" data-desc="Open bar dalle 23 alle 5." aria-label="Bar"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-terrazzino" style="left:12.5%; top:50.0%" data-kind="info" data-name="Terrazzino" data-desc="Una striscia di terrazza lungo tutto il piano terra, per una pausa lontano dalle casse." aria-label="Terrazzino"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-calcetto" style="left:35.0%; top:75.0%" data-kind="info" data-name="Room Calcetto" data-desc="La stanza del calcetto, al piano terra." aria-label="Room Calcetto"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-wc-donne" style="left:27.5%; top:17.1%" data-kind="info" data-name="WC Donne" data-desc="Bagno del piano terra, accanto all'ingresso." aria-label="WC Donne"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-wc-uomini" style="left:42.5%; top:17.1%" data-kind="info" data-name="WC Uomini" data-desc="Bagno del piano terra, accanto all'ingresso." aria-label="WC Uomini"></button>
+                    </div>
+                </div>
+
+                <div class="gv-piano" data-layer="primo">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="plan-outline" x="50" y="50" width="900" height="600" rx="4"/>
+          <rect class="room is-stage" x="50" y="50" width="700" height="300"/><text class="code" x="64" y="76">01</text><text class="lbl stage" x="400" y="118">Nox Stage</text>
+          <rect class="room t-wet" x="50" y="350" width="250" height="300"/><text class="code" x="64" y="376">03</text><text class="lbl" x="175" y="400">WC</text>
+          <rect class="room" x="300" y="350" width="450" height="300"/><text class="code" x="314" y="376">02</text><text class="lbl" x="525" y="400">Area Living</text>
+          <rect class="room t-out" x="750" y="50" width="200" height="600"/><text class="code" x="764" y="76">04</text><text class="lbl" x="850" y="160" transform="rotate(-90 850 160)">Terrazzino Chill</text>
+          <g class="compass" transform="translate(905,90)"><circle r="22" fill="none" stroke="var(--oro)" stroke-width="1.3"/><line x1="0" y1="10" x2="0" y2="-14" stroke="var(--oro)" stroke-width="1.3"/><text x="0" y="-22" text-anchor="middle" fill="var(--oro)" font-size="12">N</text></g>
+          <g class="scalebar" transform="translate(70,618)"><line x1="0" y1="0" x2="60" y2="0"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="60" y1="-4" x2="60" y2="4"/><text x="30" y="16" text-anchor="middle">5 m</text></g>
+                    </svg>
+                    <div class="pins">
+          <button type="button" class="gv-pin pin--stage" id="pin-nox" style="left:40.0%; top:28.6%" data-kind="stage" data-name="Nox Stage" data-desc="Il palco del primo piano: cambia la sala, cambia la musica." aria-label="Nox Stage"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-living" style="left:52.5%; top:71.4%" data-kind="info" data-name="Area Living" data-desc="Lo spazio per sedersi un momento senza perdere la festa di vista." aria-label="Area Living"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-wc-primo" style="left:17.5%; top:71.4%" data-kind="info" data-name="WC" data-desc="Il bagno del primo piano." aria-label="WC"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-chill" style="left:85.0%; top:50.0%" data-kind="info" data-name="Terrazzino Chill" data-desc="Più raccolto del terrazzino al piano terra, per una pausa più lunga." aria-label="Terrazzino Chill"></button>
+                    </div>
+                </div>
+
+                <div class="gv-piano" data-layer="giardino">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="plan-outline" x="50" y="50" width="900" height="600" rx="4"/>
+          <rect x="400" y="50" width="550" height="600" fill="url(#gvErba)" opacity=".7"/>
+          <rect class="room" x="50" y="50" width="350" height="600"/><text class="lbl" x="225" y="100">Villa</text>
+          <rect class="room t-serv" x="400" y="50" width="550" height="100"/><text class="code" x="414" y="76">01</text><text class="lbl ingresso" x="675" y="38">Cancello d'ingresso</text>
+          <path class="porta" d="M 660 150 A 26 26 0 0 0 686 124"/><line class="porta-anta" x1="660" y1="150" x2="686" y2="124"/>
+          <rect class="room t-serv" x="400" y="150" width="180" height="200"/><text class="code" x="414" y="176">02</text><text class="lbl" x="490" y="315" font-size="13">Biglietti</text>
+          <rect class="room t-out" x="580" y="150" width="370" height="500"/><text class="code" x="594" y="176">03</text><text class="lbl" x="765" y="240">Giardino</text>
+          <g class="compass" transform="translate(905,90)"><circle r="22" fill="none" stroke="var(--oro)" stroke-width="1.3"/><line x1="0" y1="10" x2="0" y2="-14" stroke="var(--oro)" stroke-width="1.3"/><text x="0" y="-22" text-anchor="middle" fill="var(--oro)" font-size="12">N</text></g>
+          <g class="scalebar" transform="translate(70,618)"><line x1="0" y1="0" x2="60" y2="0"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="60" y1="-4" x2="60" y2="4"/><text x="30" y="16" text-anchor="middle">5 m</text></g>
+                    </svg>
+                    <div class="pins">
+          <button type="button" class="gv-pin pin--info" id="pin-cancello" style="left:67.5%; top:14.3%" data-kind="info" data-name="Cancello d'ingresso" data-desc="Il cancello del giardino: il primo punto della serata per chi arriva." aria-label="Cancello d'ingresso"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-controllo" style="left:49.0%; top:35.7%" data-kind="info" data-name="Controllo biglietti" data-desc="Qui si mostra il biglietto prima di entrare." aria-label="Controllo biglietti"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-giardino" style="left:72.0%; top:60.0%" data-kind="info" data-name="Giardino" data-desc="Cosa ci sarà in giardino lo diciamo presto." aria-label="Giardino"></button>
+                    </div>
+                </div>
+
+                <div class="gv-scheda" id="gv-scheda" role="dialog" aria-labelledby="gv-scheda-nome" aria-hidden="true">
+                    <div class="gv-scheda-top">
+                        <div><span class="gv-scheda-tipo" id="gv-scheda-tipo">Spazio comune</span><h4 id="gv-scheda-nome">—</h4></div>
+                        <button type="button" class="gv-chiudi" id="gv-chiudi" aria-label="Chiudi la scheda">&times;</button>
+                    </div>
+                    <p id="gv-scheda-desc"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="biglietti" id="biglietti" aria-labelledby="biglietti-titolo">
+        <span class="gv-label">Biglietti</span>
+        <h2 id="biglietti-titolo" class="gala-h2" data-rise>Scegli il tuo ingresso</h2>
+        <p class="biglietti-intro">Il prezzo più basso è per la community, chi è già venuto a una festa Magaparty. Per tutti gli altri è aperta la 1ª release.</p>
+        <ul class="release" aria-label="Prezzi dei biglietti">
+            <li class="release-community"><span>Community</span><b>45 €</b></li>
+            <li class="release-aperta"><span>1ª release</span><b>50 €</b></li>
+            <li><span>2ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
+            <li><span>3ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
+        </ul>
+
+        <article class="biglietto" aria-labelledby="b-community">
+            <h3 id="b-community">Biglietto community</h3>
+            <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti apriamo il link per comprarlo su Posto Riservato a 45&nbsp;€.</p>
+            <form class="contanti" id="form-community" novalidate>
+                <div class="campo"><label for="c-nome">Nome</label><input type="text" id="c-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="c-cognome">Cognome</label><input type="text" id="c-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo campo-largo"><label for="c-email">Email</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="c-telefono">Telefono</label><input type="tel" id="c-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="c-nascita">Data di nascita</label><input type="date" id="c-nascita" name="nascita" required></div>
+                <div class="campo campo-largo"><label for="c-instagram">Instagram (facoltativo)</label><input type="text" id="c-instagram" name="instagram" placeholder="@nomeutente" autocomplete="off"></div>
+                <p class="contanti-nota">Usa la stessa email e lo stesso numero con cui sei venuto alle altre feste.</p>
+                <div class="spunta-riga"><input type="checkbox" id="c-termini" name="accetta_termini" required><label for="c-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per verificare la mia partecipazione alle feste Magaparty e gestire il biglietto.</label></div>
+                <p class="contanti-privacy"><a href="/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="c-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="c-invia">Verifica e sblocca il biglietto</button>
+            </form>
+            <div class="esito" id="c-esito" tabindex="-1" hidden>
+                <h4 id="c-esito-titolo"></h4>
+                <p id="c-esito-testo"></p>
+                <a class="gala-btn" id="c-esito-link" href="#" rel="noopener" target="_blank" hidden></a>
+                <span class="gala-btn gala-btn-spento" id="c-esito-spento" hidden></span>
+                <p class="contanti-nota" id="c-esito-nota"></p>
+                <button type="button" class="gala-btn gala-btn-vuoto" id="c-riprova" hidden>Riprova con altri dati</button>
+            </div>
+        </article>
+
+        <article class="biglietto biglietto-release" aria-labelledby="b-release">
+            <h3 id="b-release">1ª release · 50&nbsp;€</h3>
+            <p>Per tutti, senza verifica: si compra su Posto Riservato.</p>
+            <!-- Quando arriva il link della 1ª release: al posto di questo span metti
+                 <a class="gala-btn" href="LINK" rel="noopener" target="_blank">Compra a 50 € su Posto Riservato</a> -->
+            <span class="gala-btn gala-btn-spento" data-link-release>Link in arrivo</span>
+        </article>
+    </section>
+
+    <section class="biglietti alloggi" id="saltafila" aria-labelledby="saltafila-titolo">
+        <span class="gv-label">Saltafila</span>
+        <h2 id="saltafila-titolo" class="gala-h2" data-rise>Al bar, senza fila</h2>
+        <ul class="release" aria-label="Prezzi del saltafila">
+            <li class="release-community"><span>In prevendita</span><b>20 €</b></li>
+            <li><span>Durante la serata</span><b>30 €</b></li>
+        </ul>
+        <article class="biglietto" aria-labelledby="s-titolo">
+            <h3 id="s-titolo">Prendilo adesso</h3>
+            <p id="s-intro">Una fila dedicata al bar per tutta la notte. Compila i tuoi dati: ti mandiamo via email il QR Magaverse. Ti contattiamo per il pagamento e, appena lo riceviamo, lo attiviamo.</p>
+            <form class="contanti" id="form-saltafila" novalidate>
+                <div class="campo"><label for="s-nome">Nome</label><input type="text" id="s-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="s-cognome">Cognome</label><input type="text" id="s-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo campo-largo"><label for="s-email">Email (qui arriva il QR)</label><input type="email" id="s-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="s-telefono">Telefono</label><input type="tel" id="s-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="s-nascita">Data di nascita</label><input type="date" id="s-nascita" name="nascita" required></div>
+                <div class="campo campo-largo"><label for="s-instagram">Instagram (facoltativo)</label><input type="text" id="s-instagram" name="instagram" placeholder="@nomeutente" autocomplete="off"></div>
+                <div class="spunta-riga"><input type="checkbox" id="s-termini" name="accetta_termini" required><label for="s-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per gestire il saltafila del Maga Gala.</label></div>
+                <p class="contanti-privacy"><a href="/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="s-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="s-invia">Richiedi il saltafila</button>
+            </form>
+            <div class="esito" id="s-esito" tabindex="-1" hidden>
+                <h4>Richiesta inviata</h4>
+                <p>Controlla la tua email, anche nello spam: trovi il QR Magaverse. Non è ancora attivo: ti contattiamo per il pagamento e, appena lo riceviamo, lo attiviamo.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="biglietti alloggi" id="dormire" aria-labelledby="dormire-titolo">
+        <span class="gv-label">Dove dormire</span>
+        <h2 id="dormire-titolo" class="gala-h2" data-rise>Dormire dopo la festa</h2>
+        <p class="biglietti-intro"><span class="in-prep">In preparazione</span> Stiamo preparando le soluzioni per dormire dopo la festa. Lascia i tuoi dati: ti ricontattiamo con tutte le informazioni appena sono pronte.</p>
+        <article class="biglietto" aria-label="Richiesta informazioni sugli alloggi">
+            <form class="contanti" id="form-alloggi" novalidate>
+                <div class="campo"><label for="a-nome">Nome</label><input type="text" id="a-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="a-cognome">Cognome</label><input type="text" id="a-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo"><label for="a-email">Email</label><input type="email" id="a-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="a-telefono">Telefono</label><input type="tel" id="a-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="a-persone">Quante persone</label><select id="a-persone" name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="10">più di 8</option></select></div>
+                <div class="campo campo-largo"><label for="a-note">Note (facoltativo)</label><textarea id="a-note" name="note" rows="3" maxlength="600" placeholder="Per esempio: camera doppia, arriviamo il 31 pomeriggio"></textarea></div>
+                <div class="spunta-riga"><input type="checkbox" id="a-termini" name="accetta_termini" required><label for="a-termini">Accetto che i miei dati vengano usati per ricontattarmi sugli alloggi del Maga Gala.</label></div>
+                <p class="contanti-privacy"><a href="/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="a-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="a-invia">Ricontattatemi</button>
+            </form>
+            <div class="esito" id="a-esito" tabindex="-1" hidden>
+                <h4>Richiesta ricevuta</h4>
+                <p>Ti ricontattiamo appena le soluzioni per dormire sono pronte.</p>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="gala-footer">
+    <a href="index.html">Tutte le serate Magaparty</a>
+    <a href="halloween.html">Com'è andata Halloween in Villa</a>
+</footer>
+<footer class="mv-legale"><p>Nello Ocean Beach di Amoroso Aniello &amp; C. S.a.s. &middot; Via Mare Ionio 20, 84098 Pontecagnano Faiano (SA) &middot; P.IVA e Registro Imprese di Salerno 05971100655 &middot; REA SA-487584</p><p class="mv-legale-link"><a href="/privacy.html">Privacy</a><span aria-hidden="true">&middot;</span><a href="/cookie.html">Cookie</a></p></footer>
+</body>
+</html>
