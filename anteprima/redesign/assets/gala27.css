@@ -1,0 +1,59 @@
+/* MAGA GALA 27 · "Capodanno da sogno": la locandina del grafico che prende vita.
+   Un riquadro con le proporzioni della locandina (1080 x 1350): il video delle stelle
+   (con il "27" e l'occhio) sopra al logo in modalità screen (il nero sparisce), i testi
+   veri in HTML nelle stesse posizioni. Guida di stile: fondo #0E0D0F con grana,
+   testi #F6F0EE, palette prismatica solo sugli elementi grafici, carattere IM Fell English. */
+@font-face { font-family: 'IM Fell English'; font-style: normal; font-weight: 400; font-display: swap; src: url('/anteprima/redesign/magaparty/assets/fonts/IMFellEnglish-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'IM Fell English'; font-style: italic; font-weight: 400; font-display: swap; src: url('/anteprima/redesign/magaparty/assets/fonts/IMFellEnglish-Italic.woff2') format('woff2'); }
+
+.g27 {
+  --g27-testo: #F6F0EE;
+  position: relative; container-type: inline-size;
+  width: 100%; aspect-ratio: 1080 / 1350;
+  color: var(--g27-testo); font-family: 'IM Fell English', Georgia, serif; font-weight: 400;
+  text-align: left; line-height: 1;
+  /* fondo proprio: il video in screen si fonde con questo (dentro un riquadro con transform il fondo della pagina non conta) */
+  background: #0E0D0F url('/anteprima/redesign/magaparty/assets/gala27/grana-nero.webp') repeat;
+  isolation: isolate;
+}
+.g27 > * { position: absolute; margin: 0; }
+.g27-logo { left: 22.22%; top: 20.2%; width: 55.56%; height: auto; }
+.g27-stelle { inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
+.g27-maga { left: 5.7%; top: 60.8%; width: 9.6%; height: auto; }
+.g27-data { right: 7.4%; top: 59.6%; font-size: 7.1cqw; letter-spacing: .01em; font-variant-numeric: oldstyle-nums; }
+.g27 .g27-titolo { font-family: 'IM Fell English', Georgia, serif !important; font-weight: 400 !important; font-stretch: 100% !important; }
+.g27-titolo { left: 5.9%; right: 7.2%; top: 67.6%; font-size: 12.9cqw; line-height: .98; text-transform: uppercase; font-weight: 400; letter-spacing: .005em; }
+.g27-titolo > span { display: block; text-align: right; }
+.g27 i { font-style: italic; }
+.g27-riga { left: 0; right: 0; top: 90.6%; text-align: center; font-size: 4.55cqw; font-style: italic; white-space: nowrap; }
+.g27-riga img { display: inline-block; width: 3.4cqw; height: auto; margin: 0 2.2cqw; vertical-align: -.1em; }
+.g27 .g27-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* fondo nero sporco con la grana già fusa (immagine ferma: nessun costo durante lo scroll) */
+.g27-fondo { background: #0E0D0F url('/anteprima/redesign/magaparty/assets/gala27/grana-nero.webp') repeat; }
+
+/* versione ridotta dentro i blocchi del Gala di hub e Magaparty */
+.g27-mini { width: min(78vw, 400px); margin: 6px auto 4px; }
+.notte-gala .notte-testo > .g27-mini { max-width: min(78vw, 400px); }
+
+/* blocchi del Gala di hub e Magaparty nello stile del sogno: sipario ammorbidito, lilla, pulsanti prismatici */
+.hub-gala, .notte-gala.cap-gala { background: #0E0D0F url('/anteprima/redesign/magaparty/assets/gala27/grana-nero.webp') repeat !important; color: #F6F0EE; font-family: 'IM Fell English', Georgia, serif; }
+.hub-gala .hg-luce, .notte-gala .cap-luce { background: radial-gradient(38% 34% at 50% 48%, rgba(156,140,224,.30), transparent 70%), radial-gradient(60% 40% at 50% 100%, rgba(212,97,168,.14), transparent 70%); }
+.hub-gala .hg-telo, .notte-gala .telo {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,.6) 100%),
+    repeating-linear-gradient(90deg, #2A0716 0, #6E1434 22px, #93264F 34px, #6E1434 46px, #2A0716 68px);
+}
+.hub-gala .hg-mantovana, .notte-gala .mantovana {
+  background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0) 60%), repeating-linear-gradient(90deg, #2A0716 0 18px, #7E1C40 30px, #2A0716 48px);
+}
+.hub-gala .hg-quando, .notte-gala .notte-quando { color: #B7AAF0; font-family: 'IM Fell English', Georgia, serif; font-weight: 400; font-style: italic; font-size: 18px; }
+.hub-gala .hg-frase, .notte-gala .notte-frase { font-family: 'IM Fell English', Georgia, serif; font-size: clamp(18px, 1.8vw, 21px); }
+.hub-gala .hg-conto, .notte-gala .gala-conto { font-family: 'IM Fell English', Georgia, serif; font-style: italic; color: rgba(246,240,238,.85); }
+.hub-gala .hg-conto b, .notte-gala .gala-conto b { font-family: 'IM Fell English', Georgia, serif; font-weight: 400; font-style: normal; color: #B7AAF0; }
+body .hub-gala .hg-btn, body .notte-gala .cap-btn {
+  background: linear-gradient(100deg, #ED80BA 0%, #9C8CE0 45%, #5CC9BF 100%); color: #0E0D0F;
+  font-family: 'IM Fell English', Georgia, serif; font-weight: 400; font-size: 18px;
+  box-shadow: 0 10px 30px -12px rgba(156,140,224,.8);
+}
+body .hub-gala .hg-btn-vuoto, body .notte-gala .cap-btn-vuoto { background: rgba(14,13,15,.6); color: #F6F0EE; box-shadow: inset 0 0 0 1px rgba(156,140,224,.7); }

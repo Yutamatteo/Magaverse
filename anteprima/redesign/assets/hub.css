@@ -397,7 +397,7 @@ body.hub {
 @media (prefers-reduced-motion: no-preference) {
   .mv-js .hg-telo { animation: hg-apri 1.6s cubic-bezier(.65,0,.35,1) .35s both; }
   @keyframes hg-apri { from { transform: scaleX(1); } to { transform: scaleX(.08); } }
-  .mv-js .hg-nome { animation: hg-nome 1.4s cubic-bezier(.19,1,.22,1) .7s both; }
+  .mv-js .hub-gala .g27-mini { animation: hg-nome 1.4s cubic-bezier(.19,1,.22,1) .7s both; }
   @keyframes hg-nome { from { transform: scale(.86); opacity: 0; } to { transform: none; opacity: 1; } }
   .mv-js .hg-quando, .mv-js .hg-frase, .mv-js .hg-conto, .mv-js .hg-link { animation: hg-sale .8s cubic-bezier(.19,1,.22,1) both; }
   .mv-js .hg-quando { animation-delay: .55s; }
@@ -409,7 +409,7 @@ body.hub {
   @supports (animation-timeline: view()) {
     .mv-js .hub-gala { view-timeline: --hg block; }
     .mv-js .hg-telo { animation: hg-apri linear both; animation-timeline: --hg; animation-range: entry 0% cover 50%; }
-    .mv-js .hg-nome { animation: hg-nome linear both; animation-timeline: --hg; animation-range: entry 15% entry 75%; }
+    .mv-js .hub-gala .g27-mini { animation: hg-nome linear both; animation-timeline: --hg; animation-range: entry 15% entry 75%; }
     .mv-js .hg-quando, .mv-js .hg-frase, .mv-js .hg-conto, .mv-js .hg-link { animation: hg-sale linear both; animation-timeline: --hg; animation-delay: 0s; }
     .mv-js .hg-quando { animation-range: entry 10% entry 60%; }
     .mv-js .hg-frase { animation-range: entry 25% entry 75%; }

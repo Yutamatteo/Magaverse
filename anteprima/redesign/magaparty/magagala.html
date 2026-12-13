@@ -7,14 +7,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#070405">
-    <title>Maga Gala · Capodanno 31.12 · Magaparty</title>
+    <title>Maga Gala · Capodanno da sogno · 31.12 · Magaparty</title>
 <meta property="og:url" content="https://www.magaverse.it/anteprima/redesign/magaparty/magagala.html">
     <meta name="description" content="Maga Gala, il Capodanno di Magaparty: giovedì 31.12 dalle 23 in Via Maiori 1 a Magazzeno, open bar fino alle 5, fuochi e brindisi a mezzanotte.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="it_IT">
-    <meta property="og:title" content="Maga Gala · Capodanno 31.12 · Magaparty">
+    <meta property="og:title" content="Maga Gala · Capodanno da sogno · 31.12">
     <meta property="og:description" content="Giovedì 31.12 dalle 23 in Via Maiori 1 a Magazzeno, open bar fino alle 5, fuochi d'artificio e brindisi a mezzanotte: il Capodanno di Magaparty.">
-    <meta property="og:image" content="https://www.magaverse.it/magaparty/assets/img/og-magagala.jpg">
+    <meta property="og:image" content="https://www.magaverse.it/magaparty/assets/img/og-magagala-27.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -25,24 +25,25 @@
      "startDate":"2026-12-31T23:00:00+01:00","eventStatus":"https://schema.org/EventScheduled",
      "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
      "location":{"@type":"Place","name":"Via Maiori 1, Magazzeno","address":{"@type":"PostalAddress","streetAddress":"Via Maiori 1","addressLocality":"Magazzeno","addressRegion":"SA","addressCountry":"IT"}},
-     "image":"https://www.magaverse.it/magaparty/assets/img/og-magagala.jpg",
+     "image":"https://www.magaverse.it/magaparty/assets/img/og-magagala-27.jpg",
      "offers":{"@type":"AggregateOffer","lowPrice":"45","priceCurrency":"EUR","url":"https://www.magaverse.it/magaparty/magagala.html"},
      "organizer":{"@type":"Organization","name":"Magaparty","url":"https://www.magaverse.it/magaparty/"},
      "url":"https://www.magaverse.it/magaparty/magagala.html"}
     </script>
     <script>document.documentElement.classList.add('mv-js');setTimeout(function(){if(!window.__mvOk)document.documentElement.classList.add('mv-fallback')},2500)</script>
-    <link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/anteprima/redesign/assets/maga-base.css">
     <link rel="stylesheet" href="/anteprima/redesign/assets/transizioni.css">
     <link rel="stylesheet" href="/anteprima/redesign/assets/motion.css">
     <link rel="stylesheet" href="assets/magagala.css">
     <link rel="stylesheet" href="assets/gala-villa.css">
+    <link rel="stylesheet" href="/anteprima/redesign/assets/gala27.css">
+    <link rel="preload" href="/anteprima/redesign/magaparty/assets/fonts/IMFellEnglish-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/anteprima/redesign/assets/motion.js" defer></script>
     <script src="assets/magagala.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
     <script src="assets/gala-biglietti.js" defer></script>
     <script src="assets/gala-villa.js" defer></script>
+    <script src="/anteprima/redesign/assets/gala27.js" defer></script>
 <script src="/anteprima/redesign/assets/consenso.js" defer></script>
 <link rel="stylesheet" href="/anteprima/redesign/assets/legale.css">
 </head>
@@ -58,17 +59,21 @@
                 <a href="index.html">‹ Magaparty</a>
                 <a href="https://www.instagram.com/_magaparty">Instagram</a>
             </div>
-            <canvas class="polvere" data-polvere aria-hidden="true"></canvas>
             <div class="sipario-luce" aria-hidden="true"></div>
-            <div class="sipario-faro" data-faro aria-hidden="true"><div class="sipario-faro-trama"></div></div>
 
+            <!-- dietro il sipario: la locandina del grafico che prende vita (assets/gala27.css) -->
             <div class="gala-titolo-box">
-                <p class="gala-sopra">Magaparty presenta</p>
-                <h1 id="gala-titolo" class="gala-titolo">
-                    <span class="gala-maga">Maga</span>
-                    <span class="gala-gala">Gala</span>
-                </h1>
-                <p class="gala-sotto">Capodanno · 31.12 · dalle 23</p>
+                <div class="g27">
+                    <img class="g27-logo" src="/anteprima/redesign/magaparty/assets/gala27/logo-maga-gala.svg" alt="Maga Gala 27" width="600" height="240">
+                    <video class="g27-stelle" data-g27-video muted loop playsinline preload="metadata" poster="/anteprima/redesign/magaparty/assets/gala27/stelle-ferme.webp" aria-hidden="true">
+                        <source src="/anteprima/redesign/magaparty/assets/gala27/stelle.webm" type="video/webm">
+                        <source src="/anteprima/redesign/magaparty/assets/gala27/stelle.mp4" type="video/mp4">
+                    </video>
+                    <img class="g27-maga" src="/anteprima/redesign/magaparty/assets/gala27/logo-maga.svg" alt="Magaparty" width="386" height="214">
+                    <p class="g27-data">31 <i>dic</i> 2026</p>
+                    <h1 id="gala-titolo" class="g27-titolo"><span class="g27-sr">Maga Gala · </span>Capodanno <span><i>da</i> sogno</span></h1>
+                    <p class="g27-riga">open bar<img src="/anteprima/redesign/magaparty/assets/gala27/separatore.svg" alt=" · ">posti limitati<img src="/anteprima/redesign/magaparty/assets/gala27/separatore.svg" alt=" · ">non fartelo raccontare</p>
+                </div>
             </div>
 
             <div class="telo telo-sx" aria-hidden="true"></div>
@@ -131,9 +136,9 @@
         </div>
         <figure class="ultimo" data-reveal>
             <div class="ultimo-cornice" data-tilt="7">
-                <img src="assets/img/magagala-2025.webp" alt="Locandina del Maga Gala del 31 dicembre 2025: festa in villa, open bar" width="720" height="900" loading="lazy">
+                <img src="/anteprima/redesign/magaparty/assets/gala27/locandina.webp" alt="Locandina del Maga Gala, Capodanno da sogno, 31 dicembre 2026: open bar, posti limitati, non fartelo raccontare" width="720" height="900" loading="lazy">
             </div>
-            <figcaption>L'ultimo Maga Gala, 31 dicembre 2025. La locandina di quest'anno è in arrivo.</figcaption>
+            <figcaption>La locandina di quest'anno: Capodanno da sogno.</figcaption>
         </figure>
     </section>
 
