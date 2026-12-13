@@ -25,7 +25,7 @@
      "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
      "location":{"@type":"Place","name":"Via Maiori 1, Magazzeno","address":{"@type":"PostalAddress","streetAddress":"Via Maiori 1","addressLocality":"Magazzeno","addressRegion":"SA","addressCountry":"IT"}},
      "image":"https://www.magaverse.it/magaparty/assets/img/og-magagala-27.jpg",
-     "offers":{"@type":"AggregateOffer","lowPrice":"45","priceCurrency":"EUR","url":"https://www.magaverse.it/magaparty/magagala.html"},
+     "offers":{"@type":"AggregateOffer","lowPrice":"45","highPrice":"50","priceCurrency":"EUR","url":"https://www.magaverse.it/magaparty/magagala.html"},
      "organizer":{"@type":"Organization","name":"Magaparty","url":"https://www.magaverse.it/magaparty/"},
      "url":"https://www.magaverse.it/magaparty/magagala.html"}
     </script>
@@ -123,7 +123,7 @@
                 <div><dt>Mezzanotte</dt><dd>Fuochi d'artificio e brindisi offerto dall'organizzazione</dd></div>
                 <div><dt>Fino a quando</dt><dd>La musica si ferma quando in pista non resta più nessuno</dd></div>
                 <div><dt>Line-up</dt><dd class="presto">In arrivo</dd></div>
-                <div><dt>Biglietti</dt><dd>45 € per la community, per gli altri a release</dd></div>
+                <div><dt>Biglietti</dt><dd>45 € per la community, 50 € la 1ª release</dd></div>
                 <div><dt>Ingresso</dt><dd>Solo maggiorenni</dd></div>
             </dl>
             <p data-reveal>Le novità le diciamo prima su Instagram e Telegram.</p>
@@ -317,10 +317,10 @@
     <section class="biglietti" id="biglietti" aria-labelledby="biglietti-titolo">
         <span class="gv-label">Biglietti</span>
         <h2 id="biglietti-titolo" class="gala-h2" data-rise>Scegli il tuo ingresso</h2>
-        <p class="biglietti-intro">Il prezzo più basso è per la community: chi è già venuto a una festa Magaparty.</p>
+        <p class="biglietti-intro">Il prezzo più basso è per la community, chi è già venuto a una festa Magaparty. Per tutti gli altri è aperta la 1ª release.</p>
         <ul class="release" aria-label="Prezzi dei biglietti">
             <li class="release-community"><span>Community</span><b>45 €</b></li>
-            <li><span>1ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
+            <li class="release-aperta"><span>1ª release</span><b>50 €</b></li>
             <li><span>2ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
             <li><span>3ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
         </ul>
@@ -349,6 +349,14 @@
                 <p class="contanti-nota" id="c-esito-nota"></p>
                 <button type="button" class="gala-btn gala-btn-vuoto" id="c-riprova" hidden>Riprova con altri dati</button>
             </div>
+        </article>
+
+        <article class="biglietto biglietto-release" aria-labelledby="b-release">
+            <h3 id="b-release">1ª release · 50&nbsp;€</h3>
+            <p>Per tutti, senza verifica: si compra su Posto Riservato.</p>
+            <!-- Quando arriva il link della 1ª release: al posto di questo span metti
+                 <a class="gala-btn" href="LINK" rel="noopener" target="_blank">Compra a 50 € su Posto Riservato</a> -->
+            <span class="gala-btn gala-btn-spento" data-link-release>Link in arrivo</span>
         </article>
     </section>
 
