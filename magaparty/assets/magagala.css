@@ -13,16 +13,18 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body.gala {
-  --nero: #070405;
-  --velluto: #8E0B16;
-  --velluto-scuro: #3A0309;
-  --rosso: #E0182B;
-  --oro: #E9C77B;
-  --avorio: #F6EFE4;
-  --serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
-  --corsivo: 'Pinyon Script', 'Snell Roundhand', cursive;
-  margin: 0; background: var(--nero); color: var(--avorio);
-  font-family: var(--mv-font); font-size: 17px; line-height: 1.6;
+  /* Capodanno da sogno (kit del grafico, 13/12): nero sporco, lilla al posto dell'oro, IM Fell English */
+  --nero: #0E0D0F;
+  --velluto: #6E1434;
+  --velluto-scuro: #2A0716;
+  --rosso: #D461A8;
+  --oro: #B7AAF0;
+  --avorio: #F6F0EE;
+  --serif: 'IM Fell English', Georgia, serif;
+  --corsivo: 'IM Fell English', Georgia, serif;
+  --prisma: linear-gradient(100deg, #ED80BA 0%, #9C8CE0 45%, #5CC9BF 100%);
+  margin: 0; background: var(--nero) url('/magaparty/assets/gala27/grana-nero.webp') repeat; color: var(--avorio);
+  font-family: 'IM Fell English', Georgia, serif; font-size: 19px; line-height: 1.5;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 .gala a { color: inherit; }
@@ -38,7 +40,7 @@ body.gala {
   font-size: 15px; font-weight: 600;
   transition: background-color .35s, box-shadow .35s;
 }
-.gala-bar.e-piena { background: rgba(7,4,5,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(233,199,123,.18); }
+.gala-bar.e-piena { background: rgba(7,4,5,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(156,140,224,.18); }
 .gala-back { text-decoration: none; color: rgba(246,239,228,.85); }
 .gala-back::before { content: "‹ "; }
 .gala-bar-centro { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: .04em; color: var(--oro); }
@@ -52,15 +54,15 @@ body.gala {
   position: relative; min-height: 100vh; min-height: 100svh;
   overflow: hidden; isolation: isolate;
   display: grid; place-items: center;
-  background: radial-gradient(60% 55% at 50% 52%, #2A1206 0%, #120705 45%, var(--nero) 80%);
+  background: var(--nero) url('/magaparty/assets/gala27/grana-nero.webp') repeat;
 }
 .mv-js .sipario-fermo { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
 
 .sipario-luce {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(34% 30% at 50% 50%, rgba(233,199,123,.30), transparent 70%),
-    radial-gradient(70% 50% at 50% 100%, rgba(224,24,43,.18), transparent 70%);
+    radial-gradient(34% 30% at 50% 50%, rgba(156,140,224,.30), transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, rgba(212,97,168,.18), transparent 70%);
   opacity: calc(.45 + var(--apri) * .55);
 }
 .polvere { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -84,7 +86,7 @@ body.gala {
   display: block; font-family: var(--corsivo); font-weight: 400;
   font-size: clamp(96px, 26vw, 300px); line-height: .7;
   color: var(--rosso); margin-top: -.18em; margin-left: .4em;
-  text-shadow: 0 0 34px rgba(224,24,43,.55), 0 0 2px rgba(255,120,120,.6);
+  text-shadow: 0 0 34px rgba(212,97,168,.55), 0 0 2px rgba(255,120,120,.6);
 }
 .gala-sotto {
   margin: 26px 0 0; font-family: var(--serif); font-weight: 500; text-transform: uppercase;
@@ -97,13 +99,13 @@ body.gala {
   background:
     linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,.55) 100%),
     repeating-linear-gradient(90deg,
-      var(--velluto-scuro) 0px, var(--velluto) 22px, #C0172A 34px, var(--velluto) 46px, var(--velluto-scuro) 68px);
+      var(--velluto-scuro) 0px, var(--velluto) 22px, #93264F 34px, var(--velluto) 46px, var(--velluto-scuro) 68px);
   box-shadow: inset 0 0 120px rgba(0,0,0,.6);
   will-change: transform;
 }
 .telo::after { /* l'orlo dorato in basso */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
-  background: linear-gradient(90deg, #8a6a2f, var(--oro), #8a6a2f);
+  background: linear-gradient(90deg, #5a4f8c, var(--oro), #5a4f8c);
   opacity: .8;
 }
 .telo-sx { left: 0; transform-origin: left center; transform: scaleX(calc(1 - var(--apri) * .86)); border-radius: 0 0 46% 0 / 0 0 7% 0; }
@@ -113,7 +115,7 @@ body.gala {
   position: absolute; left: -2%; right: -2%; top: 0; height: clamp(70px, 12vh, 120px); z-index: 5;
   background:
     linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0) 60%),
-    repeating-linear-gradient(90deg, var(--velluto-scuro) 0 18px, #A5101F 30px, var(--velluto-scuro) 48px);
+    repeating-linear-gradient(90deg, var(--velluto-scuro) 0 18px, #7E1C40 30px, var(--velluto-scuro) 48px);
   -webkit-mask: radial-gradient(28px 18px at 50% 100%, transparent 98%, #000) 0 0 / 56px 100%;
           mask: radial-gradient(28px 18px at 50% 100%, transparent 98%, #000) 0 0 / 56px 100%;
   box-shadow: 0 10px 30px rgba(0,0,0,.5);
@@ -127,7 +129,7 @@ body.gala {
   translate: -50% 0; text-align: center;
   font-family: var(--serif); font-weight: 500; text-transform: uppercase; white-space: nowrap;
   letter-spacing: .16em; font-size: clamp(11px, 3.1vw, 15px); line-height: 1.3; color: var(--oro);
-  background: rgba(7,4,5,.82); box-shadow: 0 0 0 1px rgba(233,199,123,.35);
+  background: rgba(7,4,5,.82); box-shadow: 0 0 0 1px rgba(156,140,224,.35);
   opacity: calc(1 - (var(--apri) - .22) * 4);
 }
 /* Azione sopra la piega: resta visibile (e raggiungibile) per tutta la scena, sotto la targhetta della data,
@@ -156,7 +158,7 @@ body.gala {
      (animare text-shadow ridisegnava il titolo gigante a ogni fotogramma) */
   .gala-titolo::before {
     content: ""; position: absolute; inset: 20% 5% 0 15%; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(224,24,43,.38), transparent);
+    background: radial-gradient(closest-side, rgba(212,97,168,.38), transparent);
     opacity: .2; will-change: opacity; animation: gala-alone 3.5s ease-in-out infinite alternate;
   }
   @keyframes gala-alone { to { opacity: 1; } }
@@ -207,7 +209,7 @@ body.gala {
 /* ── Conto alla rovescia ── */
 .mezzanotte { padding: 96px clamp(18px, 4vw, 48px) 40px; text-align: center; }
 .gala-h2 {
-  margin: 0 0 22px; font-family: var(--serif) !important; font-weight: 500 !important; font-stretch: 100% !important;
+  margin: 0 0 22px; font-family: var(--serif) !important; font-weight: 400 !important; font-stretch: 100% !important;
   font-size: clamp(30px, 5vw, 54px) !important; letter-spacing: .01em !important; line-height: 1.05;
 }
 .conto { display: flex; justify-content: center; gap: clamp(12px, 4vw, 48px); flex-wrap: wrap; }
@@ -215,7 +217,7 @@ body.gala {
 .conto span {
   display: block; font-family: var(--serif); font-weight: 500; font-variant-numeric: lining-nums tabular-nums;
   font-size: clamp(54px, 11vw, 120px); line-height: 1; color: var(--oro);
-  text-shadow: 0 0 30px rgba(233,199,123,.25);
+  text-shadow: 0 0 30px rgba(156,140,224,.25);
 }
 .conto small { display: block; margin-top: 8px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: rgba(246,239,228,.7); }
 
@@ -238,19 +240,19 @@ body.gala {
 .cosa-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .gala-btn {
   display: inline-block; text-decoration: none; padding: 13px 22px; border-radius: 999px;
-  font-weight: 700; font-size: 15px; background: var(--rosso); color: #fff;
-  box-shadow: 0 10px 30px -10px rgba(224,24,43,.7);
+  font-weight: 400; font-size: 18px; background: var(--prisma); color: #0E0D0F;
+  box-shadow: 0 10px 30px -10px rgba(212,97,168,.7);
   transition: transform .3s cubic-bezier(.19,1,.22,1), background-color .2s;
 }
-.gala-btn:hover { transform: translateY(-2px); background: #F2283B; }
-.gala-btn-vuoto { background: transparent; color: var(--avorio); box-shadow: inset 0 0 0 1px rgba(233,199,123,.6); }
-.gala-btn-vuoto:hover { background: rgba(233,199,123,.12); }
+.gala-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.gala-btn-vuoto { background: transparent; color: var(--avorio); box-shadow: inset 0 0 0 1px rgba(156,140,224,.6); }
+.gala-btn-vuoto:hover { background: rgba(156,140,224,.12); }
 
 .ultimo { margin: 0; justify-self: center; width: min(100%, 380px); perspective: 900px; }
 .ultimo-cornice {
   padding: 10px; border-radius: 6px;
-  background: linear-gradient(135deg, #7a5a22, var(--oro) 30%, #8a6a2f 55%, var(--oro) 80%, #6b4e1c);
-  box-shadow: 0 30px 70px -20px rgba(224,24,43,.45);
+  background: linear-gradient(135deg, #4c4380, var(--oro) 30%, #5a4f8c 55%, var(--oro) 80%, #3f376e);
+  box-shadow: 0 30px 70px -20px rgba(212,97,168,.45);
   transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
   transition: transform .5s cubic-bezier(.19,1,.22,1);
 }
@@ -260,7 +262,7 @@ body.gala {
 @media (min-width: 860px) { .cosa { grid-template-columns: 1.1fr .9fr; } }
 
 .gala-footer {
-  border-top: 1px solid rgba(233,199,123,.18);
+  border-top: 1px solid rgba(156,140,224,.18);
   padding: 26px clamp(18px, 4vw, 48px) 44px;
   display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: center;
   font-size: 15px;
@@ -288,7 +290,7 @@ body.gala {
   .sipario-faro {
     display: block; position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
     width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; overflow: hidden;
-    background: radial-gradient(closest-side, rgba(233,199,123,.16), transparent);
+    background: radial-gradient(closest-side, rgba(156,140,224,.16), transparent);
     -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 55%, transparent 100%);
             mask: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 55%, transparent 100%);
     opacity: 0; transition: opacity .5s ease; will-change: transform;
@@ -302,7 +304,7 @@ body.gala {
 
 /* ── La notte: orari e informazioni ── */
 .notte { margin: 0 0 22px; display: grid; gap: 0; max-width: 46ch; }
-.notte > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(233,199,123,.18); }
+.notte > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(156,140,224,.18); }
 .notte dt { font-family: var(--serif); font-style: italic; color: var(--oro); }
 .notte dd { margin: 0; color: var(--avorio); }
 .notte dd.presto { color: rgba(246,239,228,.6); font-style: italic; }
@@ -315,13 +317,13 @@ body.gala {
 .biglietti-intro { margin: 0 0 28px; color: rgba(246,239,228,.8); }
 .biglietti-griglia { display: grid; gap: 20px; }
 @media (min-width: 860px) { .biglietti-griglia { grid-template-columns: 1fr 1.2fr; align-items: start; } }
-.biglietto { border: 1px solid rgba(233,199,123,.28); border-radius: 14px; padding: 24px clamp(18px, 3vw, 28px); background: rgba(142,11,22,.12); }
-.biglietto h3 { margin: 0 0 8px; font-family: var(--serif) !important; font-weight: 500 !important; font-stretch: 100% !important; letter-spacing: .01em !important; font-size: 30px !important; color: var(--oro); }
+.biglietto { border: 1px solid rgba(156,140,224,.28); border-radius: 14px; padding: 24px clamp(18px, 3vw, 28px); background: rgba(156,140,224,.06); }
+.biglietto h3 { margin: 0 0 8px; font-family: var(--serif) !important; font-weight: 400 !important; font-stretch: 100% !important; letter-spacing: .01em !important; font-size: 30px !important; color: var(--oro); }
 .biglietto > p { margin: 0 0 18px; color: rgba(246,239,228,.86); }
 .gala-btn { min-height: 48px; }
 .gala-btn-spento { background: transparent; color: rgba(246,239,228,.7); box-shadow: inset 0 0 0 1px rgba(246,239,228,.3); cursor: default; }
 .gala-btn-spento:hover { transform: none; background: transparent; }
-button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; cursor: pointer; }
 .gala .gala-btn:focus-visible, .contanti input:focus-visible, .contanti select:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
 
 .contanti { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
@@ -330,7 +332,7 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 .contanti label { font-size: 15px; color: rgba(246,239,228,.8); }
 .contanti input[type=text], .contanti input[type=date], .contanti select {
   width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px;
-  border: 1px solid rgba(233,199,123,.35); background: #120a0b; color: var(--avorio);
+  border: 1px solid rgba(156,140,224,.35); background: #17151b; color: var(--avorio);
   font: inherit; font-size: 16px; color-scheme: dark;
 }
 .contanti-errore { margin: 0; color: #ff8f99; font-weight: 600; min-height: 0; }
@@ -345,12 +347,12 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 /* prezzi delle tre release */
 .release { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
 @media (max-width: 560px) { .release { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.release li { border: 1px solid rgba(233,199,123,.35); border-radius: 12px; padding: 14px 12px; text-align: center; }
+.release li { border: 1px solid rgba(156,140,224,.35); border-radius: 12px; padding: 14px 12px; text-align: center; }
 .release span { display: block; font-size: 15px; color: rgba(246,239,228,.8); }
 .release b { display: block; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--oro); }
 
 /* community in chiaro, release censurate */
-.release-community { border-color: var(--oro) !important; background: rgba(233,199,123,.08); }
+.release-community { border-color: var(--oro) !important; background: rgba(156,140,224,.08); }
 .release .censura { color: transparent; text-shadow: none; position: relative; user-select: none; }
 .release .censura::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: .62em; translate: 0 -50%; background: rgba(246,239,228,.82); border-radius: 2px; }
 .biglietti .biglietto { max-width: 760px; }
@@ -358,7 +360,7 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 /* moduli della pagina (community e alloggi) */
 .contanti input[type=email], .contanti input[type=tel], .contanti textarea {
   width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px;
-  border: 1px solid rgba(233,199,123,.35); background: #120a0b; color: var(--avorio);
+  border: 1px solid rgba(156,140,224,.35); background: #17151b; color: var(--avorio);
   font: inherit; font-size: 16px; color-scheme: dark;
 }
 .contanti textarea { resize: vertical; }
@@ -376,4 +378,11 @@ button.gala-btn { border: 0; font: inherit; font-weight: 700; font-size: 15px; c
 .esito .contanti-nota { margin-top: 16px; }
 .esito .contanti-nota a { color: var(--oro); }
 .alloggi { padding-top: 0; }
-.in-prep { display: inline-block; margin-right: 8px; padding: 2px 10px; border: 1px solid rgba(233,199,123,.6); border-radius: 999px; font-size: 13px; color: var(--oro); vertical-align: 1px; }
+.in-prep { display: inline-block; margin-right: 8px; padding: 2px 10px; border: 1px solid rgba(156,140,224,.6); border-radius: 999px; font-size: 13px; color: var(--oro); vertical-align: 1px; }
+
+/* Capodanno da sogno: dietro il sipario c'è la locandina viva (assets/gala27.css) */
+.gala-titolo-box { width: min(88vw, calc((100svh - 190px) * .8), 560px); padding: 0; }
+.gala-btn-vuoto:hover { filter: none; }
+.sipario-data { color: #F5E8DB; }
+/* lo stile base impone Archivo a tutti i titoli con !important: nelle pagine del Gala vale IM Fell English */
+body.gala h1, body.gala h2, body.gala h3, body.gala h4 { font-family: 'IM Fell English', Georgia, serif !important; font-weight: 400 !important; font-stretch: 100% !important; letter-spacing: normal; }

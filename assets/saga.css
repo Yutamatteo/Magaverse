@@ -139,7 +139,7 @@
     .notte-gala .telo-dx { animation: telo-dx linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
     @keyframes telo-sx { from { transform: scaleX(.9); } to { transform: scaleX(.08); } }
     @keyframes telo-dx { from { transform: scaleX(.9); } to { transform: scaleX(.08); } }
-    .notte-gala .gala-nome { animation: gala-nome linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    .notte-gala .g27-mini { animation: gala-nome linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
     /* solo opacità e scala: girano sul compositore (niente blur, che ridisegna a ogni fotogramma) */
     @keyframes gala-nome { from { transform: scale(.82); opacity: 0; } to { transform: none; opacity: 1; } }
   }

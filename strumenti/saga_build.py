@@ -8,19 +8,22 @@ SALTA = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else set()
 CFG = [c for c in CFG if c['id'] not in SALTA]
 N = 9  # tasselli per serata, tutti diversi (il telefono ne mostra 6)
 
+# Maga Gala 27: la locandina viva del grafico (assets/gala27.css, assets/gala27.js)
+G27 = "<div class=\"g27 g27-mini\"><img class=\"g27-logo\" src=\"/magaparty/assets/gala27/logo-maga-gala.svg\" alt=\"\" width=\"600\" height=\"240\" loading=\"lazy\"><video class=\"g27-stelle\" data-g27-video muted loop playsinline preload=\"none\" poster=\"/magaparty/assets/gala27/stelle-ferme.webp\" aria-hidden=\"true\"><source src=\"/magaparty/assets/gala27/stelle.webm\" type=\"video/webm\"><source src=\"/magaparty/assets/gala27/stelle.mp4\" type=\"video/mp4\"></video><img class=\"g27-maga\" src=\"/magaparty/assets/gala27/logo-maga.svg\" alt=\"\" width=\"386\" height=\"214\" loading=\"lazy\"><p class=\"g27-data\" aria-hidden=\"true\">31 <i>dic</i> 2026</p><p class=\"g27-titolo\" aria-hidden=\"true\">Capodanno <span><i>da</i> sogno</span></p><p class=\"g27-riga\" aria-hidden=\"true\">open bar<img src=\"/magaparty/assets/gala27/separatore.svg\" alt=\"\">posti limitati<img src=\"/magaparty/assets/gala27/separatore.svg\" alt=\"\">non fartelo raccontare</p></div>"
+
 sezioni = []
 for i, s in enumerate(CFG):
     t = s['tinta']
     link = ''.join(f'<a class="cap-btn{" cap-btn-vuoto" if k else ""}" href="{h}">{l}</a>' for k, (l, h) in enumerate(s['link']))
     testo = f'''<div class="notte-testo">
                     <p class="notte-quando">{s["quando"]}</p>
-                    <h2 id="notte-{s["id"]}"{' class="gala-nome"' if s["tipo"]=="gala" else ''}>{s["titolo"]}</h2>
+                    {(G27 + chr(10) + '                    ') if s["tipo"]=="gala" else ''}<h2 id="notte-{s["id"]}"{' class="mv-sr"' if s["tipo"]=="gala" else ''}>{s["titolo"]}</h2>
                     <p class="notte-frase">{s["frase"]}</p>{s.get("extra","")}
                     <div class="cap-link">{link}</div>
                 </div>'''
     if s['tipo'] == 'gala':
         sezioni.append(f'''<section class="notte notte-gala cap-gala" style="--tinta:{t}" aria-labelledby="notte-{s["id"]}">
-                <div class="cap-luce" aria-hidden="true"></div><canvas class="polvere" aria-hidden="true"></canvas>
+                <div class="cap-luce" aria-hidden="true"></div>
                 <div class="telo telo-sx" aria-hidden="true"></div><div class="telo telo-dx" aria-hidden="true"></div><div class="mantovana" aria-hidden="true"></div>
                 {testo}
             </section>''')
