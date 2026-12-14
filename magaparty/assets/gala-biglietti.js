@@ -230,4 +230,23 @@
       });
     });
   }
+
+  /* fasce di prezzo: toccandone una si apre solo il suo modulo e la pagina ci arriva */
+  var scelte = document.querySelectorAll('.release-scelta[data-apri]');
+  [].forEach.call(scelte, function (b) {
+    b.addEventListener('click', function () {
+      var bersaglio = document.getElementById(b.getAttribute('data-apri'));
+      if (!bersaglio) return;
+      [].forEach.call(scelte, function (x) {
+        var si = x === b;
+        x.setAttribute('aria-expanded', si ? 'true' : 'false');
+        var art = document.getElementById(x.getAttribute('data-apri'));
+        if (art) art.classList.toggle('aperto', si);
+      });
+      var riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      bersaglio.scrollIntoView({ behavior: riduci ? 'auto' : 'smooth', block: 'start' });
+      var primo = bersaglio.querySelector('input, button.gala-btn');
+      if (primo) setTimeout(function () { primo.focus({ preventScroll: true }); }, riduci ? 0 : 700);
+    });
+  });
 })();

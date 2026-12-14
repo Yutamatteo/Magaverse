@@ -155,3 +155,20 @@ body.gv {
 .gv #saltafila .release { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
 .gv .release-aperta { border-color: rgba(156,140,224,.6) !important; }
 .gv .biglietto-release { margin-top: 20px; }
+
+/* fasce di prezzo che aprono il loro modulo: un modulo alla volta (senza JavaScript restano aperti entrambi) */
+.gv .release li:has(> .release-scelta) { padding: 0; }
+.release-scelta {
+  display: block; width: 100%; min-height: 100%; padding: 14px 12px 12px; margin: 0;
+  border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer;
+  transition: background-color .3s cubic-bezier(.83,0,.17,1), transform .3s cubic-bezier(.83,0,.17,1);
+}
+.release-scelta small { display: block; margin-top: 6px; font-size: 14px; font-style: italic; color: rgba(246,240,238,.7); }
+.release-scelta:hover { background: rgba(156,140,224,.12); }
+.release-scelta:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.release-scelta[aria-expanded="true"] { background: rgba(156,140,224,.22); }
+.release-scelta[aria-expanded="true"] small { color: var(--oro); }
+.gv .release li:has(> .release-scelta[aria-expanded="true"]) { border-color: var(--oro) !important; box-shadow: 0 0 0 1px var(--oro), 0 12px 30px -14px rgba(156,140,224,.9); }
+.mv-js .scelta-biglietto:not(.aperto) { display: none; }
+.gv .biglietto-release { margin-top: 0; }
+.scelta-biglietto { scroll-margin-top: 80px; }

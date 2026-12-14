@@ -317,15 +317,15 @@
     <section class="biglietti" id="biglietti" aria-labelledby="biglietti-titolo">
         <span class="gv-label">Biglietti</span>
         <h2 id="biglietti-titolo" class="gala-h2" data-rise>Scegli il tuo ingresso</h2>
-        <p class="biglietti-intro">Il prezzo più basso è per la community, chi è già venuto a una festa Magaparty. Per tutti gli altri è aperta la 1ª release.</p>
+        <p class="biglietti-intro">Il prezzo più basso è per la community, chi è già venuto a una festa Magaparty. Per tutti gli altri è aperta la 1ª release. Tocca la tua fascia per aprire il modulo.</p>
         <ul class="release" aria-label="Prezzi dei biglietti">
-            <li class="release-community"><span>Community</span><b>45 €</b></li>
-            <li class="release-aperta"><span>1ª release</span><b>50 €</b></li>
+            <li class="release-community"><button type="button" class="release-scelta" data-apri="art-community" aria-controls="art-community" aria-expanded="false"><span>Community</span><b>45 €</b><small>Richiedi il biglietto</small></button></li>
+            <li class="release-aperta"><button type="button" class="release-scelta" data-apri="art-release" aria-controls="art-release" aria-expanded="false"><span>1ª release</span><b>50 €</b><small>Richiedi il biglietto</small></button></li>
             <li><span>2ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
             <li><span>3ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
         </ul>
 
-        <article class="biglietto" aria-labelledby="b-community">
+        <article class="biglietto scelta-biglietto" id="art-community" aria-labelledby="b-community">
             <h3 id="b-community">Biglietto community</h3>
             <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti ricontattiamo con il link per comprarlo su Posto Riservato a 45&nbsp;€.</p>
             <form class="contanti" id="form-community" novalidate>
@@ -351,7 +351,7 @@
             </div>
         </article>
 
-        <article class="biglietto biglietto-release" aria-labelledby="b-release">
+        <article class="biglietto biglietto-release scelta-biglietto" id="art-release" aria-labelledby="b-release">
             <h3 id="b-release">1ª release · 50&nbsp;€</h3>
             <p id="r-intro">Per tutti, senza verifica. Lascia i tuoi dati: ti ricontattiamo noi con il link per comprarlo su Posto Riservato.</p>
             <!-- Quando arriva il link della 1ª release: al posto del modulo metti
