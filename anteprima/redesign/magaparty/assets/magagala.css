@@ -196,6 +196,15 @@ body.gala {
       animation-range: normal, contain 0% contain 100%;
     }
     @keyframes sip-indizio { 0% { opacity: .34; } 15% { opacity: 0; } 100% { opacity: 0; } }
+    /* "Prendi il biglietto" compare solo a sipario quasi aperto (Matteo, 15/12): prima non si vede né si tocca */
+    .mv-js .sipario-biglietti { animation: sip-btn linear both; animation-timeline: --sipario; animation-range: contain 0% contain 100%; }
+    @keyframes sip-btn { 0%, 55% { opacity: 0; visibility: hidden; transform: translateY(12px); } 72%, 100% { opacity: 1; visibility: visible; transform: none; } }
+  }
+}
+/* dove manca animation-timeline il sipario lo apre magagala.js con --apri: stessa regola */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mv-js .sipario-biglietti { opacity: clamp(0, calc((var(--apri) - .62) * 5), 1); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
