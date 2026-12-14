@@ -24,6 +24,8 @@ BASE_TAG="${MV_BASE_TAG:-backup-pre-redesign-2026-11-17}"   # da qui si cercano 
 PORTA="${MV_PORTA:-8799}"
 PAGINE="${MV_PAGINE:-index.html magaparty/index.html magaparty/galleria.html magaparty/magagala.html magaparty/halloween.html oceanbeach/index.html magacard/index.html 404.html}"
 ESCLUSI='^(\.claude|anteprima|test|supabase|tools|strumenti|_prova)/|^(CNAME|skills-lock\.json|\.gitignore|\.gitattributes)$|\.md$|\.sql$|\.mp4$|ARCHIVO-OFL'
+# eccezioni agli esclusi: il video leggero delle stelle del Gala (1 MB) serve a Safari/iPhone, che non legge il webm
+CONSENTITI='^magaparty/assets/gala27/stelle\.mp4$'
 BIN="${TMPDIR:-${TMP:-/tmp}}/mvbin"; mkdir -p "$BIN"
 [ -x "$BIN/python3" ] || { printf '#!/bin/sh\nexec py "$@"\n' > "$BIN/python3"; chmod +x "$BIN/python3"; }
 PY=python3; command -v py >/dev/null 2>&1 && PY=py
@@ -54,7 +56,7 @@ echo "== 2. Costruisco il main dopo il rilascio (indice temporaneo, nessun file 
 export GIT_INDEX_FILE="$LAV/indice"
 git read-tree "$MAIN"
 git ls-tree -r -z --full-tree "$SRC" | tr '\0' '\n' | while IFS=$'\t' read -r META PERCORSO; do
-  echo "$PERCORSO" | grep -qE "$ESCLUSI" && continue
+  if ! echo "$PERCORSO" | grep -qE "$CONSENTITI"; then echo "$PERCORSO" | grep -qE "$ESCLUSI" && continue; fi
   set -- $META   # modo tipo hash
   [ "$2" = "blob" ] && printf '%s %s\t%s\n' "$1" "$3" "$PERCORSO"
 done > "$LAV/elenco"

@@ -20,7 +20,7 @@ assert guard_gala!=guard
 if os.path.isdir(DST): shutil.rmtree(DST)
 n=0
 for f in files:
-    if skip.search(f): continue
+    if skip.search(f) and f != 'magaparty/assets/gala27/stelle.mp4': continue  # il video leggero delle stelle serve a Safari/iPhone
     s=os.path.join(SRC,f); d=os.path.join(DST,f)
     if not os.path.exists(s): continue
     os.makedirs(os.path.dirname(d),exist_ok=True)
