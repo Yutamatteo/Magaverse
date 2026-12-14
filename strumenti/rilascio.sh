@@ -20,7 +20,7 @@ MODO="${1:---prova}"
 case "$MODO" in --prova|--vero) ;; *) echo "uso: bash strumenti/rilascio.sh [--prova|--vero]"; exit 2;; esac
 QUI="$(cd "$(dirname "$0")/.." && pwd)"
 SORGENTE="${MV_SORGENTE_REF:-redesign-grafica}"
-BASE_TAG="${MV_BASE_TAG:-backup-pre-redesign-2026-11-17}"   # da qui si cercano le correzioni fatte su main
+BASE_TAG="${MV_BASE_TAG:-online-redesign-20261214}"   # ultimo rilascio pubblicato: da qui si cercano le correzioni fatte su main (prima del redesign era backup-pre-redesign-2026-11-17)
 PORTA="${MV_PORTA:-8799}"
 PAGINE="${MV_PAGINE:-index.html magaparty/index.html magaparty/galleria.html magaparty/magagala.html magaparty/halloween.html oceanbeach/index.html magacard/index.html 404.html}"
 ESCLUSI='^(\.claude|anteprima|test|supabase|tools|strumenti|_prova)/|^(CNAME|skills-lock\.json|\.gitignore|\.gitattributes)$|\.md$|\.sql$|\.mp4$|ARCHIVO-OFL'
