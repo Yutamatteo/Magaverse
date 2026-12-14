@@ -98,19 +98,21 @@
     var prezzo = parseInt(r.prezzo, 10);
     if (r.community) {
       titolo.textContent = 'Fai parte della community';
-      testo.textContent = 'Il biglietto a 45 € è tuo: lo compri su Posto Riservato.';
+      /* finché non c'è il link di Posto Riservato i dati restano salvati e ricontattiamo noi */
+      testo.textContent = buono ? 'Il biglietto a 45 € è tuo: lo compri su Posto Riservato.'
+        : 'Il biglietto a 45 € è tuo. Abbiamo salvato i tuoi dati: ti ricontattiamo noi con il link per comprarlo.';
       link.textContent = 'Compra a 45 € su Posto Riservato';
-      spento.textContent = 'Link d\'acquisto in arrivo';
-      nota.textContent = buono ? '' : 'La vendita apre a breve: torna su questa pagina e rifai la verifica.';
+      nota.textContent = '';
     } else {
       titolo.textContent = 'Non fai parte della community';
-      testo.textContent = 'Non ti troviamo tra chi è già venuto a una festa Magaparty.';
+      testo.textContent = buono ? 'Non ti troviamo tra chi è già venuto a una festa Magaparty.'
+        : 'Non ti troviamo tra chi è già venuto a una festa Magaparty. Abbiamo salvato i tuoi dati: ti ricontattiamo noi per il biglietto della 1ª release' + (prezzo ? ' a ' + prezzo + ' €' : '') + '.';
       link.textContent = prezzo ? 'Clicca qui per il biglietto a ' + prezzo + ' €' : 'Clicca qui per il biglietto';
       spento.textContent = (prezzo ? 'Biglietto a ' + prezzo + ' €' : 'Biglietto') + ' · link in arrivo';
       nota.innerHTML = 'Sei già venuto ma non ti troviamo? Riprova con la stessa email e lo stesso numero usati allora, oppure <a href="https://www.instagram.com/_magaparty">scrivici su Instagram</a>.';
     }
     link.hidden = !buono;
-    spento.hidden = buono;
+    spento.hidden = true;
     if (buono) link.href = r.link;
     document.getElementById('c-intro').hidden = true;
     document.getElementById('c-riprova').hidden = r.community === true;
@@ -189,6 +191,42 @@
       }, function () {
         bs.disabled = false; bs.textContent = ets;
         ms.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+      });
+    });
+  }
+
+  /* 1ª release: per ora raccoglie i dati, ricontattiamo noi con il link di Posto Riservato */
+  var fr = document.getElementById('form-release');
+  if (fr) {
+    var er = document.getElementById('r-errore');
+    var br = document.getElementById('r-invia');
+    var etr = br.textContent;
+    var mr = preparaModulo(fr, er);
+    fr.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (br.disabled) return;
+      if (!mr.base()) return;
+      if (!mr.v('nascita')) return mr.sbaglio(mr.el.nascita, 'Inserisci la data di nascita.');
+      var anni = eta(mr.v('nascita'));
+      if (anni < 18 || anni > 110) return mr.sbaglio(mr.el.nascita, 'Il Maga Gala è solo per maggiorenni: devi avere 18 anni compiuti il 31 dicembre.');
+      if (!mr.el.accetta_termini.checked) return mr.sbaglio(mr.el.accetta_termini, 'Spunta la casella per inviare la richiesta.');
+      mr.sbaglio(null, '');
+      br.disabled = true; br.textContent = 'Invio…';
+      chiama('rpc/gala_richiesta_release', {
+        p_nome: mr.v('nome'), p_cognome: mr.v('cognome'), p_email: mr.v('email'), p_telefono: mr.v('telefono'),
+        p_nascita: mr.v('nascita'), p_instagram: mr.v('instagram'), p_termini: true
+      }).then(function (r) {
+        br.disabled = false; br.textContent = etr;
+        r = r || {};
+        if (r.errore === 'troppi') return mr.sbaglio(null, 'Abbiamo già le tue richieste di oggi: ti ricontattiamo noi.');
+        if (r.errore === 'eta') return mr.sbaglio(mr.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
+        if (r.errore) return mr.sbaglio(null, 'Controlla i dati e riprova.');
+        if (r.ok !== true) return mr.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+        document.getElementById('r-intro').hidden = true;
+        mostra(fr, document.getElementById('r-esito'));
+      }, function () {
+        br.disabled = false; br.textContent = etr;
+        mr.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
       });
     });
   }

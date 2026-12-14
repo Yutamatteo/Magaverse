@@ -147,6 +147,7 @@
       <button class="tab-btn hidden" id="tab-smistamento">Richieste</button>
       <button class="tab-btn hidden" id="tab-contanti">Contanti</button>
       <button class="tab-btn hidden" id="tab-saltafila">Saltafila</button>
+      <button class="tab-btn hidden" id="tab-galarichieste">Richieste Gala</button>
       <button class="tab-btn hidden" id="tab-postoriservato">Posto Riservato</button>
       <button class="tab-btn hidden" id="tab-costumi">Concorso Costumi</button>
       <button class="tab-btn hidden" id="tab-messaggi">Messaggi</button>
@@ -272,6 +273,25 @@
       <div id="lista-saltafila" style="margin-top:12px;"></div>
     </div>
 
+    <!-- VISTA RICHIESTE GALA (ingresso/admin/superadmin): chi ha chiesto il biglietto community o della
+         1ª release dalla pagina del Maga Gala (da ricontattare finché non c'è il link di Posto Riservato)
+         e chi ha chiesto informazioni sugli alloggi. Solo lettura ed esportazione in Excel. -->
+    <div id="vista-galarichieste" class="hidden">
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input class="mc-search" type="text" id="search-galarichieste" placeholder="Cerca per nome, cognome, email o telefono..." style="flex:1; margin-bottom:0;">
+        <select class="mc-select-evento mc-filtro-piccolo" id="filtro-tipo-galarichieste" style="margin-bottom:0;" aria-label="Tipo di richiesta">
+          <option value="tutte">Tutte</option>
+          <option value="community_si">Community (45 €)</option>
+          <option value="community_no">Non community (1ª release)</option>
+          <option value="release">1ª release (50 €)</option>
+          <option value="alloggi">Alloggi</option>
+        </select>
+        <button class="btn-ghost" id="btn-esporta-galarichieste" style="width:auto; margin:0; padding:12px 16px; white-space:nowrap;">Esporta Excel</button>
+      </div>
+      <p class="mc-sub" id="galarichieste-count" style="margin:12px 0 0;"></p>
+      <div id="lista-galarichieste" style="margin-top:12px;"></div>
+    </div>
+
     <!-- VISTA POSTO RISERVATO (ingresso/admin/superadmin): anagrafica di chi
          ha acquistato il biglietto online su Posto Riservato. Matteo carica
          i dati a mano dal pannello organizer di Posto Riservato man mano che
@@ -383,6 +403,7 @@
   const vistaSmistamento = document.getElementById('vista-smistamento');
   const vistaContanti = document.getElementById('vista-contanti');
   const vistaSaltafila = document.getElementById('vista-saltafila');
+  const vistaGalaRichieste = document.getElementById('vista-galarichieste');
   const vistaPostoRiservato = document.getElementById('vista-postoriservato');
   const vistaCostumi = document.getElementById('vista-costumi');
   const vistaMessaggi = document.getElementById('vista-messaggi');
@@ -439,6 +460,7 @@
       document.getElementById('tab-smistamento').classList.remove('hidden');
       document.getElementById('tab-contanti').classList.remove('hidden');
       document.getElementById('tab-saltafila').classList.remove('hidden');
+      document.getElementById('tab-galarichieste').classList.remove('hidden');
       document.getElementById('tab-postoriservato').classList.remove('hidden');
       document.getElementById('tab-costumi').classList.remove('hidden');
       avviaScanner();
@@ -464,6 +486,7 @@
         document.getElementById('tab-smistamento').classList.remove('hidden');
         document.getElementById('tab-contanti').classList.remove('hidden');
         document.getElementById('tab-saltafila').classList.remove('hidden');
+        document.getElementById('tab-galarichieste').classList.remove('hidden');
         document.getElementById('tab-postoriservato').classList.remove('hidden');
         document.getElementById('tab-costumi').classList.remove('hidden');
         document.getElementById('tab-messaggi').classList.remove('hidden');
@@ -481,6 +504,7 @@
     vistaSmistamento.classList.add('hidden');
     vistaContanti.classList.add('hidden');
     vistaSaltafila.classList.add('hidden');
+    vistaGalaRichieste.classList.add('hidden');
     vistaPostoRiservato.classList.add('hidden');
     vistaCostumi.classList.add('hidden');
     vistaMessaggi.classList.add('hidden');
@@ -492,6 +516,7 @@
     document.getElementById('tab-smistamento').classList.remove('active');
     document.getElementById('tab-contanti').classList.remove('active');
     document.getElementById('tab-saltafila').classList.remove('active');
+    document.getElementById('tab-galarichieste').classList.remove('active');
     document.getElementById('tab-postoriservato').classList.remove('active');
     document.getElementById('tab-costumi').classList.remove('active');
     document.getElementById('tab-messaggi').classList.remove('active');
@@ -512,7 +537,7 @@
   });
 
   // ============================== TABS (solo admin/superadmin) ==============================
-  const TUTTI_TAB_BTN = ['tab-scanner', 'tab-gestione', 'tab-prenotazioni', 'tab-smistamento', 'tab-contanti', 'tab-saltafila', 'tab-postoriservato', 'tab-costumi', 'tab-messaggi', 'tab-registro'];
+  const TUTTI_TAB_BTN = ['tab-scanner', 'tab-gestione', 'tab-prenotazioni', 'tab-smistamento', 'tab-contanti', 'tab-saltafila', 'tab-galarichieste', 'tab-postoriservato', 'tab-costumi', 'tab-messaggi', 'tab-registro'];
   function attivaSoloTab(idAttivo) {
     TUTTI_TAB_BTN.forEach(id => document.getElementById(id).classList.toggle('active', id === idAttivo));
   }
@@ -523,6 +548,7 @@
     vistaSmistamento.classList.add('hidden');
     vistaContanti.classList.add('hidden');
     vistaSaltafila.classList.add('hidden');
+    vistaGalaRichieste.classList.add('hidden');
     vistaPostoRiservato.classList.add('hidden');
     vistaCostumi.classList.add('hidden');
     vistaMessaggi.classList.add('hidden');
@@ -574,6 +600,14 @@
     vistaSaltafila.classList.remove('hidden');
     await fermaScanner();
     caricaSaltafila();
+  });
+
+  document.getElementById('tab-galarichieste').addEventListener('click', async () => {
+    attivaSoloTab('tab-galarichieste');
+    nascondiTutteLeViste();
+    vistaGalaRichieste.classList.remove('hidden');
+    await fermaScanner();
+    caricaGalaRichieste();
   });
 
   document.getElementById('tab-postoriservato').addEventListener('click', async () => {
@@ -1607,6 +1641,72 @@ Lì trovi anche la planimetria della villa, piano per piano.
     });
     if (error) console.error('Errore registrazione contatto:', error.message);
   }
+
+  // ============================== RICHIESTE GALA (ingresso/admin/superadmin) ==============================
+  // Biglietti community e 1ª release chiesti dalla pagina del Gala (da ricontattare) e info alloggi.
+  let galaRichiesteTutte = [];
+  function tipoGala(r) {
+    if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community (1ª release)';
+    if (r.tipo === 'release') return '1ª release (50 €)';
+    return 'Alloggi' + (r.numero_persone ? ' · ' + r.numero_persone + ' persone' : '');
+  }
+  async function caricaGalaRichieste() {
+    const lista = document.getElementById('lista-galarichieste');
+    lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
+    const { data, error } = await sb
+      .from('gala_richieste')
+      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, created_at')
+      .order('created_at', { ascending: false });
+    if (error) {
+      lista.innerHTML = `<div class="mc-empty">Errore nel caricamento: ${esc(error.message)}</div>`;
+      return;
+    }
+    galaRichiesteTutte = data;
+    disegnaGalaRichieste();
+  }
+  function filtraGalaRichieste() {
+    const q = document.getElementById('search-galarichieste').value.trim().toLowerCase();
+    const t = document.getElementById('filtro-tipo-galarichieste').value;
+    let items = q ? galaRichiesteTutte.filter(r => `${r.nome} ${r.cognome} ${r.email} ${r.telefono}`.toLowerCase().includes(q)) : galaRichiesteTutte;
+    if (t === 'community_si') items = items.filter(r => r.tipo === 'community' && r.community === true);
+    else if (t === 'community_no') items = items.filter(r => r.tipo === 'community' && r.community === false);
+    else if (t !== 'tutte') items = items.filter(r => r.tipo === t);
+    return items;
+  }
+  function disegnaGalaRichieste() {
+    const items = filtraGalaRichieste();
+    const lista = document.getElementById('lista-galarichieste');
+    document.getElementById('galarichieste-count').textContent = `${items.length} richiest${items.length === 1 ? 'a' : 'e'}`;
+    if (items.length === 0) {
+      lista.innerHTML = '<div class="mc-empty">Nessuna richiesta trovata.</div>';
+      return;
+    }
+    lista.innerHTML = items.map(r => `
+      <div class="mc-row">
+        <div class="info">
+          <b>${esc(r.nome)} ${esc(r.cognome)}</b><span class="chip-stato ${r.tipo === 'community' && r.community ? 'confermato' : 'in-attesa'}">${esc(tipoGala(r))}</span>
+          <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
+          <span>${r.data_nascita ? 'Nata/o il ' + esc(formatDataContanti(r.data_nascita)) + ' · ' : ''}${r.instagram ? 'IG: ' + esc(r.instagram) + ' · ' : ''}${esc(new Date(r.created_at).toLocaleString('it-IT'))}</span>
+          ${r.note ? `<span>Note: ${esc(r.note)}</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('search-galarichieste').addEventListener('input', disegnaGalaRichieste);
+  document.getElementById('filtro-tipo-galarichieste').addEventListener('change', disegnaGalaRichieste);
+  document.getElementById('btn-esporta-galarichieste').addEventListener('click', () => {
+    const items = filtraGalaRichieste();
+    if (items.length === 0) { alert('Nessuna richiesta da esportare.'); return; }
+    const righe = items.map(r => ({
+      'Tipo': tipoGala(r), 'Nome': r.nome, 'Cognome': r.cognome, 'Telefono': r.telefono || '', 'Email': r.email || '',
+      'Data di nascita': r.data_nascita || '', 'Instagram': r.instagram || '', 'Persone': r.numero_persone || '',
+      'Note': r.note || '', 'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
+    }));
+    const ws = XLSX.utils.json_to_sheet(righe);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Richieste Gala');
+    XLSX.writeFile(wb, `richieste-gala-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  });
 
   // ============================== SALTAFILA (ingresso/admin/superadmin) ==============================
   // Richieste del saltafila del Maga Gala. Tutto lo staff con la scheda vede l'elenco; solo

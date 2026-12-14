@@ -327,7 +327,7 @@
 
         <article class="biglietto" aria-labelledby="b-community">
             <h3 id="b-community">Biglietto community</h3>
-            <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti apriamo il link per comprarlo su Posto Riservato a 45&nbsp;€.</p>
+            <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti ricontattiamo con il link per comprarlo su Posto Riservato a 45&nbsp;€.</p>
             <form class="contanti" id="form-community" novalidate>
                 <div class="campo"><label for="c-nome">Nome</label><input type="text" id="c-nome" name="nome" autocomplete="given-name" required></div>
                 <div class="campo"><label for="c-cognome">Cognome</label><input type="text" id="c-cognome" name="cognome" autocomplete="family-name" required></div>
@@ -353,10 +353,25 @@
 
         <article class="biglietto biglietto-release" aria-labelledby="b-release">
             <h3 id="b-release">1ª release · 50&nbsp;€</h3>
-            <p>Per tutti, senza verifica: si compra su Posto Riservato.</p>
-            <!-- Quando arriva il link della 1ª release: al posto di questo span metti
+            <p id="r-intro">Per tutti, senza verifica. Lascia i tuoi dati: ti ricontattiamo noi con il link per comprarlo su Posto Riservato.</p>
+            <!-- Quando arriva il link della 1ª release: al posto del modulo metti
                  <a class="gala-btn" href="LINK" rel="noopener" target="_blank">Compra a 50 € su Posto Riservato</a> -->
-            <span class="gala-btn gala-btn-spento" data-link-release>Link in arrivo</span>
+            <form class="contanti" id="form-release" novalidate>
+                <div class="campo"><label for="r-nome">Nome</label><input type="text" id="r-nome" name="nome" autocomplete="given-name" required></div>
+                <div class="campo"><label for="r-cognome">Cognome</label><input type="text" id="r-cognome" name="cognome" autocomplete="family-name" required></div>
+                <div class="campo campo-largo"><label for="r-email">Email</label><input type="email" id="r-email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="r-telefono">Telefono</label><input type="tel" id="r-telefono" name="telefono" autocomplete="tel" required></div>
+                <div class="campo"><label for="r-nascita">Data di nascita</label><input type="date" id="r-nascita" name="nascita" required></div>
+                <div class="campo campo-largo"><label for="r-instagram">Instagram (facoltativo)</label><input type="text" id="r-instagram" name="instagram" placeholder="@nomeutente" autocomplete="off"></div>
+                <div class="spunta-riga"><input type="checkbox" id="r-termini" name="accetta_termini" required><label for="r-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per ricontattarmi sul biglietto del Maga Gala.</label></div>
+                <p class="contanti-privacy"><a href="/privacy.html">Leggi l'informativa privacy</a></p>
+                <p class="contanti-errore" id="r-errore" role="alert"></p>
+                <button type="submit" class="gala-btn" id="r-invia">Voglio il biglietto a 50 €</button>
+            </form>
+            <div class="esito" id="r-esito" tabindex="-1" hidden>
+                <h4>Richiesta ricevuta</h4>
+                <p>Ti ricontattiamo noi con il link per comprare il biglietto della 1ª release a 50 €.</p>
+            </div>
         </article>
     </section>
 

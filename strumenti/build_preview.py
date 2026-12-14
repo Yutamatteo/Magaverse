@@ -14,7 +14,7 @@ banner='<div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50
 # Matteo (12/12): solo le pagine del Maga Gala possono inviare davvero, per provare email e QR prima della
 # pubblicazione. Sono permessi solo i flussi del Gala; tutto il resto dell'anteprima resta bloccato.
 GALA_PAGINE={'magaparty/magagala.html','magaparty/gala-contanti.html'}
-guard_gala=guard.replace("if(/supabase\\.co/.test(s)&&", "if(/supabase\\.co/.test(s)&&!/\\/rest\\/v1\\/(rpc\\/(gala_verifica_community|richiedi_saltafila|gala_richiesta_alloggi)|pagamenti_contanti)(\\?|$)/.test(s)&&")
+guard_gala=guard.replace("if(/supabase\\.co/.test(s)&&", "if(/supabase\\.co/.test(s)&&!/\\/rest\\/v1\\/(rpc\\/(gala_verifica_community|richiedi_saltafila|gala_richiesta_alloggi|gala_richiesta_release)|pagamenti_contanti)(\\?|$)/.test(s)&&")
 banner_gala=banner.replace('Anteprima · i form non inviano dati','Anteprima · i moduli del Gala inviano dati veri')
 assert guard_gala!=guard
 if os.path.isdir(DST): shutil.rmtree(DST)
