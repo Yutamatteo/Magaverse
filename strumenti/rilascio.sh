@@ -20,7 +20,7 @@ MODO="${1:---prova}"
 case "$MODO" in --prova|--vero) ;; *) echo "uso: bash strumenti/rilascio.sh [--prova|--vero]"; exit 2;; esac
 QUI="$(cd "$(dirname "$0")/.." && pwd)"
 SORGENTE="${MV_SORGENTE_REF:-redesign-grafica}"
-BASE_TAG="${MV_BASE_TAG:-online-redesign-20261214}"   # ultimo rilascio pubblicato: da qui si cercano le correzioni fatte su main (prima del redesign era backup-pre-redesign-2026-11-17)
+BASE_TAG="${MV_BASE_TAG:-online-ultimo-rilascio}"   # ultimo rilascio pubblicato: da qui si cercano le correzioni fatte su main (prima del redesign era backup-pre-redesign-2026-11-17)
 PORTA="${MV_PORTA:-8799}"
 PAGINE="${MV_PAGINE:-index.html magaparty/index.html magaparty/galleria.html magaparty/magagala.html magaparty/halloween.html oceanbeach/index.html magacard/index.html 404.html}"
 ESCLUSI='^(\.claude|anteprima|test|supabase|tools|strumenti|_prova)/|^(CNAME|skills-lock\.json|\.gitignore|\.gitattributes)$|\.md$|\.sql$|\.mp4$|ARCHIVO-OFL'
@@ -167,6 +167,9 @@ git tag -a "$TAG" "$MAIN" -m "Sito prima del rilascio del redesign" || exit 1
 timeout 120 git push -q origin "refs/tags/$TAG" || { echo "FERMO: tag non spinto, main non toccato"; exit 1; }
 timeout 280 git -c push.negotiate=true push -q origin "$NUOVO:refs/heads/main" || { echo "FERMO: push di main rifiutato; il sito non è cambiato"; exit 1; }
 [ "$(timeout 30 git ls-remote origin refs/heads/main | cut -f1)" = "$NUOVO" ] || { echo "ERRORE: GitHub non ha il commit nuovo"; exit 1; }
+# il riferimento per le "correzioni fatte su main" avanza con ogni rilascio: le modifiche appena pubblicate
+# non devono sembrare correzioni a mano al giro successivo
+git tag -f -a online-ultimo-rilascio "$NUOVO" -m "Ultimo rilascio pubblicato sul sito vero" >/dev/null && timeout 60 git push -q -f origin refs/tags/online-ultimo-rilascio || echo "   nota: tag online-ultimo-rilascio non aggiornato su GitHub"
 echo "   main = ${NUOVO:0:7}; aspetto GitHub Pages"
 for i in $(seq 1 16); do
   if curl -s "https://www.magaverse.it/?x=$RANDOM" | grep -q "saga.css"; then echo "   online dopo circa $((i*15)) s"; break; fi
