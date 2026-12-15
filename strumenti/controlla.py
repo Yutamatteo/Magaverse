@@ -62,7 +62,12 @@ def avvia_server():
         if MV_RADICE:
             sys.exit(f"ERRORE: la porta {PORTA} è già occupata, non controllerei la cartella giusta")
         return None
-    proc = subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA)], cwd=RADICE,
+    # server di prova con una coda di connessioni ampia: "python -m http.server" ne accetta 5 su Windows e la
+    # galleria (96 foto caricate insieme) si vedeva rifiutare alcune richieste (ERR_CONNECTION_REFUSED)
+    codice = ("import http.server,sys\n"
+              "class S(http.server.ThreadingHTTPServer):\n request_queue_size=256\n daemon_threads=True\n"
+              "S(('', int(sys.argv[1])), http.server.SimpleHTTPRequestHandler).serve_forever()")
+    proc = subprocess.Popen([sys.executable, "-c", codice, str(PORTA)], cwd=RADICE,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(20):
         if server_attivo():
