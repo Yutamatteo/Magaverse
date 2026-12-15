@@ -317,17 +317,17 @@
     <section class="biglietti" id="biglietti" aria-labelledby="biglietti-titolo">
         <span class="gv-label">Biglietti</span>
         <h2 id="biglietti-titolo" class="gala-h2" data-rise>Scegli il tuo ingresso</h2>
-        <p class="biglietti-intro">Il prezzo più basso è per la community, chi è già venuto a una festa Magaparty. Per tutti gli altri è aperta la 1ª release. Tocca la tua fascia per aprire il modulo.</p>
+        <p class="biglietti-intro">Il prezzo più basso è per la community, chi è già venuto a una festa Magaparty. Per tutti gli altri c'è la lista d'attesa della 1ª release. Tocca la tua fascia per aprire il modulo.</p>
         <ul class="release" aria-label="Prezzi dei biglietti">
             <li class="release-community"><button type="button" class="release-scelta" data-apri="art-community" aria-controls="art-community" aria-expanded="false"><span>Community</span><b>45 €</b><small>Richiedi il biglietto</small></button></li>
-            <li class="release-aperta"><button type="button" class="release-scelta" data-apri="art-release" aria-controls="art-release" aria-expanded="false"><span>1ª release</span><b>50 €</b><small>Richiedi il biglietto</small></button></li>
+            <li class="release-aperta"><button type="button" class="release-scelta" data-apri="art-release" aria-controls="art-release" aria-expanded="false"><span>1ª release</span><b>50 €</b><small>Lista d'attesa</small></button></li>
             <li><span>2ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
             <li><span>3ª release</span><b class="censura" aria-label="prezzo riservato">€&nbsp;··</b></li>
         </ul>
 
         <article class="biglietto scelta-biglietto" id="art-community" aria-labelledby="b-community">
             <h3 id="b-community">Biglietto community</h3>
-            <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti ricontattiamo con il link per comprarlo su Posto Riservato a 45&nbsp;€.</p>
+            <p id="c-intro">Compila i tuoi dati: controlliamo che tu sia già venuto a una nostra festa e ti apriamo il link per comprarlo su Posto Riservato a 45&nbsp;€. Se non risulti nella community, ti mettiamo in lista d'attesa per la 1ª release.</p>
             <form class="contanti" id="form-community" novalidate>
                 <div class="campo"><label for="c-nome">Nome</label><input type="text" id="c-nome" name="nome" autocomplete="given-name" required></div>
                 <div class="campo"><label for="c-cognome">Cognome</label><input type="text" id="c-cognome" name="cognome" autocomplete="family-name" required></div>
@@ -352,8 +352,8 @@
         </article>
 
         <article class="biglietto biglietto-release scelta-biglietto" id="art-release" aria-labelledby="b-release">
-            <h3 id="b-release">1ª release · 50&nbsp;€</h3>
-            <p id="r-intro">Per tutti, senza verifica. Lascia i tuoi dati: ti ricontattiamo noi con il link per comprarlo su Posto Riservato.</p>
+            <h3 id="b-release">1ª release · 50&nbsp;€ · lista d'attesa</h3>
+            <p id="r-intro">Per tutti, senza verifica. La vendita non è ancora aperta: lascia i tuoi dati e ti scriviamo appena apre.</p>
             <!-- Quando arriva il link della 1ª release: al posto del modulo metti
                  <a class="gala-btn" href="LINK" rel="noopener" target="_blank">Compra a 50 € su Posto Riservato</a> -->
             <form class="contanti" id="form-release" novalidate>
@@ -366,11 +366,11 @@
                 <div class="spunta-riga"><input type="checkbox" id="r-termini" name="accetta_termini" required><label for="r-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per ricontattarmi sul biglietto del Maga Gala.</label></div>
                 <p class="contanti-privacy"><a href="/privacy.html">Leggi l'informativa privacy</a></p>
                 <p class="contanti-errore" id="r-errore" role="alert"></p>
-                <button type="submit" class="gala-btn" id="r-invia">Voglio il biglietto a 50 €</button>
+                <button type="submit" class="gala-btn" id="r-invia">Mettimi in lista d'attesa</button>
             </form>
             <div class="esito" id="r-esito" tabindex="-1" hidden>
-                <h4>Richiesta ricevuta</h4>
-                <p>Ti ricontattiamo noi con il link per comprare il biglietto della 1ª release a 50 €.</p>
+                <h4>Sei in lista d'attesa</h4>
+                <p>Ti scriviamo appena apre la vendita della 1ª release a 50 €.</p>
             </div>
         </article>
     </section>
