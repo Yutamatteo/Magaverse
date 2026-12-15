@@ -316,6 +316,7 @@ body.gala {
 .notte > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(156,140,224,.18); }
 .notte dt { font-family: var(--serif); font-style: italic; color: var(--oro); }
 .notte dd { margin: 0; color: var(--avorio); }
+.notte dd a { display: inline-block; padding: 10px 0; margin: -10px 0; }
 .notte dd.presto { color: rgba(246,239,228,.6); font-style: italic; }
 @media (max-width: 420px) { .notte > div { grid-template-columns: 1fr; gap: 2px; } }
 .gala-bar-centro { text-decoration: none; }
@@ -376,9 +377,11 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 .contanti textarea:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
 .contanti .campo-largo { grid-column: 1 / -1; }
 .contanti [aria-invalid=true] { border-color: #ff8f99; }
-.spunta-riga { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; }
+.spunta-riga { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; position: relative; }
 .spunta-riga input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--rosso); flex: none; }
 .spunta-riga label { font-size: 15px; line-height: 1.45; color: rgba(246,239,228,.86); }
+/* area di tocco di almeno 44 px: la etichetta (con for=) copre tutta la riga e 10 px sopra e sotto, il quadratino resta da 24 px */
+.spunta-riga label::after { content: ""; position: absolute; inset: -10px 0; }
 .contanti-privacy { grid-column: 1 / -1; margin: -4px 0 0 36px; font-size: 14px; }
 .contanti-privacy a { color: var(--oro); display: inline-block; padding: 8px 0; }
 .contanti[hidden], .esito[hidden], .esito [hidden] { display: none !important; }
