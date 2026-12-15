@@ -282,8 +282,8 @@
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-tipo-galarichieste" style="margin-bottom:0;" aria-label="Tipo di richiesta">
           <option value="tutte">Tutte</option>
           <option value="community_si">Community (45 €)</option>
-          <option value="community_no">Non community (1ª release)</option>
-          <option value="release">1ª release (50 €)</option>
+          <option value="community_no">Non community (lista d'attesa)</option>
+          <option value="release">Lista d'attesa 1ª release</option>
           <option value="alloggi">Alloggi</option>
         </select>
         <button class="btn-ghost" id="btn-esporta-galarichieste" style="width:auto; margin:0; padding:12px 16px; white-space:nowrap;">Esporta Excel</button>
@@ -1646,8 +1646,8 @@ Lì trovi anche la planimetria della villa, piano per piano.
   // Biglietti community e 1ª release chiesti dalla pagina del Gala (da ricontattare) e info alloggi.
   let galaRichiesteTutte = [];
   function tipoGala(r) {
-    if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community (1ª release)';
-    if (r.tipo === 'release') return '1ª release (50 €)';
+    if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa 1ª release';
+    if (r.tipo === 'release') return 'Lista d\'attesa 1ª release (50 €)';
     return 'Alloggi' + (r.numero_persone ? ' · ' + r.numero_persone + ' persone' : '');
   }
   async function caricaGalaRichieste() {
