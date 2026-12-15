@@ -1,6 +1,8 @@
 /* MAGA GALA 27 · "Capodanno da sogno": la locandina del grafico che prende vita.
    Un riquadro con le proporzioni della locandina (1080 x 1350): il video delle stelle
-   (con il "27" e l'occhio) sopra al logo in modalità screen (il nero sparisce), i testi
+   (con il "27" e l'occhio) sotto al logo, senza mix-blend-mode (che su un riquadro che si muove
+   costa a ogni fotogramma): la grana è una luce bianca semitrasparente sopra al video, che
+   riproduce lo "screen" sul nero e sulle stelle. I testi
    veri in HTML nelle stesse posizioni. Guida di stile: fondo #0E0D0F con grana,
    testi #F6F0EE, palette prismatica solo sugli elementi grafici, carattere IM Fell English. */
 @font-face { font-family: 'IM Fell English'; font-style: normal; font-weight: 400; font-display: swap; src: url('/magaparty/assets/fonts/IMFellEnglish-Regular.woff2') format('woff2'); }
@@ -16,9 +18,10 @@
   background: #0E0D0F url('/magaparty/assets/gala27/grana-nero.webp') repeat;
   isolation: isolate;
 }
-.g27 > * { position: absolute; margin: 0; }
-.g27-logo { left: 22.22%; top: 20.2%; width: 55.56%; height: auto; }
-.g27-stelle { inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
+.g27 > * { position: absolute; margin: 0; z-index: 4; }
+.g27-logo { left: 22.22%; top: 20.2%; width: 55.56%; height: auto; z-index: 2; }
+.g27-stelle { inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 1; }
+.g27:has(> .g27-stelle)::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: url('/magaparty/assets/gala27/grana-luce.webp') repeat; }
 .g27-maga { left: 5.7%; top: 60.8%; width: 9.6%; height: auto; }
 .g27-data { right: 7.4%; top: 59.6%; font-size: 7.1cqw; letter-spacing: .01em; font-variant-numeric: oldstyle-nums; }
 .g27 .g27-titolo { font-family: 'IM Fell English', Georgia, serif !important; font-weight: 400 !important; font-stretch: 100% !important; }
