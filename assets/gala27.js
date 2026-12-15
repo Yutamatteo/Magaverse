@@ -1,6 +1,6 @@
 /* MAGA GALA 27 · il video delle stelle parte solo quando si vede e si ferma fuori schermo.
    Con il movimento ridotto o con il risparmio dati resta l'immagine ferma (poster).
-   Il file non viene scaricato in anticipo (preload="metadata" nell'HTML): comincia a scaricarsi
+   Il file non viene scaricato in anticipo (preload="none" nell'HTML): comincia a scaricarsi
    solo quando parte, dopo il caricamento della pagina e solo se il riquadro si vede o è vicino. */
 (function () {
   'use strict';
