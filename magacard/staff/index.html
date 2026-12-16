@@ -48,6 +48,26 @@
     font-size: 11px;
   }
   .tab-btn.active { border-color: var(--mc-magenta); color: var(--mc-text); background: var(--mc-magenta-soft); }
+  /* schede in gruppi (16/12) */
+  .tabs { display:block; }
+  .tab-gruppo { margin: 0 0 12px; }
+  .tab-gruppo-nome { display:block; margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mc-muted); }
+  .tab-gruppo-btn { display:flex; flex-wrap:wrap; gap:6px; }
+  .tab-gruppo .tab-btn { flex: 1 1 auto; min-width: 0; padding: 11px 12px; font-size: 13px; min-height: 44px; }
+  .tab-gruppo:not(:has(.tab-btn:not(.hidden))) { display:none; }
+  details.tab-archivio { border-top: 1px solid var(--mc-border-soft); padding-top: 10px; }
+  details.tab-archivio summary { cursor:pointer; min-height: 32px; display:flex; align-items:center; list-style: none; }
+  details.tab-archivio summary::-webkit-details-marker { display:none; }
+  details.tab-archivio summary::before { content: "\25B8"; margin-right: 8px; transition: transform .2s; }
+  details.tab-archivio[open] summary::before { transform: rotate(90deg); }
+  .tab-conta { display:inline-block; min-width: 20px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--mc-gold-soft); color: var(--mc-gold); font-size: 12px; }
+  .vista-intro { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--mc-border-soft); color: var(--mc-muted); font-size: 13.5px; line-height: 1.5; }
+  .vista-intro b { color: var(--mc-text); }
+  /* barra dei filtri: ricerca su tutta la riga, sotto i filtri affiancati e Esporta Excel */
+  #panel div:has(> .mc-search + .mc-filtro-piccolo) { flex-wrap: wrap; }
+  #panel div:has(> .mc-search + .mc-filtro-piccolo) > .mc-search { flex: 1 1 100% !important; }
+  #panel div:has(> .mc-search + .mc-filtro-piccolo) > .mc-filtro-piccolo { flex: 1 1 9.5em; min-width: 0; }
+  #panel div:has(> .mc-search + .mc-filtro-piccolo) > .btn-ghost { flex: 1 1 auto; }
 
   .sezione { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--mc-border-soft); position: relative; z-index: 1; }
   .sezione h2 { font-size: 14px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mc-muted); }
@@ -103,8 +123,8 @@
 </head>
 <body>
 <div class="mc-wrap">
-  <div class="mc-eyebrow"><span class="dot"></span>Area riservata</div>
-  <h1 class="mc-title brutalist">MAGACARD · STAFF</h1>
+  <div class="mc-eyebrow"><span class="dot"></span>Area riservata · Magaverse</div>
+  <h1 class="mc-title brutalist">PANNELLO STAFF</h1>
 
   <!-- LOGIN -->
   <div class="glass-card" id="login-box">
@@ -119,11 +139,12 @@
   <!-- SCELTA POSTAZIONE (solo admin/superadmin, dentro la scheda Scanner) -->
   <div class="glass-card hidden" id="mode-picker">
     <h1 class="mc-title">Scegli postazione</h1>
-    <p class="mc-sub">Quale postazione stai coprendo ora?</p>
+    <p class="mc-sub">Stai lavorando a una postazione, o devi solo gestire richieste e pagamenti?</p>
     <div style="display:flex; gap:10px;">
       <button class="btn-primary" data-mode="ingresso" style="margin-top:0;">Ingresso</button>
       <button class="btn-primary" data-mode="bar" style="margin-top:0;">Bar</button>
     </div>
+    <button class="btn-ghost" data-mode="gestione" style="margin-top:10px;">Gestione (senza scanner)</button>
   </div>
 
   <!-- PANNELLO PRINCIPALE -->
@@ -140,24 +161,46 @@
     </div>
 
     <!-- Tabs, visibili solo per admin/superadmin -->
-    <div class="tabs hidden" id="tabs">
-      <button class="tab-btn active" id="tab-scanner">Scanner</button>
-      <button class="tab-btn" id="tab-gestione">Gestione</button>
-      <button class="tab-btn hidden" id="tab-prenotazioni">Prenotazioni</button>
-      <button class="tab-btn hidden" id="tab-smistamento">Richieste</button>
-      <button class="tab-btn hidden" id="tab-contanti">Contanti</button>
-      <button class="tab-btn hidden" id="tab-saltafila">Saltafila</button>
-      <button class="tab-btn hidden" id="tab-galarichieste">Richieste Gala</button>
-      <button class="tab-btn hidden" id="tab-postoriservato">Posto Riservato</button>
-      <button class="tab-btn hidden" id="tab-costumi">Concorso Costumi</button>
-      <button class="tab-btn hidden" id="tab-messaggi">Messaggi</button>
-      <button class="tab-btn hidden" id="tab-registro">Registro</button>
-    </div>
+    <!-- Schede in gruppi: prima la serata, poi il Maga Gala, poi i clienti; il resto in Archivio (chiuso).
+         Gli id dei pulsanti non cambiano: li usa il codice qui sotto. Un gruppo senza schede visibili sparisce. -->
+    <nav class="tabs hidden" id="tabs" aria-label="Schede del pannello">
+      <div class="tab-gruppo">
+        <span class="tab-gruppo-nome">Stasera</span>
+        <div class="tab-gruppo-btn">
+          <button class="tab-btn active" id="tab-scanner">Scanner</button>
+        </div>
+      </div>
+      <div class="tab-gruppo">
+        <span class="tab-gruppo-nome">Maga Gala</span>
+        <div class="tab-gruppo-btn">
+          <button class="tab-btn hidden" id="tab-contanti">Contanti <b class="tab-conta" id="conta-contanti" hidden></b></button>
+          <button class="tab-btn hidden" id="tab-saltafila">Saltafila <b class="tab-conta" id="conta-saltafila" hidden></b></button>
+          <button class="tab-btn hidden" id="tab-galarichieste">Biglietti e liste d'attesa <b class="tab-conta" id="conta-galarichieste" hidden></b></button>
+          <button class="tab-btn hidden" id="tab-postoriservato">Posto Riservato</button>
+        </div>
+      </div>
+      <div class="tab-gruppo">
+        <span class="tab-gruppo-nome">Clienti</span>
+        <div class="tab-gruppo-btn">
+          <button class="tab-btn hidden" id="tab-messaggi">Messaggi</button>
+          <button class="tab-btn hidden" id="tab-registro">Registro contatti</button>
+        </div>
+      </div>
+      <details class="tab-gruppo tab-archivio">
+        <summary class="tab-gruppo-nome">Archivio: serate passate e MagaCard</summary>
+        <div class="tab-gruppo-btn">
+          <button class="tab-btn hidden" id="tab-prenotazioni">Prenotazioni serate passate</button>
+          <button class="tab-btn hidden" id="tab-smistamento">Richieste serate passate</button>
+          <button class="tab-btn hidden" id="tab-costumi">Concorso costumi</button>
+          <button class="tab-btn" id="tab-gestione">MagaCard (non attiva)</button>
+        </div>
+      </details>
+    </nav>
 
     <!-- VISTA SCANNER -->
     <div id="vista-scanner">
       <div id="scan-area">
-        <p class="mc-sub" style="margin-bottom:8px;">Inquadra il QR della MagaCard.</p>
+        <p class="mc-sub" style="margin-bottom:8px;">Inquadra il QR: biglietto in contanti, saltafila o prenotazione.</p>
         <div id="qr-reader"></div>
       </div>
       <div id="result-area" class="hidden"></div>
@@ -165,6 +208,7 @@
 
     <!-- VISTA GESTIONE (solo admin/superadmin) -->
     <div id="vista-gestione" class="hidden">
+      <p class="vista-intro">Archivio: la MagaCard non è ancora attiva. Timbri, punti e premi resteranno qui quando partirà.</p>
       <input class="mc-search" type="text" id="search" placeholder="Cerca per nome, cognome o telefono...">
       <div id="lista" style="margin-top:16px;"></div>
 
@@ -205,6 +249,7 @@
 
     <!-- VISTA PRENOTAZIONI (admin/superadmin/ingresso) -->
     <div id="vista-prenotazioni" class="hidden">
+      <p class="vista-intro">Archivio: prenotazioni delle serate passate. Scegli la serata dal menu.</p>
       <label for="select-evento-prenotazioni">Evento</label>
       <select class="mc-select-evento" id="select-evento-prenotazioni"></select>
       <label for="select-data-prenotazioni" id="label-data-prenotazioni" class="hidden" style="margin-top:10px;">Data</label>
@@ -219,6 +264,7 @@
 
     <!-- VISTA SMISTAMENTO (admin/superadmin/ingresso): richieste da contattare -->
     <div id="vista-smistamento" class="hidden">
+      <p class="vista-intro">Archivio: richieste arrivate dai moduli delle serate passate, da segnare come lette.</p>
       <label for="select-evento-richieste">Evento</label>
       <select class="mc-select-evento" id="select-evento-richieste"></select>
       <div style="display:flex; gap:8px; align-items:center;">
@@ -240,6 +286,7 @@
          cliente e confermano il pagamento: solo allora il QR già inviato
          via email diventa scansionabile all'ingresso. -->
     <div id="vista-contanti" class="hidden">
+      <p class="vista-intro">Chi ha chiesto il biglietto in contanti dal link mandato in chat. Quando ricevi i soldi metti il prezzo e premi <b>Conferma pagamento</b>: solo allora il QR arrivato per email vale all'ingresso.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-contanti" placeholder="Cerca per nome, cognome o telefono..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-serata-contanti" style="margin-bottom:0;" aria-label="Serata">
@@ -261,6 +308,7 @@
          modulo sulla pagina del Gala. A ogni richiesta parte un'email col QR non attivo; admin e
          superadmin lo attivano qui quando ricevono il pagamento. Al bar lo scanner lo riconosce. -->
     <div id="vista-saltafila" class="hidden">
+      <p class="vista-intro">Chi ha chiesto il saltafila (20 € in prevendita). Quando ricevi il pagamento premi <b>Pagato: attiva QR</b>: al bar lo scanner lo riconosce.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-saltafila" placeholder="Cerca per nome, cognome o telefono..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-stato-saltafila" style="margin-bottom:0;" aria-label="Stato">
@@ -277,6 +325,7 @@
          1ª release dalla pagina del Maga Gala (da ricontattare finché non c'è il link di Posto Riservato)
          e chi ha chiesto informazioni sugli alloggi. Solo lettura ed esportazione in Excel. -->
     <div id="vista-galarichieste" class="hidden">
+      <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), lista d'attesa della 1ª release e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-galarichieste" placeholder="Cerca per nome, cognome, email o telefono..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-tipo-galarichieste" style="margin-bottom:0;" aria-label="Tipo di richiesta">
@@ -299,6 +348,7 @@
          cliente riconosciuto per email/telefono, senza duplicati) e mostrati
          qui in sola lettura per tutto lo staff con questa scheda. -->
     <div id="vista-postoriservato" class="hidden">
+      <p class="vista-intro">Chi ha comprato il biglietto online su Posto Riservato (dati caricati a mano). Solo consultazione.</p>
       <input class="mc-search" type="text" id="search-postoriservato" placeholder="Cerca per nome, email o telefono...">
       <p class="mc-sub" id="postoriservato-count" style="margin:12px 0 0;"></p>
       <div id="lista-postoriservato" style="margin-top:12px;"></div>
@@ -310,6 +360,7 @@
          approvano o rifiutano (anche lato RLS) — solo dopo l'approvazione
          la scheda appare pubblicamente ed è votabile. -->
     <div id="vista-costumi" class="hidden">
+      <p class="vista-intro">Archivio: iscrizioni al concorso costumi di Halloween (chiuso).</p>
       <div style="display:flex; gap:8px; align-items:center;">
         <input class="mc-search" type="text" id="search-costumi" placeholder="Cerca per nome..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-stato-costumi" style="margin-bottom:0;">
@@ -330,6 +381,7 @@
          già con il testo compilato, pronto per essere rivisto e inviato
          manualmente dallo staff. -->
     <div id="vista-messaggi" class="hidden">
+      <p class="vista-intro">Scrivi un messaggio e mandalo uno per uno ai clienti su WhatsApp o per email. Non parte niente da solo.</p>
       <div class="sezione" style="margin-top:0; padding-top:0; border-top:none;">
         <h2>Messaggio</h2>
         <input type="text" id="messaggi-oggetto" placeholder="Oggetto email (facoltativo, solo per email)">
@@ -352,6 +404,7 @@
 
     <!-- VISTA REGISTRO (solo superadmin): chi ha contattato cosa e quando -->
     <div id="vista-registro" class="hidden">
+      <p class="vista-intro">Chi dello staff ha contattato chi, e quando.</p>
       <label for="select-evento-registro">Evento</label>
       <select class="mc-select-evento" id="select-evento-registro">
         <option value="tutti">Tutti gli eventi</option>
@@ -463,6 +516,7 @@
       document.getElementById('tab-galarichieste').classList.remove('hidden');
       document.getElementById('tab-postoriservato').classList.remove('hidden');
       document.getElementById('tab-costumi').classList.remove('hidden');
+      aggiornaContatori();
       avviaScanner();
     } else {
       // admin / superadmin: mostra la scelta postazione prima dello scanner
@@ -470,9 +524,24 @@
     }
   });
 
+  // Contatori sulle schede del Gala: quanti aspettano la conferma del pagamento, quante richieste.
+  async function aggiornaContatori() {
+    const metti = (id, n) => { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n ? String(n) : ''; };
+    try {
+      const [c, s, g] = await Promise.all([
+        sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').eq('stato', 'in_attesa'),
+        sb.from('saltafila').select('id', { count: 'exact', head: true }).eq('stato', 'in_attesa'),
+        sb.from('gala_richieste').select('id', { count: 'exact', head: true }),
+      ]);
+      metti('conta-contanti', c.count); metti('conta-saltafila', s.count); metti('conta-galarichieste', g.count);
+    } catch (e) { /* i contatori sono un aiuto: se non arrivano le schede funzionano lo stesso */ }
+  }
+
   document.querySelectorAll('#mode-picker button').forEach(btn => {
     btn.addEventListener('click', () => {
-      modalitaScanner = btn.dataset.mode;
+      const soloGestione = btn.dataset.mode === 'gestione';
+      // in Gestione lo scanner resta spento; se poi si apre la scheda Scanner lavora come all'ingresso
+      modalitaScanner = soloGestione ? 'ingresso' : btn.dataset.mode;
       modePicker.classList.add('hidden');
       panel.classList.remove('hidden');
       tabs.classList.remove('hidden');
@@ -491,7 +560,12 @@
         document.getElementById('tab-costumi').classList.remove('hidden');
         document.getElementById('tab-messaggi').classList.remove('hidden');
       }
-      avviaScanner();
+      aggiornaContatori();
+      if (soloGestione) {
+        document.getElementById('tab-contanti').click();
+      } else {
+        avviaScanner();
+      }
     });
   });
 
@@ -1662,6 +1736,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
       return;
     }
     galaRichiesteTutte = data;
+    aggiornaContatori();
     disegnaGalaRichieste();
   }
   function filtraGalaRichieste() {
@@ -1727,6 +1802,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
       return;
     }
     saltafilaTutti = data;
+    aggiornaContatori();
     disegnaSaltafila();
   }
 
@@ -1819,6 +1895,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
       return;
     }
     contantiTutti = data;
+    aggiornaContatori();
     applicaFiltroContanti();
   }
 
