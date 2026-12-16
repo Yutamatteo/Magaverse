@@ -316,7 +316,9 @@ body.gala {
 .notte > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(156,140,224,.18); }
 .notte dt { font-family: var(--serif); font-style: italic; color: var(--oro); }
 .notte dd { margin: 0; color: var(--avorio); }
-.notte dd a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+/* area di tocco >=44 px con uno pseudo-elemento: l'anello di focus resta attorno al solo testo */
+.notte dd a { position: relative; }
+.notte dd a::after { content: ""; position: absolute; inset: -10px 0; }
 .notte dd.presto { color: rgba(246,239,228,.6); font-style: italic; }
 @media (max-width: 420px) { .notte > div { grid-template-columns: 1fr; gap: 2px; } }
 .gala-bar-centro { text-decoration: none; }
