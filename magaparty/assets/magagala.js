@@ -41,7 +41,19 @@
     ['g', 'o', 'm', 's'].forEach(function (k) { u[k] = conto.querySelector('[data-u="' + k + '"]'); });
     var due = function (n) { return (n < 10 ? '0' : '') + n; };
     var visibile = true;
+    var INIZIO = Date.parse('2026-12-31T23:00:00+01:00'), FINE = Date.parse('2027-01-01T05:00:00+01:00'), fase = 0;
     var segna = function (anima) {
+      var ora = Date.now(), f = ora >= FINE ? 2 : ora >= INIZIO ? 1 : 0;
+      if (f !== fase) {
+        fase = f;
+        if (f) {
+          var carta = conto.parentNode, tit = carta.querySelector('.gv-conto-label'), brin = carta.querySelector('.gv-brindisi');
+          if (tit) tit.textContent = f === 1 ? 'Stanotte' : 'Grazie a chi c\u2019era';
+          if (brin) brin.textContent = f === 1 ? 'Il Maga Gala è in corso.' : 'Il Maga Gala è finito. Buon anno dal Magaverse.';
+          conto.style.display = 'none';
+        }
+      }
+      if (f) return;
       var d = Math.max(0, Math.floor((meta - Date.now()) / 1000));
       var a = anima && visibile && !riduci && !document.hidden;
       mvCifre(u.g, String(Math.floor(d / 86400)), a);
