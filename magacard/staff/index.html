@@ -61,6 +61,16 @@
   details.tab-archivio summary::before { content: "\25B8"; margin-right: 8px; transition: transform .2s; }
   details.tab-archivio[open] summary::before { transform: rotate(90deg); }
   .tab-conta { display:inline-block; min-width: 20px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--mc-gold-soft); color: var(--mc-gold); font-size: 12px; }
+  .tab-conta[hidden] { display:none !important; }
+  /* telefono: gruppi piu compatti, cosi lo scanner resta in vista */
+  @media (max-width: 640px) {
+    .tab-gruppo { margin: 0 0 6px; }
+    .tab-gruppo-nome { margin: 0 0 3px; font-size: 11px; }
+    .tab-gruppo-btn { gap: 4px; }
+    .tab-gruppo .tab-btn { padding: 6px 8px; font-size: 12.5px; min-height: 40px; }
+    details.tab-archivio { padding-top: 6px; }
+    .tabs { margin-bottom: 12px; }
+  }
   .vista-intro { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--mc-border-soft); color: var(--mc-muted); font-size: 13.5px; line-height: 1.5; }
   .vista-intro b { color: var(--mc-text); }
   /* barra dei filtri: ricerca su tutta la riga, sotto i filtri affiancati e Esporta Excel */
@@ -167,7 +177,7 @@
       <div class="tab-gruppo">
         <span class="tab-gruppo-nome">Stasera</span>
         <div class="tab-gruppo-btn">
-          <button class="tab-btn active" id="tab-scanner">Scanner</button>
+          <button class="tab-btn active" id="tab-scanner" aria-current="page">Scanner</button>
         </div>
       </div>
       <div class="tab-gruppo">
@@ -530,7 +540,7 @@
     try {
       const [c, s, g] = await Promise.all([
         sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').eq('stato', 'in_attesa'),
-        sb.from('saltafila').select('id', { count: 'exact', head: true }).eq('stato', 'in_attesa'),
+        sb.from('saltafila').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').eq('stato', 'in_attesa'),
         sb.from('gala_richieste').select('id', { count: 'exact', head: true }),
       ]);
       metti('conta-contanti', c.count); metti('conta-saltafila', s.count); metti('conta-galarichieste', g.count);
@@ -584,17 +594,7 @@
     vistaMessaggi.classList.add('hidden');
     vistaRegistro.classList.add('hidden');
     vistaScanner.classList.remove('hidden');
-    document.getElementById('tab-scanner').classList.add('active');
-    document.getElementById('tab-gestione').classList.remove('active');
-    document.getElementById('tab-prenotazioni').classList.remove('active');
-    document.getElementById('tab-smistamento').classList.remove('active');
-    document.getElementById('tab-contanti').classList.remove('active');
-    document.getElementById('tab-saltafila').classList.remove('active');
-    document.getElementById('tab-galarichieste').classList.remove('active');
-    document.getElementById('tab-postoriservato').classList.remove('active');
-    document.getElementById('tab-costumi').classList.remove('active');
-    document.getElementById('tab-messaggi').classList.remove('active');
-    document.getElementById('tab-registro').classList.remove('active');
+    attivaSoloTab('tab-scanner');
     resultArea.classList.add('hidden');
     scanArea.classList.remove('hidden');
     modePicker.classList.remove('hidden');
@@ -613,7 +613,11 @@
   // ============================== TABS (solo admin/superadmin) ==============================
   const TUTTI_TAB_BTN = ['tab-scanner', 'tab-gestione', 'tab-prenotazioni', 'tab-smistamento', 'tab-contanti', 'tab-saltafila', 'tab-galarichieste', 'tab-postoriservato', 'tab-costumi', 'tab-messaggi', 'tab-registro'];
   function attivaSoloTab(idAttivo) {
-    TUTTI_TAB_BTN.forEach(id => document.getElementById(id).classList.toggle('active', id === idAttivo));
+    TUTTI_TAB_BTN.forEach(id => {
+      const b = document.getElementById(id);
+      b.classList.toggle('active', id === idAttivo);
+      if (id === idAttivo) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
   }
   function nascondiTutteLeViste() {
     vistaScanner.classList.add('hidden');
