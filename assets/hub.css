@@ -424,3 +424,6 @@ body.hub {
   .hg-link { margin-top: 18px; gap: 8px; }
   .hg-btn { padding: 10px 16px; font-size: 14px; }
 }
+
+/* Dopo le 5 del 1/1 (classe messa da hub-gala.js) */
+.gala-finito .g27-riga { display: none; }

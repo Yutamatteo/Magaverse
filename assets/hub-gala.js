@@ -13,6 +13,8 @@
       var ora = Date.now(), f = ora >= FINE ? 2 : ora >= INIZIO ? 1 : 0;
       if (f !== fase) {
         fase = f;
+        document.documentElement.classList.toggle('gala-finito', f === 2);
+        if (f === 2) [].forEach.call(document.querySelectorAll('[data-gala-btn]'), function (b) { b.textContent = 'Il Maga Gala'; });
         if (f) conto.textContent = f === 1 ? 'Stanotte · il Maga Gala è in corso' : 'Grazie a chi c\u2019era';
       }
       if (f) return;

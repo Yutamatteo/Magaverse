@@ -404,3 +404,6 @@ body.gala h1, body.gala h2, body.gala h3, body.gala h4 { font-family: 'IM Fell E
 /* Dopo le 5 del 1/1 (classe messa da magagala.js): niente piu vendita, richieste o liste d'attesa */
 .gala-finito a[href="#biglietti"], .gala-finito a[href="#saltafila"], .gala-finito a[href="#dormire"],
 .gala-finito #biglietti, .gala-finito #saltafila, .gala-finito #dormire, .gala-finito .solo-vendita { display: none !important; }
+.skip-finito { display: none; }
+.gala-finito .skip-finito { display: inline-block; }
+.gala-finito .g27-riga { display: none; }
