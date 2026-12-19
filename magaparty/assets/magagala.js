@@ -46,6 +46,7 @@
       var ora = Date.now(), f = ora >= FINE ? 2 : ora >= INIZIO ? 1 : 0;
       if (f !== fase) {
         fase = f;
+        document.documentElement.classList.toggle('gala-finito', f === 2);
         if (f) {
           var carta = conto.parentNode, tit = carta.querySelector('.gv-conto-label'), brin = carta.querySelector('.gv-brindisi');
           if (tit) tit.textContent = f === 1 ? 'Stanotte' : 'Grazie a chi c\u2019era';
