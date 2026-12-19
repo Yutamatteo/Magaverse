@@ -69,7 +69,7 @@
             <button type="submit" class="gala-btn" id="btn-invia">Invia la richiesta</button>
         </form>
 
-        <div class="fatto" id="fatto" tabindex="-1">
+        <div class="fatto" id="fatto" tabindex="-1" role="status">
             <h2>Richiesta inviata</h2>
             <p>Controlla la tua email (anche lo spam): trovi il QR d'ingresso. Non è ancora attivo: lo attiviamo dopo il pagamento in contanti.</p>
             <p>Per prezzo e pagamento scrivici su WhatsApp, se non ti abbiamo già scritto noi.</p>
@@ -106,9 +106,9 @@
   var etichetta = btn.textContent;
 
   function sbaglio(campo, testo) {
-    [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); });
+    [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
     errore.textContent = testo;
-    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', errore.id); campo.focus(); }
   }
 
   form.addEventListener('submit', function (e) {
