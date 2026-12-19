@@ -107,9 +107,9 @@
   var etichetta = btn.textContent;
 
   function sbaglio(campo, testo) {
-    [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); });
+    [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
     errore.textContent = testo;
-    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', errore.id); campo.focus(); }
   }
 
   form.addEventListener('submit', function (e) {
