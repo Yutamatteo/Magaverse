@@ -92,6 +92,7 @@
 <link rel="stylesheet" href="/assets/legale.css">
 </head>
 <body data-page="home">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
 
 <!-- NAVBAR -->
 <header class="nav">
@@ -114,9 +115,9 @@
         <div class="nav-right">
             <a href="#" data-wa-quick class="btn btn-primary" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
         </div>
-        <button class="menu-toggle" aria-label="Menu">☰</button>
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile">☰</button>
     </div>
-    <div class="mobile-menu">
+    <div class="mobile-menu" id="menu-mobile">
         <div class="mobile-menu-inner">
             <a href="/oceanbeach/"         data-nav="home">Home</a>
             <a href="/oceanbeach/about.html"    data-nav="about">Chi Siamo</a>
@@ -131,10 +132,12 @@
     </div>
 </header>
 
+<main id="contenuto">
+
 <!-- HERO -->
 <section class="hero">
     <div class="hero-bg">
-        <img src="/assets/img/nello lido.webp" alt="Tramonto al Nello Ocean Beach" fetchpriority="high" decoding="async" />
+        <img src="/assets/img/nello lido.webp" srcset="/assets/img/nello%20lido.webp 1100w, /assets/img/nello-lido-1500.webp 1500w" sizes="100vw" alt="Tramonto al Nello Ocean Beach" fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-grad"></div>
     <div class="hero-inner">
@@ -143,6 +146,7 @@
             <span>Stabilimento balneare · Magazzeno, Salerno</span>
         </div>
         <h1 class="hero-title" data-rise>La tua oasi di relax.</h1>
+        <p class="hero-chiuso">Lido chiuso per la stagione: riapre la prossima estate.</p>
         <p class="hero-sub">Al Nello Ocean Beach celebriamo l'estate. Ombrelloni eleganti, bar accogliente, canoe pronte all'avventura — l'atmosfera perfetta per famiglie, giovani e coppie.</p>
         <div class="hero-ctas">
             <a href="/oceanbeach/booking.html" data-wa-quick target="_blank" rel="noopener" class="btn btn-white"><span>Scrivici su WhatsApp</span> →</a>
@@ -226,7 +230,7 @@
                 </article>
 
                 <article class="story-beat" data-layer="sera" data-focus-x="47" data-focus-y="80" data-pin="pin-sera-luci">
-                    <figure class="beat-foto"><img src="/assets/img/nello lido.webp" alt="Tramonto sul golfo sopra gli ombrelloni del lido" loading="lazy" decoding="async" width="1100" height="619"></figure>
+                    <figure class="beat-foto"><img src="/assets/img/parete/lido-01.webp" alt="Il sole cala tra le nuvole sopra i monti della costa, con gli ombrelloni sulla riva" loading="lazy" decoding="async" width="1100" height="619"></figure>
                     <span class="sm-label">20:00 · Il mare si acquieta</span>
                     <h3>Le ultime luci sulla sabbia</h3>
                     <p>Le luci calde si accendono lungo la passerella, il rumore delle onde rallenta. Gli ultimi bagnanti restano a godersi la sabbia ancora tiepida.</p>
@@ -464,6 +468,8 @@
 </section>
 
 <!-- FOOTER -->
+</main>
+
 <footer class="footer">
     <div class="container">
         <div class="footer-grid">
