@@ -193,7 +193,8 @@ p{margin:0;}
     if (!items.length) return null;
     var maxVoti = items.reduce(function(m, c){ return Math.max(m, c.voti || 0); }, 0);
     var inTesta = items.filter(function(c){ return (c.voti || 0) === maxVoti; });
-    return { leader: inTesta[0], maxVoti: maxVoti, pariMerito: inTesta.length - 1 };
+    if (maxVoti === 0) return null; /* nessun voto: nessun vincitore, come nella pagina dei vincitori */
+    return { leader: inTesta[0], tutti: inTesta, maxVoti: maxVoti, pariMerito: inTesta.length - 1 };
   }
 
   function escapeHtml(s){
@@ -220,18 +221,18 @@ p{margin:0;}
         html += '' +
           '<div class="empty-cat">' +
             '<span class="glyph">✦</span>' +
-            '<p>Nessun costume approvato in questa categoria.</p>' +
+            '<p>Nessun vincitore in questa categoria.</p>' +
           '</div>';
       } else {
         var c = res.leader;
-        var tieHtml = (res.pariMerito > 0)
-          ? '<p class="leader-tie">+' + res.pariMerito + ' a pari merito</p>' : '';
+        var tieHtml = '';
+        var nomi = res.tutti.map(function(x){ return escapeHtml(x.nome_partecipante); }).join(' · ');
         html += '' +
           '<div class="leader">' +
             '<div class="leader-photo"><img src="' + fotoUrl(c.foto_path) + '" alt="Costume di ' + escapeHtml(c.nome_partecipante) + '"></div>' +
             '<div class="leader-info">' +
-              '<span class="status-chip is-winner"><span class="pulse"></span>Vincitore</span>' +
-              '<h3 class="leader-name">' + escapeHtml(c.nome_partecipante) + '</h3>' +
+              '<span class="status-chip is-winner"><span class="pulse"></span>' + (res.pariMerito > 0 ? 'Vincitori a pari merito' : 'Vincitore') + '</span>' +
+              '<h3 class="leader-name">' + nomi + '</h3>' +
               '<div class="leader-votes"><b class="mono">' + res.maxVoti + '</b><span>voti</span></div>' +
               tieHtml +
             '</div>' +
