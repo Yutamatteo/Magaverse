@@ -44,6 +44,8 @@
 
         body { max-width: none !important; border: none !important; padding-bottom: 40px !important; }
         .s-wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .bar-wrap { padding-top:20px; }
+        @media (max-width:640px) { .bar-wrap { padding-top:38px; } }
         .s-top { display:flex; align-items:center; justify-content:space-between; padding:20px 20px 0; max-width:900px; margin:0 auto; }
         @media (min-width: 1024px) { .menu-grid.desktop-3col { display: block; columns: 3; column-gap: 12px; } .menu-grid.desktop-3col > * { break-inside: avoid; margin: 0 0 12px !important; } }
     </style>
@@ -58,6 +60,8 @@
 <link rel="stylesheet" href="/assets/legale.css">
 </head>
 <body data-page="bar">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<style>.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--mv-oro,#7FE3EF);color:var(--mv-notte,#052832);padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:12px}</style>
 <h1 class="mv-sr">Il menù del bar di Magaparty</h1>
 <svg class="luci mp-luci-pagina" data-luci data-luci-subito aria-hidden="true" focusable="false"></svg>
 
@@ -70,7 +74,8 @@
     </div>
 </div>
 
-<div class="s-wrap" style="padding-top:20px">
+<main id="contenuto">
+<div class="s-wrap bar-wrap">
     <div class="animate-fade-in" data-testid="page-bar">
         <div class="text-center mb-4 reveal">
             <h2 data-rise class="brutalist text-3xl tracking-tighter uppercase sunset-title">Bar Menu</h2>
@@ -264,6 +269,7 @@
         </div>
     </div>
 </div>
+</main>
 
 <script>
     // Tab switching DAY / NIGHT
