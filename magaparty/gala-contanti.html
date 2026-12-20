@@ -35,6 +35,7 @@
 .contanti-privacy { grid-column: 1 / -1; margin: -4px 0 0 36px; font-size: 14px; }
 .contanti-privacy a { color: var(--oro); display: inline-block; padding: 8px 0; }
 .contanti[hidden] { display: none; }
+.gala-finito-avviso[hidden] { display: none; }
 .fatto { display: none; }
 .fatto.si { display: block; }
 .fatto h2 { font-family: var(--serif) !important; font-weight: 500 !important; font-stretch: 100% !important; letter-spacing: .01em !important; font-size: 32px !important; color: var(--oro); margin: 0 0 12px; }
@@ -53,9 +54,14 @@
 <main class="richiesta">
     <p class="richiesta-sopra">Maga Gala · Capodanno</p>
     <h1 class="gala-h2">Biglietto in contanti</h1>
-    <p class="richiesta-intro">Compila i tuoi dati: ti mandiamo via email il QR d'ingresso, <b>non ancora attivo</b>. Prezzo e pagamento li concordiamo su WhatsApp; quando hai pagato lo attiviamo. Un modulo per persona.</p>
+    <div class="gala-finito-avviso" id="avviso-finito" hidden>
+        <p class="richiesta-intro"><b>Il Maga Gala è finito.</b> Grazie a chi c'era.</p>
+        <p class="richiesta-torna"><a href="/magaparty/magagala.html">Torna al Maga Gala</a></p>
+    </div>
 
-    <div class="biglietto">
+    <p class="richiesta-intro" id="intro-contanti">Compila i tuoi dati: ti mandiamo via email il QR d'ingresso, <b>non ancora attivo</b>. Prezzo e pagamento li concordiamo su WhatsApp; quando hai pagato lo attiviamo. Un modulo per persona.</p>
+
+    <div class="biglietto" id="blocco-modulo">
         <form class="contanti" id="form-contanti" novalidate>
             <div class="campo"><label for="f-nome">Nome</label><input type="text" id="f-nome" name="nome" autocomplete="given-name" required></div>
             <div class="campo"><label for="f-cognome">Cognome</label><input type="text" id="f-cognome" name="cognome" autocomplete="family-name" required></div>
@@ -77,7 +83,7 @@
         </div>
     </div>
 
-    <p class="richiesta-torna"><a href="magagala.html#biglietti">Torna ai biglietti del Maga Gala</a></p>
+    <p class="richiesta-torna" id="torna-biglietti"><a href="magagala.html#biglietti">Torna ai biglietti del Maga Gala</a></p>
 </main>
 
 <script>
@@ -87,6 +93,14 @@
   var SUPABASE_ANON_KEY = 'sb_publishable_1FjHMhqLPVCC50fguLVmyw_XNfbv_9Q';
   var SERATA = 'maga-gala-2026';
   var WHATSAPP = '393927710510';
+  // stessa soglia di magagala.js e hub-gala.js: dalle 05:00 del 1/1/2027 (ora di Roma) niente più richieste
+  var FINE = Date.parse('2027-01-01T05:00:00+01:00');
+  if (Date.now() >= FINE) {
+    ['intro-contanti', 'blocco-modulo', 'torna-biglietti'].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
+    document.getElementById('avviso-finito').hidden = false;
+    document.querySelector('h1').textContent = 'Maga Gala';
+    return;
+  }
   var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
   // l'età minima si valuta alla data della festa
@@ -114,6 +128,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (btn.disabled) return; // invio già in corso
+    if (Date.now() >= FINE) return;
     var el = form.elements;
     var v = function (n) { return String(el[n].value || '').trim(); };
     if (!v('nome')) return sbaglio(el.nome, 'Scrivi il tuo nome.');
