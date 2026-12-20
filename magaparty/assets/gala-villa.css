@@ -57,7 +57,7 @@ body.gv {
   @keyframes gv-brilla { to { text-shadow: 0 0 38px rgba(156,140,224,.45); } }
   .gv-linea { animation: gv-pulsa 2s ease-in-out infinite; }
   @keyframes gv-pulsa { 50% { opacity: .3; } }
-  .gv-pin.pin--stage { animation: gv-pin 2.2s ease-in-out infinite; }
+  .gv-pin.pin--stage::before { animation: gv-pin 2.2s ease-in-out infinite; }
   @keyframes gv-pin { 50% { box-shadow: 0 0 0 11px rgba(156,140,224,0); } }
 }
 
@@ -116,11 +116,16 @@ body.gv {
 .gv-piano .compass { opacity: .5; }
 .gv-piano .scalebar line { stroke: var(--gv-tenue); stroke-width: 1.5; }
 .gv-piano .scalebar text { fill: var(--gv-tenue); font-size: 12px; }
-.gv-pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 0; border-radius: 50%; background: var(--avorio); opacity: .85; cursor: pointer; transition: transform .25s ease; }
-.gv-pin::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
-.gv-pin:hover { transform: scale(1.2); }
-.gv-pin.pin--stage { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--oro); opacity: 1; box-shadow: 0 0 0 6px rgba(156,140,224,.22); }
-.gv-pin.acceso { transform: scale(1.4); z-index: 4; }
+.gv-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+/* il bottone ha l'area di tocco da 44 px; il punto visibile (16 px) e' il ::before */
+.gv-pin::before { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--avorio); opacity: .85; transition: transform .25s ease; }
+.gv-pin:hover::before { transform: scale(1.2); }
+.gv-pin.pin--stage { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.gv-pin.pin--stage::before { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--oro); opacity: 1; box-shadow: 0 0 0 6px rgba(156,140,224,.22); }
+.gv-pin.acceso { z-index: 4; }
+.gv-pin.acceso::before { transform: scale(1.4); }
+.gv-pin:focus-visible { outline: none; }
+.gv-pin:focus-visible::before { outline: 2px solid var(--oro); outline-offset: 3px; }
 .gv-scheda { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; padding: 14px 16px; background: rgba(26,13,17,.97); border: 1px solid var(--gv-linea); border-radius: 14px; opacity: 0; transform: translateY(120%); pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
 .gv-scheda.aperta { opacity: 1; transform: none; pointer-events: auto; }
 .gv-scheda-top { display: flex; justify-content: space-between; gap: 10px; }
@@ -144,7 +149,7 @@ body.gv {
 
 /* entrata delle sezioni allo scroll (storymap.js aggiunge .is-visible) */
 @media (prefers-reduced-motion: reduce) {
-  .gv-piano, .gv-scheda, .gv-pin { transition: none; }
+  .gv-piano, .gv-scheda, .gv-pin::before { transition: none; }
 }
 
 /* il sipario resta la prima schermata: i due link in alto ci stanno sopra, il menu a pillole arriva dopo */
