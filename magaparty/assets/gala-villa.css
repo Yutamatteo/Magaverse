@@ -116,11 +116,11 @@ body.gv {
 .gv-piano .compass { opacity: .5; }
 .gv-piano .scalebar line { stroke: var(--gv-tenue); stroke-width: 1.5; }
 .gv-piano .scalebar text { fill: var(--gv-tenue); font-size: 12px; }
-.gv-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-/* il bottone ha l'area di tocco da 44 px; il punto visibile (16 px) e' il ::before */
+.gv-pin { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+/* il bottone ha l'area di tocco da 24 px, il minimo WCAG (sul telefono i pin piu' vicini distano circa 24 px: aree piu' grandi si sovrapporrebbero); il punto visibile (16 px) e' il ::before */
 .gv-pin::before { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--avorio); opacity: .85; transition: transform .25s ease; }
 .gv-pin:hover::before { transform: scale(1.2); }
-.gv-pin.pin--stage { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.gv-pin.pin--stage { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 .gv-pin.pin--stage::before { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--oro); opacity: 1; box-shadow: 0 0 0 6px rgba(156,140,224,.22); }
 .gv-pin.acceso { z-index: 4; }
 .gv-pin.acceso::before { transform: scale(1.4); }
