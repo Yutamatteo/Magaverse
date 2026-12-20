@@ -97,23 +97,28 @@
 <link rel="stylesheet" href="/assets/legale.css">
 </head>
 <body data-page="chi-siamo">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
 <svg class="luci mp-luci-pagina" data-luci data-luci-subito aria-hidden="true" focusable="false"></svg>
 <style>
     body { max-width: none !important; border: none !important; padding-bottom: 40px !important; }
     .s-wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .skip { position:absolute; left:12px; top:-60px; z-index:50; background:var(--mv-oro,#7FE3EF); color:var(--mv-notte,#052832); padding:10px 14px; border-radius:8px; font-weight:700; text-decoration:none; }
+    .skip:focus { top:12px; }
+    /* area di tocco 28x28 senza spostare le icone */
+    .s-top .s-social a { display:inline-flex; align-items:center; justify-content:center; padding:6px; margin:-6px; }
     .s-top { display:flex; align-items:center; justify-content:space-between; padding:20px 20px 0; max-width:900px; margin:0 auto; }
 </style>
 
 <div class="s-top">
     <a href="index.html" class="maga-back-link"><i class="fa-solid fa-arrow-left" style="margin-right:2px"></i> Magaparty</a>
-    <div style="display:flex;gap:14px">
+    <div class="s-social" style="display:flex;gap:14px">
         <a href="https://www.instagram.com/_magaparty" target="_blank" rel="noopener" aria-label="Instagram" style="font-size:16px;color:var(--sunset-coral)"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://tiktok.com/@_magaparty" target="_blank" rel="noopener" aria-label="TikTok" style="font-size:16px;color:var(--sunset-gold)"><i class="fa-brands fa-tiktok"></i></a>
         <a href="https://t.me/MAGAPART" target="_blank" rel="noopener" aria-label="Telegram" style="font-size:16px;color:var(--sunset-orange)"><i class="fa-brands fa-telegram"></i></a>
     </div>
 </div>
 
-<div class="s-wrap" style="padding-top:20px">
+<main id="contenuto" class="s-wrap" style="padding-top:20px">
 
 <!-- ═══════════════════════ INTRO ═══════════════════════ -->
 <section class="section-anchor animate-fade-in reveal text-center" data-testid="page-chi-siamo">
@@ -222,12 +227,30 @@
         </div>
 
         <div class="timeline-item">
+            <div class="timeline-dot" style="border-color:rgba(154,216,47,0.35)"><i class="fa-solid fa-umbrella-beach" style="color:var(--sunset-orange)"></i></div>
+            <div class="glass-card timeline-card neon-border-orange">
+                <span class="section-label" style="margin-bottom:4px">13 Settembre 2026</span>
+                <h3 class="brutalist text-base text-white mb-1">Ultima Onda</h3>
+                <p class="text-[11px] text-gray-400 leading-relaxed">Domenica al Nello Ocean Beach. <a href="ultima-onda.html" style="text-decoration:underline">Com'è andata</a>.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
             <div class="timeline-dot" style="border-color:rgba(255,71,87,0.5); box-shadow:0 0 16px rgba(255,71,87,0.3)"><i class="fa-solid fa-fire" style="color:var(--sunset-coral)"></i></div>
             <div class="glass-card timeline-card neon-border-coral" style="background:rgba(255,71,87,0.05)">
                 <span class="timeline-flag">Evento di punta</span>
                 <span class="section-label" style="margin-bottom:4px">24 Settembre 2026</span>
                 <h3 class="brutalist text-base text-white mb-1">Ultimo Tardeo</h3>
                 <p class="text-[11px] text-gray-400 leading-relaxed">Lineup Adolfo Citro, Omen e Presidente. Circa 253 persone e una fortissima partecipazione della community Erasmus: il Tardeo più partecipato di sempre.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot" style="border-color:rgba(255,154,60,0.45)"><i class="fa-solid fa-ghost" style="color:var(--sunset-gold)"></i></div>
+            <div class="glass-card timeline-card neon-border-orange">
+                <span class="section-label" style="margin-bottom:4px">31 Ottobre 2026</span>
+                <h3 class="brutalist text-base text-white mb-1">Halloween in Villa</h3>
+                <p class="text-[11px] text-gray-400 leading-relaxed">Sabato 31 ottobre, la notte di Halloween in Villa. <a href="halloween.html" style="text-decoration:underline">Com'è andata</a>.</p>
             </div>
         </div>
 
@@ -299,7 +322,7 @@
             Magaparty continua a crescere format dopo format, serata dopo serata.
         </p>
         <p class="text-[13px] text-gray-200 leading-relaxed" style="font-style:italic">
-            La storia è iniziata. Il prossimo capitolo deve ancora essere scritto.
+            La storia è iniziata, e continua.
         </p>
     </div>
 </section>
@@ -313,7 +336,7 @@
         <div><p>Estate 2026, dalle prime notti a Halloween</p><h2 id="racconto-t">La stagione in foto.</h2></div>
         <a class="racconto-tutte" href="galleria.html">Tutte le foto →</a>
     </div>
-    <div class="racconto-striscia"><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-00-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-00-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-00-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-00-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-03-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-03-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-03-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-03-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-06-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-06-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-06-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-06-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-09-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-09-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-09-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-09-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-12-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-12-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-12-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-12-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-15-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-15-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-15-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-15-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-18-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-18-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-18-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-18-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno"><img src="assets/img/galleria/giugno-21-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda"><img src="assets/img/galleria/ultimaonda-21-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo"><img src="assets/img/galleria/tardeo-21-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween"><img src="assets/img/galleria/halloween-21-p.webp" alt="Una foto delle serate Magaparty" loading="lazy" decoding="async"></a></div>
+    <div class="racconto-striscia"><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 1: apri la galleria"><img src="assets/img/galleria/giugno-00-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 1: apri la galleria"><img src="assets/img/galleria/ultimaonda-00-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 1: apri la galleria"><img src="assets/img/galleria/tardeo-00-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 1: apri la galleria"><img src="assets/img/galleria/halloween-00-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 4: apri la galleria"><img src="assets/img/galleria/giugno-03-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 4: apri la galleria"><img src="assets/img/galleria/ultimaonda-03-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 4: apri la galleria"><img src="assets/img/galleria/tardeo-03-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 4: apri la galleria"><img src="assets/img/galleria/halloween-03-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 7: apri la galleria"><img src="assets/img/galleria/giugno-06-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 7: apri la galleria"><img src="assets/img/galleria/ultimaonda-06-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 7: apri la galleria"><img src="assets/img/galleria/tardeo-06-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 7: apri la galleria"><img src="assets/img/galleria/halloween-06-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 10: apri la galleria"><img src="assets/img/galleria/giugno-09-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 10: apri la galleria"><img src="assets/img/galleria/ultimaonda-09-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 10: apri la galleria"><img src="assets/img/galleria/tardeo-09-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 10: apri la galleria"><img src="assets/img/galleria/halloween-09-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 13: apri la galleria"><img src="assets/img/galleria/giugno-12-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 13: apri la galleria"><img src="assets/img/galleria/ultimaonda-12-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 13: apri la galleria"><img src="assets/img/galleria/tardeo-12-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 13: apri la galleria"><img src="assets/img/galleria/halloween-12-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 16: apri la galleria"><img src="assets/img/galleria/giugno-15-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 16: apri la galleria"><img src="assets/img/galleria/ultimaonda-15-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 16: apri la galleria"><img src="assets/img/galleria/tardeo-15-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 16: apri la galleria"><img src="assets/img/galleria/halloween-15-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 19: apri la galleria"><img src="assets/img/galleria/giugno-18-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 19: apri la galleria"><img src="assets/img/galleria/ultimaonda-18-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 19: apri la galleria"><img src="assets/img/galleria/tardeo-18-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 19: apri la galleria"><img src="assets/img/galleria/halloween-18-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=giugno" aria-label="Le prime notti, foto 22: apri la galleria"><img src="assets/img/galleria/giugno-21-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=ultimaonda" aria-label="Ultima Onda, foto 22: apri la galleria"><img src="assets/img/galleria/ultimaonda-21-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=tardeo" aria-label="Tardeo, foto 22: apri la galleria"><img src="assets/img/galleria/tardeo-21-p.webp" alt="" loading="lazy" decoding="async"></a><a href="galleria.html?serata=halloween" aria-label="Halloween in Villa, foto 22: apri la galleria"><img src="assets/img/galleria/halloween-21-p.webp" alt="" loading="lazy" decoding="async"></a></div>
 </section>
 <!-- RACCONTO:FINE -->
 <section id="contatti" class="section-anchor animate-fade-in">
@@ -373,7 +396,7 @@
     </div>
 </section>
 
-</div>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
 <script type="module">
 // ===================== CONFIGURAZIONE SUPABASE =====================
