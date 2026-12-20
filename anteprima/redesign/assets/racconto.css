@@ -53,3 +53,7 @@ body[data-passata] #bar .menu-grid .justify-between > span:last-child { display:
    Le schede restano nel codice (ci lavorano gli script) ma non si vedono né si raggiungono. */
 body.serata-conclusa :is(.prezzi-subhead, .prezzi-grid) { display: none !important; }
 body.serata-conclusa #termini-e-condizioni { display: none !important; }
+/* Halloween (serata conclusa): navetta, alloggi e saltafila erano servizi di vendita; sparisce la sezione
+   e le voci di menu che portano ai biglietti e ai servizi. */
+body.serata-conclusa :is(.logi-head, .l3-storymap),
+body.serata-conclusa :is(a[href="#prezzi"], [data-nav="saltafila"], [data-nav="navetta"], [data-nav="hotel"]) { display: none !important; }

@@ -183,4 +183,4 @@
 }
 
 /* Dopo le 5 del 1/1 (classe messa da saga.js) */
-.gala-finito .g27-riga { display: none; }
+.gala-finito .g27-riga, .gala-finito .g-prossimo { display: none; }
