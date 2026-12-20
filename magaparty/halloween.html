@@ -2244,6 +2244,8 @@ function l3Main(){
   document.querySelectorAll('.l3-beat[data-scene]').forEach(function(beat){
     spyEls.push({ el: beat, nav: beat.dataset.scene === 'hotel' ? 'hotel' : beat.dataset.scene });
   });
+  /* Sezioni nascoste (serata conclusa: prezzi, navetta, hotel) fuori dal calcolo: letto una volta sola */
+  spyEls = spyEls.filter(function(s){ return s.el.offsetParent !== null; });
 
   function setActiveNav(nav){
     navPills.forEach(function(p){ p.classList.toggle('is-active', p.dataset.nav === nav); });
