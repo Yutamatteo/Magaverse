@@ -120,6 +120,7 @@
 
   .mc-row .azioni { display:flex; gap:8px; }
   .mc-row .azioni button { width:auto; margin:0; padding:9px 14px; font-size:12px; }
+  .mc-row .azioni a.btn-wa { display:inline-block; width:auto; margin:0; padding:9px 14px; font-size:12px; text-decoration:none; text-align:center; white-space:nowrap; }
 
   #vista-messaggi textarea, #vista-messaggi input[type=text] {
     width:100%; box-sizing:border-box; padding:13px 14px; border-radius:12px; border:1px solid var(--mc-border);
@@ -1723,6 +1724,31 @@ Lì trovi anche la planimetria della villa, piano per piano.
   // ============================== RICHIESTE GALA (ingresso/admin/superadmin) ==============================
   // Biglietti community e 1ª release chiesti dalla pagina del Gala (da ricontattare) e info alloggi.
   let galaRichiesteTutte = [];
+  // Messaggio WhatsApp per chi è in lista d'attesa della 1ª release (vendita aperta il 20/12)
+  const LINK_GALA_RELEASE = 'https://www.postoriservato.it/biglietti/maga-gala-capodanno-da-sogno-31-dicembre-2026-magazzeno-pontecagnano-pontecagnano-35489.html';
+  function inListaAttesaGala(r) {
+    return r.tipo === 'release' || (r.tipo === 'community' && r.community === false);
+  }
+  function messaggioReleaseGala(r) {
+    const primo = String(r.nome || '').trim().split(/\s+/)[0] || '';
+    const nome = primo ? primo.charAt(0).toUpperCase() + primo.slice(1).toLowerCase() : '';
+    return `Ciao${nome ? ' ' + nome : ''}, sono Matteo di Magaparty 👋
+
+Avevi lasciato i tuoi dati nella lista d'attesa per la 1ª release del *Maga Gala*: ti scrivo per dirti che la vendita è aperta!
+
+Il biglietto della 1ª release costa *50 €* e lo prendi qui, su Posto Riservato:
+👉 ${LINK_GALA_RELEASE}
+
+📍 Giovedì 31.12, dalle 23, in Via Maiori 1 a Magazzeno
+🍸 Open bar fino alle 5, fuochi d'artificio e brindisi a mezzanotte
+
+I posti della 1ª release sono limitati: quando finiscono, si passa alla 2ª release a un prezzo più alto.
+
+Tutte le info: https://www.magaverse.it/magaparty/magagala.html
+
+Per qualsiasi dubbio scrivimi pure qui. Ci vediamo a Capodanno ✨
+Matteo`;
+  }
   function tipoGala(r) {
     if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa 1ª release';
     if (r.tipo === 'release') return '1ª release (50 €)';
@@ -1768,6 +1794,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
           <span>${r.data_nascita ? 'Nata/o il ' + esc(formatDataContanti(r.data_nascita)) + ' · ' : ''}${r.instagram ? 'IG: ' + esc(r.instagram) + ' · ' : ''}${esc(new Date(r.created_at).toLocaleString('it-IT'))}</span>
           ${r.note ? `<span>Note: ${esc(r.note)}</span>` : ''}
         </div>
+        ${r.telefono && inListaAttesaGala(r) ? `<div class="azioni"><a class="btn-confirm btn-wa" href="${esc(linkWhatsapp(r.telefono, messaggioReleaseGala(r)))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a ${esc(r.nome)} ${esc(r.cognome)}">WhatsApp</a></div>` : ''}
       </div>
     `).join('');
   }
