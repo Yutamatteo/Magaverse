@@ -179,18 +179,6 @@
     }
 
     // ─────────────────────────────────────────────────────────
-    // MODAL handlers
-    // ─────────────────────────────────────────────────────────
-    function openModal() {
-        const m = document.getElementById('listModal');
-        if (m) { m.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
-    }
-    function closeModal() {
-        const m = document.getElementById('listModal');
-        if (m) { m.style.display = 'none'; document.body.style.overflow = ''; }
-    }
-
-    // ─────────────────────────────────────────────────────────
     // WHATSAPP / SHARE / CALENDAR
     // ─────────────────────────────────────────────────────────
     function wa(lista) {
@@ -201,7 +189,7 @@
         if (navigator.share) {
             navigator.share({ title: 'JUNGLE NIGHT – 8 Luglio | Magaparty', text: 'Una notte nella giungla', url: window.location.href }).catch(() => {});
         } else {
-            navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copiato!'));
+            navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copiato!')).catch(() => {});
         }
     }
     function addToCalendar() {
@@ -357,7 +345,7 @@
     // ACTIVE SECTION TRACKING — aggiorna sidebar in base allo scroll
     // ─────────────────────────────────────────────────────────
     function setupActiveSectionTracking() {
-        const sections = document.querySelectorAll('main #info, main #lineup, main #orari, main #tickets, main #social');
+        const sections = document.querySelectorAll('main #info, main #lineup, main #orari, main #social');
         if (sections.length === 0) return; // pagine separate (bar.html / galleria.html) non hanno sezioni
 
         function setActive(id) {
@@ -420,7 +408,7 @@
 
     // Espone API globale
     window.MAGA = {
-        openModal, closeModal, wa, share, addToCalendar,
+        wa, share, addToCalendar,
         handleDragOver, handleDragLeave, handleDrop, handleFiles, uploadAll
     };
 
