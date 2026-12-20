@@ -1725,7 +1725,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
   let galaRichiesteTutte = [];
   function tipoGala(r) {
     if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa 1ª release';
-    if (r.tipo === 'release') return 'Lista d\'attesa 1ª release (50 €)';
+    if (r.tipo === 'release') return '1ª release (50 €)';
     return 'Alloggi' + (r.numero_persone ? ' · ' + r.numero_persone + ' persone' : '');
   }
   async function caricaGalaRichieste() {
