@@ -55,7 +55,7 @@
     <p class="richiesta-sopra">Maga Gala · Capodanno</p>
     <h1 class="gala-h2">Biglietto in contanti</h1>
     <div class="gala-finito-avviso" id="avviso-finito" hidden>
-        <p class="richiesta-intro"><b>Il Maga Gala è finito.</b> Grazie a chi c'era.</p>
+        <p class="richiesta-intro">Grazie a chi c'era.</p>
         <p class="richiesta-torna"><a href="/magaparty/magagala.html">Torna al Maga Gala</a></p>
     </div>
 
@@ -98,7 +98,8 @@
   if (Date.now() >= FINE) {
     ['intro-contanti', 'blocco-modulo', 'torna-biglietti'].forEach(function (id) { var n = document.getElementById(id); if (n) n.remove(); });
     document.getElementById('avviso-finito').hidden = false;
-    document.querySelector('h1').textContent = 'Maga Gala';
+    document.querySelector('h1').textContent = 'Il Maga Gala è finito';
+    var data = document.querySelector('.gala-bar-centro'); if (data) data.remove();
     return;
   }
   var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
