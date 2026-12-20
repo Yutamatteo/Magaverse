@@ -91,7 +91,7 @@ p{margin:0;}
 
 /* --- slide titolo (apertura/chiusura) --- */
 .slide-title .eyebrow{ font-size:15px; letter-spacing:0.32em; text-transform:uppercase; color:var(--ember); margin-bottom:22px; }
-.slide-title h1{ font-size:clamp(3.2rem, 8vw, 7rem); color:var(--bone); line-height:1; }
+.slide-title h1, .slide-title h2{ font-size:clamp(3.2rem, 8vw, 7rem); color:var(--bone); line-height:1; }
 .slide-title .sub{ margin-top:26px; font-size:19px; color:var(--muted); max-width:46ch; }
 
 /* --- slide categoria --- */
@@ -143,7 +143,7 @@ p{margin:0;}
 </head>
 <body>
 
-<div class="stage" id="stage">
+<main class="stage" id="contenuto">
   <div class="grain"></div>
   <div class="ember-field" id="emberField" aria-hidden="true"></div>
 
@@ -156,8 +156,15 @@ p{margin:0;}
 
   <div class="dots" id="dots"></div>
 
-  <div class="slides" id="slides"></div>
-</div>
+  <div class="slides" id="slides">
+    <div class="slide slide-title is-active" data-slide="0">
+      <div class="eyebrow">Halloween in Villa</div>
+      <h1 class="gothic">È il momento dei vincitori</h1>
+      <p class="sub">Le votazioni sono chiuse. Scopriamo chi ha vinto, categoria per categoria.</p>
+    </div>
+    <div id="slidesDin" style="display:contents"></div>
+  </div>
+</main>
 
 <script>
 (function(){
@@ -258,12 +265,7 @@ p{margin:0;}
      suspense e via via 3°/2°/1° posto (solo i gradini che esistono
      davvero), infine i ringraziamenti finali. */
   function buildSlides(){
-    var html = '' +
-      '<div class="slide slide-title is-active" data-slide="0">' +
-        '<div class="eyebrow">Halloween in Villa</div>' +
-        '<h1 class="gothic">È il momento dei vincitori</h1>' +
-        '<p class="sub">Le votazioni sono chiuse. Scopriamo chi ha vinto, categoria per categoria.</p>' +
-      '</div>';
+    var html = '';
 
     var idx = 1;
     CATEGORIES.forEach(function(cat){
@@ -291,11 +293,11 @@ p{margin:0;}
     html += '' +
       '<div class="slide slide-title" data-slide="' + idx + '">' +
         '<div class="eyebrow">Halloween in Villa</div>' +
-        '<h1 class="gothic">Grazie per esservi travestiti con noi 🎃</h1>' +
+        '<h2 class="gothic">Grazie per esservi travestiti con noi 🎃</h2>' +
         '<p class="sub">Alla prossima Halloween in Villa.</p>' +
       '</div>';
 
-    slidesEl.innerHTML = html;
+    document.getElementById('slidesDin').innerHTML = html;
     slideEls = Array.prototype.slice.call(slidesEl.querySelectorAll('.slide'));
     dotsEl.innerHTML = slideEls.map(function(_, i){
       return '<span class="d' + (i === 0 ? ' is-active' : '') + '" data-i="' + i + '"></span>';
@@ -333,7 +335,7 @@ p{margin:0;}
     else if (ev.key === 'ArrowLeft'){ prev(); }
     else if (ev.key === 'r' || ev.key === 'R'){ caricaRisultati(true); }
   });
-  document.getElementById('stage').addEventListener('click', function(){ next(); });
+  document.getElementById('contenuto').addEventListener('click', function(){ next(); });
   dotsEl.addEventListener('click', function(ev){
     var d = ev.target.closest('.d');
     if (!d) return;
