@@ -69,6 +69,7 @@
 </head>
 <body data-page="info"><div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99999;background:#FFC23D;color:#0E1224;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:.92">Anteprima · i form non inviano dati</div>
 <main id="page-main">
+<h1 class="mv-sr">Jungle Night, 8 luglio 2026 - Magaparty a Nello Ocean Beach</h1>
 
 <!-- ═══════════════════════ INFO ═══════════════════════ -->
 <section id="info" class="section-anchor animate-fade-in" data-testid="page-info">
@@ -119,17 +120,6 @@
                     <i class="fa-solid fa-location-dot"></i> Apri Mappa
                 </a>
             </div>
-            <div class="p-4 border-t" style="background:rgba(0,0,0,0.4); border-color:rgba(240,255,232,0.05)">
-                <p class="text-[9px] uppercase tracking-[0.15em] mb-3 flex items-center gap-2" style="color:var(--sunset-teal)">
-                    <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--sunset-teal)"></span> Infoline
-                </p>
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="tel:+393454237269" data-testid="phone-1" class="bg-white/5 border border-white/10 rounded-lg p-3 text-center text-[11px] font-mono hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-phone mr-1"></i> 345 423 7269</a>
-                    <a href="tel:+393914700024" data-testid="phone-2" class="bg-white/5 border border-white/10 rounded-lg p-3 text-center text-[11px] font-mono hover:bg-white/10 transition-all">
-                        <i class="fa-solid fa-phone mr-1"></i> 391 470 0024</a>
-                </div>
-            </div>
         </div>
 
         <!-- Vibe + Navetta (colonna destra, raggruppate) -->
@@ -147,18 +137,6 @@
                 <p class="text-[11px] italic opacity-80">Previsione: <strong class="not-italic" style="color:var(--sunset-cream)">Foglie, neon e bassi che ruggiscono fino a notte fonda.</strong></p>
             </div>
 
-            <!-- Navetta -->
-            <div class="glass-card p-5" style="border:1px solid rgba(224,25,53,0.2); background:rgba(224,25,53,0.04)">
-                <div class="flex justify-between items-center mb-2">
-                    <span class="text-[9px] uppercase tracking-[0.15em] font-bold" style="color:var(--sunset-teal)"><i class="fa-solid fa-bus mr-1"></i> Navetta</span>
-                    <span class="text-[9px] px-2 py-1 rounded font-bold uppercase" style="background:rgba(224,25,53,0.15); color:var(--sunset-teal)">Dedicata</span>
-                </div>
-                <p class="text-[11px] text-gray-300 leading-relaxed mb-3">Servizio navetta dedicato per l'evento. Per info, orari e prenotazione posti chiedi in DM.</p>
-                <button data-testid="navetta-wa" onclick="MAGA.wa('Navetta – Info e prenotazione posti')" class="w-full py-2 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all"
-                        style="background:rgba(224,25,53,0.15); border:1px solid rgba(224,25,53,0.3); color:var(--sunset-teal)">
-                    <i class="fa-brands fa-whatsapp mr-1"></i> Chiedi in DM
-                </button>
-            </div>
         </div>
 
         <!-- Parcheggio -->
@@ -421,45 +399,6 @@
 
 <div class="section-divider"></div>
 
-<!-- ═══════════════════════ TICKETS ═══════════════════════ -->
-<section id="tickets" class="section-anchor animate-fade-in" data-testid="page-tickets">
-    <div class="text-center mb-8 reveal">
-        <span class="section-label">Sezione</span>
-        <h2 class="brutalist text-3xl tracking-tighter uppercase sunset-title">Tickets</h2>
-        <p class="text-[10px] text-gray-500 tracking-[0.2em] uppercase mt-2">Lettino omaggio sempre incluso</p>
-    </div>
-    <div class="space-y-4">
-        <div class="glass-card p-5 border-l-4 reveal" style="border-left-color:var(--sunset-coral); background:rgba(224,25,53,0.05)">
-            <div class="flex justify-between items-start mb-3">
-                <div>
-                    <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded mb-2 inline-block" style="background:rgba(198,232,107,0.1); color:var(--sunset-coral)">19:00 – 21:00</span>
-                    <h4 class="brutalist text-xl text-white">FREE ENTRY</h4>
-                    <p class="text-[10px] uppercase tracking-wider mt-1" style="color:var(--sunset-coral)"><i class="fa-solid fa-umbrella-beach mr-1"></i> Lettino omaggio incluso</p>
-                </div>
-                <span class="brutalist text-4xl" style="color:var(--sunset-coral)">€0</span>
-            </div>
-            <button data-testid="ticket-free" onclick="MAGA.openModal()" class="w-full py-2 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all" style="background:rgba(154,216,47,0.05); border:1px solid rgba(255,71,87,0.4); color:var(--sunset-coral)"><i class="fa-solid fa-list-check mr-1"></i> Mettiti in lista</button>
-        </div>
-        <div class="glass-card p-5 border-l-4 reveal" style="border-left-color:var(--sunset-orange)">
-            <div class="flex justify-between items-start mb-3">
-                <div>
-                    <span class="text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded mb-2 inline-block" style="background:rgba(154,216,47,0.15); color:var(--sunset-orange)">Dalle 21:00</span>
-                    <h4 class="brutalist text-xl text-white">NIGHT TARIFF</h4>
-                    <p class="text-[10px] uppercase tracking-wider mt-1" style="color:var(--sunset-orange)"><i class="fa-solid fa-martini-glass mr-1"></i> Drink e lettino omaggio inclusi</p>
-                </div>
-                <div class="text-right">
-                    <span class="brutalist text-4xl" style="color:var(--sunset-orange)">€10</span>
-                </div>
-            </div>
-            <button data-testid="ticket-night" onclick="MAGA.openModal()" class="w-full py-2 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all" style="background:rgba(154,216,47,0.15); border:1px solid rgba(154,216,47,0.3); color:var(--sunset-orange)"><i class="fa-solid fa-list-check mr-1"></i> Mettiti in lista</button>
-        </div>
-        <div class="glass-card p-4 border border-white/10 text-center reveal">
-            <p class="text-[11px] text-gray-400">Prezzi <strong style="color:var(--sunset-orange)">in lista</strong> validi solo prenotando su <strong style="color:var(--sunset-orange)">@_magaparty</strong>. Fuori lista tariffe più alte alla cassa.</p>
-        </div>
-    </div>
-</section>
-
-<div class="section-divider"></div>
 
 <!-- ═══════════════════════ SOCIAL ═══════════════════════ -->
 <section id="social" class="section-anchor animate-fade-in" data-testid="page-social">
