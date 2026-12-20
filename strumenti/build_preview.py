@@ -28,6 +28,8 @@ for f in files:
         t=open(s,encoding='utf-8').read()
         t=re.sub(r'''(["'(])/(assets|magaparty|magacard|oceanbeach|index\.html|privacy\.html|cookie\.html|favicon|site\.webmanifest)''', lambda m: m.group(1)+P+'/'+m.group(2), t)
         t=re.sub(r'''href="/"''', f'href="{P}/"', t)
+        # nei srcset anche gli indirizzi dopo la virgola (la regola sopra prende solo il primo)
+        t=re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="'+re.sub(r'(,\s*)/(assets|magaparty|magacard|oceanbeach)/', lambda k: k.group(1)+P+'/'+k.group(2)+'/', m.group(1))+'"', t)
         if f.endswith('.webmanifest'):  # l'app installata dall'anteprima deve aprire l'anteprima, non il sito vero
             t=re.sub(r'("start_url"\s*:\s*)"/"', lambda m: m.group(1)+f'"{P}/"', t)
             t=re.sub(r'("scope"\s*:\s*)"/"', lambda m: m.group(1)+f'"{P}/"', t)
