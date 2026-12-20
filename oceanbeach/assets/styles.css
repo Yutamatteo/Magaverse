@@ -331,7 +331,7 @@ section.muted { background: var(--muted); }
     border: 1px solid var(--border);
     border-radius: 24px;
 }
-.price-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin: 0; }
+.price-card h3, .price-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; margin: 0; }
 .price-list { margin: 18px 0 0; padding: 0; list-style: none; }
 .price-list li {
     display: flex; justify-content: space-between; align-items: center;
@@ -483,7 +483,7 @@ section.muted { background: var(--muted); }
     padding: 56px 0;
 }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 5fr 3fr 4fr; } }
-.footer h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(62,39,35,0.8); margin: 0 0 16px; font-family: inherit; }
+.footer h3, .footer h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(62,39,35,0.8); margin: 0 0 16px; font-family: inherit; }
 .footer ul { list-style: none; padding: 0; margin: 0; }
 .footer ul li { padding: 4px 0; color: var(--muted-fg); }
 .footer ul li a:hover { color: var(--primary); }
@@ -519,7 +519,7 @@ section.muted { background: var(--muted); }
     padding: 28px;
     background: var(--white); border: 1px solid var(--border); border-radius: 24px;
 }
-.value-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin: 16px 0 0; }
+.value-card h3, .value-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; margin: 16px 0 0; }
 .value-card p { margin: 8px 0 0; color: var(--muted-fg); font-size: 14px; line-height: 1.6; }
 .value-icon { color: var(--primary); font-size: 24px; }
 
@@ -637,7 +637,7 @@ body:is([data-page="home"], .con-testata) .nav:not(.scrolled) .nav-links a:hover
 
 /* ── Menù e listino come una lavagna da bar: nome, puntini, prezzo ── */
 .price-card { border-radius: 6px; box-shadow: 0 1px 0 var(--border), 0 18px 40px -30px rgba(62,39,35,.35); }
-.price-card h3 { font-size: 28px; letter-spacing: -.01em; padding-bottom: 14px; border-bottom: 2px solid var(--fg); }
+.price-card h3, .price-card h2 { font-size: 28px; letter-spacing: -.01em; padding-bottom: 14px; border-bottom: 2px solid var(--fg); }
 .price-list li { border-bottom: 0; padding: 9px 0; font-size: 15px; align-items: baseline; gap: 10px; }
 .price-list li:has(.price-value)::after { content: none; }
 .price-list .price-label { display: flex; align-items: baseline; flex: 1; min-width: 0; gap: 10px; }
@@ -675,7 +675,7 @@ body:is([data-page="home"], .con-testata) .nav:not(.scrolled) .nav-links a:hover
 .value-card { background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 26px 0; }
 @media (min-width: 1024px) { .value-card { border-top: 0; border-left: 1px solid var(--border); padding: 8px 32px; } .value-card:first-child { border-left: 0; padding-left: 0; } }
 .value-icon { display: none; }
-.value-card h3 { margin-top: 0; font-size: 30px; }
+.value-card h3, .value-card h2 { margin-top: 0; font-size: 30px; }
 .value-card p { font-size: 16px; max-width: 34ch; }
 
 /* il pulsante WhatsApp fisso non copre più il fondo pagina sul telefono */
@@ -734,3 +734,13 @@ body:is([data-page="home"], .con-testata) .nav:not(.scrolled) .nav-links a:hover
 /* Marchio in testata: area toccabile di 44 px di altezza (era 36) */
 .nav-logo { position: relative; }
 .nav-logo::after { content: ""; position: absolute; inset: -4px 0; }
+
+/* Collegamento "Vai al contenuto": visibile solo con la tastiera */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: #fff; padding: 12px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Hero: avviso di chiusura subito sotto il titolo */
+.hero-chiuso { margin: 16px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--white); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+@media (min-width: 768px) { .hero-chiuso { font-size: 17px; } }
+/* Titolo solo per lettori di schermo (gerarchia dei titoli) */
+.mv-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

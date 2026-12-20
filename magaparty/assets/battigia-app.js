@@ -24,7 +24,7 @@
     }
 
     function logoMarkup(extraStyle) {
-        return `<img src="assets/img/battigia-locandina.webp" alt="BATTIGIA" class="logo-image"${extraStyle ? ' style="' + extraStyle + '"' : ''}
+        return `<img src="assets/img/battigia-locandina.webp" alt="Locandina di Battigia, il mercoledì chill: ingresso gratuito, start alle 20:00. Terrazza sul mare al tramonto." class="logo-image"${extraStyle ? ' style="' + extraStyle + '"' : ''}
                      onerror="this.outerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fa-solid fa-image\\'></i><span>battigia-locandina.jpg</span></div>'">`;
     }
 
@@ -47,7 +47,7 @@
                 <div class="sidebar-meta">
                     <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.2em;color:#6b7280">Magaparty.battigia</span>
                     <div style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.15em;font-weight:700;text-transform:uppercase;color:var(--sunset-orange)">
-                        <span style="width:8px;height:8px;border-radius:9999px;background:var(--sunset-orange);animation:pulse 1.5s infinite"></span> Ogni mercoledì
+                        <span class="mv-pallino" style="width:8px;height:8px;border-radius:9999px;background:var(--sunset-orange);animation:pulse 1.5s infinite"></span> Ogni mercoledì
                     </div>
                 </div>
                 ${logoMarkup()}
@@ -55,9 +55,9 @@
                 <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.2em;opacity:0.55;margin-top:4px">Il mercoledì chill</p>
             </div>
 
-            <nav class="sidebar-nav">${items}</nav>
+            <a href="index.html" class="maga-back-link" style="margin:0 0 16px;">&#8592; Magaparty</a>
 
-            <a href="index.html" class="maga-back-link" style="margin:16px 0 4px;">&#8592; Magaparty</a>
+            <nav class="sidebar-nav">${items}</nav>
 
             <div class="sidebar-cta">
                 <button data-testid="sidebar-cta-lista" onclick="BATTIGIA.goToForm()" style="width:100%;color:var(--night-bg);font-weight:900;padding:12px;border-radius:var(--radius-pill);font-family:'Archivo Black',sans-serif;font-size:12px;letter-spacing:0.2em;border:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px;background:var(--sunset-orange);box-shadow:0 0 20px rgba(226,84,14,0.35)">
@@ -85,7 +85,7 @@
                 <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:24px">
                     <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.2em;color:#6b7280">Magaparty.battigia</span>
                     <div style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.15em;font-weight:700;text-transform:uppercase;color:var(--sunset-orange)">
-                        <span style="width:8px;height:8px;border-radius:9999px;background:var(--sunset-orange);animation:pulse 1.5s infinite"></span> Ogni mercoledì
+                        <span class="mv-pallino" style="width:8px;height:8px;border-radius:9999px;background:var(--sunset-orange);animation:pulse 1.5s infinite"></span> Ogni mercoledì
                     </div>
                 </div>
                 ${logoMarkup('max-width:150px')}
@@ -374,13 +374,13 @@
             <div class="content-column">
                 ${buildMobileHeader()}
                 ${buildMobileTabs()}
-                <main class="content-area" id="content-area"></main>
+                <main class="content-area" id="page-main"></main>
                 ${buildBottomCta()}
             </div>
         `;
 
         document.body.insertBefore(shell, main);
-        const contentArea = shell.querySelector('#content-area');
+        const contentArea = shell.querySelector('#page-main');
         while (main.firstChild) contentArea.appendChild(main.firstChild);
         main.remove();
 

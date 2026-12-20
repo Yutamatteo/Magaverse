@@ -37,6 +37,13 @@
   v.addEventListener('click', function (e) { if (e.target === v) chiudi(); });
   document.addEventListener('keydown', function (e) {
     if (!v.classList.contains('aperto')) return;
+    if (e.key === 'Tab') { // il focus resta fra i tre pulsanti del visore
+      var b = v.querySelectorAll('button'), p = b[0], u = b[b.length - 1];
+      if (!v.contains(document.activeElement)) { e.preventDefault(); p.focus(); }
+      else if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); }
+      else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); }
+      return;
+    }
     if (e.key === 'Escape') chiudi(); else if (e.key === 'ArrowLeft') passo(-1); else if (e.key === 'ArrowRight') passo(1);
   });
   var x0 = null;

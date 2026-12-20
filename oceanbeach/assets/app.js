@@ -18,7 +18,14 @@ function setupNav() {
     const toggle = document.querySelector(".menu-toggle");
     const menu = document.querySelector(".mobile-menu");
     if (toggle && menu) {
-        toggle.addEventListener("click", () => menu.classList.toggle("open"));
+        const imposta = (aperto) => {
+            menu.classList.toggle("open", aperto);
+            toggle.setAttribute("aria-expanded", String(aperto));
+        };
+        toggle.addEventListener("click", () => imposta(!menu.classList.contains("open")));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menu.classList.contains("open")) { imposta(false); toggle.focus(); }
+        });
     }
 
     const page = document.body.dataset.page || "";

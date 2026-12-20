@@ -276,7 +276,7 @@ body.gala {
   display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: center;
   font-size: 15px;
 }
-.gala-footer a { color: rgba(246,239,228,.75); text-decoration: none; }
+.gala-footer a { color: rgba(246,239,228,.75); text-decoration: none; padding-block: 10px; margin-block: -10px; } /* area di tocco ~44 px, stessa impaginazione */
 .gala-footer a:hover { color: var(--oro); }
 
 /* sul telefono la scritta sotto il titolo resta tra le tende */
@@ -341,7 +341,7 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 .contanti { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
 .contanti .campo { display: grid; gap: 6px; }
 @media (max-width: 420px) { .contanti { grid-template-columns: 1fr; } }
-.contanti label { font-size: 15px; color: rgba(246,239,228,.8); }
+.contanti label { font-size: 15px; color: rgba(246,239,228,.8); padding-block: 1px; margin-block: -1px; } /* area di tocco >= 24 px senza spostare nulla */
 .contanti input[type=text], .contanti input[type=date], .contanti select {
   width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px;
   border: 1px solid rgba(156,140,224,.35); background: #17151b; color: var(--avorio);
@@ -365,6 +365,9 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 
 /* community in chiaro, release censurate */
 .release-community { border-color: var(--oro) !important; background: rgba(156,140,224,.08); }
+.release-esaurita { opacity: .6; }
+.release-esaurita s { text-decoration-thickness: 2px; }
+.release-esaurita small { display: block; margin-top: 6px; font-size: 14px; font-style: italic; color: rgba(246,239,228,.85); }
 .release .censura { color: transparent; text-shadow: none; position: relative; user-select: none; }
 .release .censura::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: .62em; translate: 0 -50%; background: rgba(246,239,228,.82); border-radius: 2px; }
 .biglietti .biglietto { max-width: 760px; }
@@ -400,3 +403,10 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 .sipario-data { color: #F5E8DB; }
 /* lo stile base impone Archivo a tutti i titoli con !important: nelle pagine del Gala vale IM Fell English */
 body.gala h1, body.gala h2, body.gala h3, body.gala h4 { font-family: 'IM Fell English', Georgia, serif !important; font-weight: 400 !important; font-stretch: 100% !important; letter-spacing: normal; }
+
+/* Dopo le 5 del 1/1 (classe messa da magagala.js): niente piu vendita, richieste o liste d'attesa */
+.gala-finito a[href="#biglietti"], .gala-finito a[href="#saltafila"], .gala-finito a[href="#dormire"],
+.gala-finito #biglietti, .gala-finito #saltafila, .gala-finito #dormire, .gala-finito .solo-vendita { display: none !important; }
+.skip-finito { display: none; }
+.gala-finito .skip-finito { display: inline-block; }
+.gala-finito .g27-riga { display: none; }
