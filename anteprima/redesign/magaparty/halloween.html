@@ -2245,6 +2245,11 @@ function l3Main(){
   document.querySelectorAll('.l3-beat[data-scene]').forEach(function(beat){
     spyEls.push({ el: beat, nav: beat.dataset.scene === 'hotel' ? 'hotel' : beat.dataset.scene });
   });
+  /* Sezioni nascoste, o con la voce di menu nascosta (serata conclusa: prezzi, navetta, hotel), fuori dal calcolo: letto una volta sola */
+  spyEls = spyEls.filter(function(s){
+    if (s.el.offsetParent === null) return false;
+    return Array.prototype.some.call(navPills, function(p){ return p.dataset.nav === s.nav && getComputedStyle(p).display !== 'none'; });
+  });
 
   function setActiveNav(nav){
     navPills.forEach(function(p){ p.classList.toggle('is-active', p.dataset.nav === nav); });

@@ -33,6 +33,25 @@
     el.setAttribute('data-v', testo);
   };
 
+  /* A serata finita Google (che esegue il JS) non deve leggere offerte in vendita:
+     tolgo "offers" dal JSON-LD e riscrivo descrizioni e meta al passato, con i soli dati già in pagina. */
+  var mvGalaFinito = function () {
+    var testo = 'Il Maga Gala, Capodanno del 31.12 in Via Maiori 1 a Magazzeno: grazie a chi c\u2019era.';
+    var ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld) {
+      try {
+        var o = JSON.parse(ld.textContent);
+        delete o.offers;
+        o.description = testo;
+        ld.textContent = JSON.stringify(o);
+      } catch (e) { /* JSON-LD illeggibile: lo lascio com'è */ }
+    }
+    ['meta[name="description"]', 'meta[property="og:description"]'].forEach(function (s) {
+      var m = document.querySelector(s);
+      if (m) m.setAttribute('content', testo);
+    });
+  };
+
   /* ---------- conto alla rovescia: un aggiornamento al secondo, animato solo se si vede ---------- */
   var conto = document.querySelector('[data-conto]');
   if (conto) {
@@ -53,6 +72,7 @@
           if (brin) brin.textContent = f === 1 ? 'Il Maga Gala è in corso.' : 'Il Maga Gala è finito. Buon anno dal Magaverse.';
           conto.style.display = 'none';
         }
+        if (f === 2) mvGalaFinito();
       }
       if (f) return;
       var d = Math.max(0, Math.floor((meta - Date.now()) / 1000));
