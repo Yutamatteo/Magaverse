@@ -18,7 +18,6 @@
         { id: 'orari',      href: 'evento.html#orari',   icon: 'fa-regular fa-clock', label: 'ORARI' },
         { id: 'bar',        href: 'bar.html',            icon: 'fa-martini-glass', label: 'BAR' },
         { id: 'galleria',   href: 'galleria.html',       icon: 'fa-camera',       label: 'GALLERIA' },
-        { id: 'tickets',    href: 'evento.html#tickets', icon: 'fa-ticket',       label: 'TICKETS' },
         { id: 'social',     href: 'evento.html#social',  icon: 'fa-hashtag',      label: 'SOCIAL' }
     ];
 
@@ -64,9 +63,6 @@
             <a href="/" class="maga-back-link" style="margin:16px 0 4px;">&#8592; Magaverse</a>
 
             <div class="sidebar-cta">
-                <button data-testid="sidebar-cta-lista" onclick="MAGA.openModal()" style="width:100%;color:var(--night-surface);font-weight:900;padding:12px;border-radius:var(--radius-pill);font-family:'Archivo Black',sans-serif;font-size:12px;letter-spacing:0.2em;border:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px;background:var(--sunset-orange);box-shadow:0 0 20px rgba(154,216,47,0.35)">
-                    <i class="fa-solid fa-list-check"></i> METTITI IN LISTA
-                </button>
                 <div style="display:flex;gap:8px">
                     <button data-testid="sidebar-share" onclick="MAGA.share()" class="glass-card" style="flex:1;padding:8px;font-size:9px;text-transform:uppercase;letter-spacing:0.2em;font-weight:700;display:flex;justify-content:center;align-items:center;gap:4px;color:#fff;border:1px solid rgba(240,255,232,0.08);cursor:pointer">
                         <i class="fa-solid fa-share-nodes"></i> Condividi
@@ -123,44 +119,14 @@
     // BOTTOM CTA MOBILE
     // ─────────────────────────────────────────────────────────
     function buildBottomCta() {
-        return `
-        <div class="bottom-cta-mobile" style="position:fixed;bottom:0;left:0;right:0;padding:16px;z-index:50;background:linear-gradient(to top, var(--night-surface), rgba(10,31,14,0.9), transparent)">
-            <button data-testid="bottom-cta-lista" onclick="MAGA.openModal()" style="width:100%;color:#000;font-weight:900;padding:16px;border-radius:var(--radius-pill);font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:0.2em;border:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;background:var(--sunset-orange);box-shadow:0 0 20px rgba(154,216,47,0.35)">
-                <i class="fa-solid fa-list-check"></i> METTITI IN LISTA
-            </button>
-        </div>`;
+        return ''; // serata passata: niente "Mettiti in lista"
     }
 
     // ─────────────────────────────────────────────────────────
     // MODAL
     // ─────────────────────────────────────────────────────────
     function buildModal() {
-        return `
-        <div id="listModal" data-testid="list-modal" style="position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,31,14,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
-            <div class="glass-card modal-enter neon-border-orange" style="width:100%;max-width:24rem;padding:24px;position:relative;background:var(--night-surface)">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
-                    <h3 class="brutalist" style="font-size:24px;color:#fff;margin:0">LISTA INGRESSO</h3>
-                    <button data-testid="modal-close" onclick="MAGA.closeModal()" style="width:32px;height:32px;display:flex;justify-content:center;align-items:center;border-radius:14px;background:rgba(255,255,255,0.1);color:#fff;border:none;cursor:pointer">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                <div style="border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px;margin-bottom:20px;text-align:center;background:rgba(255,255,255,0.03)">
-                    <p style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;margin:0 0 8px;color:var(--sunset-orange)"><i class="fa-solid fa-bolt"></i> Metodo Veloce</p>
-                    <p style="font-size:11px;color:#9ca3af;margin:0 0 16px">Compila il form per salvare il posto. Riceverai conferma via messaggio.</p>
-                    <a data-testid="modal-google-form" href="https://forms.gle/wucbmT1SKuhXpRbH8" target="_blank"
-                       style="display:block;width:100%;padding:12px;background:#fff;color:#000;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.2em;border-radius:14px;text-decoration:none">
-                        <i class="fa-brands fa-google" style="margin-right:4px"></i> Compila Google Form
-                    </a>
-                </div>
-                <div style="text-align:center;position:relative;margin:24px 0">
-                    <hr style="border-color:rgba(255,255,255,0.1)">
-                    <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:0 12px;font-size:9px;text-transform:uppercase;letter-spacing:0.2em;color:#6b7280;background:var(--night-surface)">Oppure contatta i PR</span>
-                </div>
-                <button data-testid="modal-wa-info" onclick="MAGA.wa('Informazioni Generali')" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:transparent;border:1px solid var(--sunset-orange);color:var(--sunset-orange);border-radius:14px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.2em;margin-top:8px;cursor:pointer;box-shadow:0 0 12px rgba(154,216,47,0.2)">
-                    <i class="fa-brands fa-whatsapp" style="font-size:18px"></i> Infoline Magaparty
-                </button>
-            </div>
-        </div>`;
+        return ''; // serata passata: niente modale di prenotazione
     }
 
     // ─────────────────────────────────────────────────────────
@@ -376,12 +342,6 @@
         while (main.firstChild) contentArea.appendChild(main.firstChild);
         main.remove();
 
-        // Aggiungi modale
-        const modalWrap = document.createElement('div');
-        modalWrap.innerHTML = buildModal();
-        document.body.appendChild(modalWrap.firstElementChild);
-        const m = document.getElementById('listModal');
-        if (m) m.addEventListener('click', e => { if (e.target === m) closeModal(); });
 
         // Card dinamica (countdown/live/dopo) — solo su pagina Info
         if (document.getElementById('dynamic-card')) {

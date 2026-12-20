@@ -26,6 +26,8 @@ body {
 }
 .mp-luci-pagina { position: absolute; left: 0; top: 0; width: 100%; height: 96px; z-index: 0; pointer-events: none; }
 body > *:not(.mp-luci-pagina) { position: relative; z-index: 1; }
+/* Bar: il filo resta sopra la riga di link e social, così le lampadine non finiscono su "MAGAPARTY" e sulle icone */
+body[data-page="bar"] .mp-luci-pagina { height: 40px; }
 
 .glass-card { background: rgba(22, 27, 51, .78); border-color: var(--night-border); }
 
