@@ -229,8 +229,13 @@ h1, h2, h3, .serif { font-family: 'Playfair Display', 'Archivo Black', serif; }
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
         margin-bottom: 12px;
     }
+    /* la data va a capo sotto il nome invece di uscire dal bordo; il pallino non si schiaccia */
+    .sidebar-meta > div { white-space: nowrap; }
+    .sidebar-meta > div > span { flex: none; }
 
     .sidebar-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
 
