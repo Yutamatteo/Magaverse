@@ -120,6 +120,11 @@
 
   .mc-row .azioni { display:flex; gap:8px; }
   .mc-row .azioni button { width:auto; margin:0; padding:9px 14px; font-size:12px; }
+  .mc-row .azioni { align-items:center; flex-wrap:wrap; }
+  .spunta-letto { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; padding:6px 4px; }
+  .spunta-letto input { width:20px; height:20px; margin:0; accent-color: var(--mc-cyan); cursor:pointer; }
+  .mc-row.letta { opacity:.62; }
+  .mc-row .azioni a.btn-wa.gia-letto { background:transparent; color:inherit; border:1px solid currentColor; }
   .mc-row .azioni a.btn-wa { display:inline-block; width:auto; margin:0; padding:9px 14px; font-size:12px; text-decoration:none; text-align:center; white-space:nowrap; }
 
   #vista-messaggi textarea, #vista-messaggi input[type=text] {
@@ -345,6 +350,11 @@
           <option value="community_no">Non community (lista d'attesa)</option>
           <option value="release">Lista d'attesa 1ª release</option>
           <option value="alloggi">Alloggi</option>
+        </select>
+        <select class="mc-select-evento mc-filtro-piccolo" id="filtro-letto-galarichieste" style="margin-bottom:0;" aria-label="Letto o da leggere">
+          <option value="tutte">Lette e da leggere</option>
+          <option value="da_leggere">Da leggere</option>
+          <option value="letto">Lette</option>
         </select>
         <button class="btn-ghost" id="btn-esporta-galarichieste" style="width:auto; margin:0; padding:12px 16px; white-space:nowrap;">Esporta Excel</button>
       </div>
@@ -1759,7 +1769,7 @@ Matteo`;
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
     const { data, error } = await sb
       .from('gala_richieste')
-      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, created_at')
+      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, stato, created_at')
       .order('created_at', { ascending: false });
     if (error) {
       lista.innerHTML = `<div class="mc-empty">Errore nel caricamento: ${esc(error.message)}</div>`;
@@ -1776,6 +1786,9 @@ Matteo`;
     if (t === 'community_si') items = items.filter(r => r.tipo === 'community' && r.community === true);
     else if (t === 'community_no') items = items.filter(r => r.tipo === 'community' && r.community === false);
     else if (t !== 'tutte') items = items.filter(r => r.tipo === t);
+    const l = document.getElementById('filtro-letto-galarichieste').value;
+    if (l === 'letto') items = items.filter(r => r.stato === 'letto');
+    else if (l === 'da_leggere') items = items.filter(r => r.stato !== 'letto');
     return items;
   }
   function disegnaGalaRichieste() {
@@ -1786,27 +1799,51 @@ Matteo`;
       lista.innerHTML = '<div class="mc-empty">Nessuna richiesta trovata.</div>';
       return;
     }
-    lista.innerHTML = items.map(r => `
-      <div class="mc-row">
+    const puoSegnare = ruolo === 'admin' || ruolo === 'superadmin';
+    lista.innerHTML = items.map(r => {
+      const letta = r.stato === 'letto';
+      return `
+      <div class="mc-row${letta ? ' letta' : ''}">
         <div class="info">
-          <b>${esc(r.nome)} ${esc(r.cognome)}</b><span class="chip-stato ${r.tipo === 'community' && r.community ? 'confermato' : 'in-attesa'}">${esc(tipoGala(r))}</span>
+          <b>${esc(r.nome)} ${esc(r.cognome)}</b><span class="chip-stato ${r.tipo === 'community' && r.community ? 'confermato' : 'in-attesa'}">${esc(tipoGala(r))}</span>${letta ? '<span class="chip-stato letto">Letto</span>' : ''}
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
           <span>${r.data_nascita ? 'Nata/o il ' + esc(formatDataContanti(r.data_nascita)) + ' · ' : ''}${r.instagram ? 'IG: ' + esc(r.instagram) + ' · ' : ''}${esc(new Date(r.created_at).toLocaleString('it-IT'))}</span>
           ${r.note ? `<span>Note: ${esc(r.note)}</span>` : ''}
         </div>
-        ${r.telefono && inListaAttesaGala(r) ? `<div class="azioni"><a class="btn-confirm btn-wa" href="${esc(linkWhatsapp(r.telefono, messaggioReleaseGala(r)))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a ${esc(r.nome)} ${esc(r.cognome)}">WhatsApp</a></div>` : ''}
+        <div class="azioni">
+          ${r.telefono && inListaAttesaGala(r) ? `<a class="btn-confirm btn-wa${letta ? ' gia-letto' : ''}" href="${esc(linkWhatsapp(r.telefono, messaggioReleaseGala(r)))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a ${esc(r.nome)} ${esc(r.cognome)}">WhatsApp</a>` : ''}
+          ${puoSegnare ? `<label class="spunta-letto"><input type="checkbox" ${letta ? 'checked' : ''} onchange="segnaLettoGala(${jsArg(r.id)}, this)"> Letto</label>` : ''}
+        </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
+  // Spunta "Letto": chi è già stato contattato non va ricontattato per errore (stato = 'letto' / 'nuova')
+  async function segnaLettoGala(id, casella) {
+    const stato = casella.checked ? 'letto' : 'nuova';
+    casella.disabled = true;
+    const { error } = await sb.from('gala_richieste').update({ stato }).eq('id', id);
+    casella.disabled = false;
+    if (error) {
+      casella.checked = !casella.checked;
+      alert('Non sono riuscito a salvare la spunta: ' + error.message);
+      return;
+    }
+    const r = galaRichiesteTutte.find(x => x.id === id);
+    if (r) r.stato = stato;
+    disegnaGalaRichieste();
+  }
+  window.segnaLettoGala = segnaLettoGala;
   document.getElementById('search-galarichieste').addEventListener('input', disegnaGalaRichieste);
   document.getElementById('filtro-tipo-galarichieste').addEventListener('change', disegnaGalaRichieste);
+  document.getElementById('filtro-letto-galarichieste').addEventListener('change', disegnaGalaRichieste);
   document.getElementById('btn-esporta-galarichieste').addEventListener('click', () => {
     const items = filtraGalaRichieste();
     if (items.length === 0) { alert('Nessuna richiesta da esportare.'); return; }
     const righe = items.map(r => ({
       'Tipo': tipoGala(r), 'Nome': r.nome, 'Cognome': r.cognome, 'Telefono': r.telefono || '', 'Email': r.email || '',
       'Data di nascita': r.data_nascita || '', 'Instagram': r.instagram || '', 'Persone': r.numero_persone || '',
-      'Note': r.note || '', 'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
+      'Note': r.note || '', 'Letto': r.stato === 'letto' ? 'sì' : 'no', 'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
     }));
     const ws = XLSX.utils.json_to_sheet(righe);
     const wb = XLSX.utils.book_new();
