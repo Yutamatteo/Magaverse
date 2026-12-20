@@ -189,7 +189,7 @@
         if (navigator.share) {
             navigator.share({ title: 'JUNGLE NIGHT – 8 Luglio | Magaparty', text: 'Una notte nella giungla', url: window.location.href }).catch(() => {});
         } else {
-            navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copiato!'));
+            navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copiato!')).catch(() => {});
         }
     }
     function addToCalendar() {
