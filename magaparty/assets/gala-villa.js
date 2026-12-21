@@ -62,7 +62,12 @@
     pins.forEach(function (b) {
       b.setAttribute('aria-controls', 'gv-scheda');
       b.setAttribute('aria-expanded', 'false');
-      b.addEventListener('click', function () { if (aperto === b.id) chiudi(); else apri(b); });
+      b.addEventListener('click', function (e) {
+        if (aperto === b.id) { chiudi(); return; }
+        apri(b);
+        /* detail 0 = Invio/Spazio: il focus passa al × (ha un nome, la scheda è un dialog col titolo), così Tab/Esc chiudono e tornano al pin; mouse e tocco restano com'erano */
+        if (e.detail === 0) bChiudi.focus({ preventScroll: true });
+      });
     });
     bChiudi.addEventListener('click', function () { chiudi(true); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aperto) chiudi(true); });
