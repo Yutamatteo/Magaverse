@@ -56,6 +56,11 @@
       pins.forEach(function (p) { p.setAttribute('aria-expanded', 'false'); });
       aperto = null;
       if (rendiFuoco === true && pin) pin.focus();
+      /* chiusa da sola (cambio di piano con lo scroll) col focus sul ×: il pin è in un piano che sparisce, il focus va al pulsante del piano attivo */
+      else if (document.activeElement === bChiudi) {
+        var att = document.querySelector('.gv-livello.is-active');
+        if (att) att.focus({ preventScroll: true });
+      }
     };
     var bChiudi = document.getElementById('gv-chiudi');
     var pins = [].slice.call(palco.querySelectorAll('.gv-pin'));
