@@ -305,3 +305,7 @@ h1, h2, h3, .serif { font-family: 'Playfair Display', 'Archivo Black', serif; }
     padding: 8px;
 }
 .logo-placeholder i { font-size: 20px; }
+
+/* Link "Vai al contenuto" (pagine evento), visibile solo con il focus */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--mv-oro, #7FE3EF); color: var(--mv-notte, #052832); padding: 10px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; border-radius: 8px; } /* vince sul focus-visible comune di maga-base.css, caricato dopo */

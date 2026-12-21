@@ -108,7 +108,6 @@ p{margin:0;}
 .leader-votes{ margin-top:22px; display:flex; align-items:baseline; gap:12px; }
 .leader-votes b{ font-size:56px; color:var(--gold); font-weight:700; }
 .leader-votes span{ font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
-.leader-tie{ margin-top:16px; font-size:13.5px; color:var(--muted); }
 
 .empty-cat{ display:flex; flex-direction:column; align-items:center; gap:16px; color:var(--muted); }
 .empty-cat .glyph{ font-size:46px; color:var(--ember); opacity:0.7; }
@@ -225,7 +224,6 @@ p{margin:0;}
           '</div>';
       } else {
         var c = res.leader;
-        var tieHtml = '';
         var nomi = res.tutti.map(function(x){ return escapeHtml(x.nome_partecipante); }).join(' · ');
         html += '' +
           '<div class="leader">' +
@@ -234,7 +232,6 @@ p{margin:0;}
               '<span class="status-chip is-winner"><span class="pulse"></span>' + (res.pariMerito > 0 ? 'Vincitori a pari merito' : 'Vincitore') + '</span>' +
               '<h3 class="leader-name">' + nomi + '</h3>' +
               '<div class="leader-votes"><b class="mono">' + res.maxVoti + '</b><span>voti</span></div>' +
-              tieHtml +
             '</div>' +
           '</div>';
       }
