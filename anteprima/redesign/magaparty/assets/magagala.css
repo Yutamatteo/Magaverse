@@ -365,6 +365,9 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 
 /* community in chiaro, release censurate */
 .release-community { border-color: var(--oro) !important; background: rgba(156,140,224,.08); }
+.release-esaurita { opacity: .6; }
+.release-esaurita s { text-decoration-thickness: 2px; }
+.release-esaurita small { display: block; margin-top: 6px; font-size: 14px; font-style: italic; color: rgba(246,239,228,.85); }
 .release .censura { color: transparent; text-shadow: none; position: relative; user-select: none; }
 .release .censura::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: .62em; translate: 0 -50%; background: rgba(246,239,228,.82); border-radius: 2px; }
 .biglietti .biglietto { max-width: 760px; }
@@ -387,7 +390,7 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 .contanti-privacy { grid-column: 1 / -1; margin: -4px 0 0 36px; font-size: 14px; }
 .contanti-privacy a { color: var(--oro); display: inline-block; padding: 8px 0; }
 .contanti[hidden], .esito[hidden], .esito [hidden] { display: none !important; }
-.esito h4 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--oro); }
+.esito h3, .esito h4 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--oro); }
 .esito p { margin: 0 0 16px; color: rgba(246,239,228,.86); }
 .esito .contanti-nota { margin-top: 16px; }
 .esito .contanti-nota a { color: var(--oro); }

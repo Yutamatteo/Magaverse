@@ -195,7 +195,7 @@
     });
   }
 
-  /* 1ª release: per ora raccoglie i dati, ricontattiamo noi con il link di Posto Riservato */
+  /* 1ª release: salva i dati e poi apre Posto Riservato (il link arriva dal server) */
   var fr = document.getElementById('form-release');
   if (fr) {
     var er = document.getElementById('r-errore');
@@ -218,12 +218,22 @@
       }).then(function (r) {
         br.disabled = false; br.textContent = etr;
         r = r || {};
-        if (r.errore === 'troppi') return mr.sbaglio(null, 'Abbiamo già le tue richieste di oggi: ti ricontattiamo noi.');
+        if (r.errore === 'troppi') return mr.sbaglio(null, 'Troppe richieste in questo momento: riprova tra un minuto.');
         if (r.errore === 'eta') return mr.sbaglio(mr.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
         if (r.errore) return mr.sbaglio(null, 'Controlla i dati e riprova.');
         if (r.ok !== true) return mr.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+        var buono = typeof r.link === 'string' && /^https:\/\//.test(r.link);
+        var vai = document.getElementById('r-esito-link');
+        if (buono) {
+          vai.href = r.link;
+          vai.hidden = false;
+        } else {
+          document.getElementById('r-esito-titolo').textContent = 'Abbiamo i tuoi dati';
+          document.getElementById('r-esito-testo').textContent = 'Il link per comprare il biglietto non è disponibile in questo momento: ti ricontattiamo noi.';
+        }
         document.getElementById('r-intro').hidden = true;
         mostra(fr, document.getElementById('r-esito'));
+        if (buono) setTimeout(function () { window.location.assign(r.link); }, 900);
       }, function () {
         br.disabled = false; br.textContent = etr;
         mr.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
