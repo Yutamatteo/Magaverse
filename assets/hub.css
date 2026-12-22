@@ -427,4 +427,4 @@ body.hub {
 
 /* Dopo le 5 del 1/1 (classe messa da hub-gala.js) */
 .gala-finito .g27-riga { display: none; }
-.gala-finito .hg-quando { display: none; }
+.gala-finito .hg-quando, .gala-finito .hg-frase { display: none; }
