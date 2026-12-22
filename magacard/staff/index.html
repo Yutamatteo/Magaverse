@@ -124,6 +124,10 @@
   .spunta-letto { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; padding:6px 4px; }
   .spunta-letto input { width:20px; height:20px; margin:0; accent-color: var(--mc-cyan); cursor:pointer; }
   .mc-row.letta { opacity:.62; }
+  .etichetta-chip { display:inline-block; margin:6px 0 2px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; background: var(--mc-violet-soft); color: var(--mc-violet); }
+  .etichetta-riga { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .etichetta-riga input { flex:1 1 12em; min-width:0; margin:0; padding:8px 10px; font-size:12px; }
+  .etichetta-riga button { width:auto; margin:0; padding:8px 12px; font-size:12px; white-space:nowrap; }
   .mc-row .azioni a.btn-wa.gia-letto { background:transparent; color:inherit; border:1px solid currentColor; }
   .mc-row .azioni a.btn-wa { display:inline-block; width:auto; margin:0; padding:9px 14px; font-size:12px; text-decoration:none; text-align:center; white-space:nowrap; }
 
@@ -304,7 +308,7 @@
     <div id="vista-contanti" class="hidden">
       <p class="vista-intro">Chi ha chiesto il biglietto in contanti dal link mandato in chat. Quando ricevi i soldi metti il prezzo e premi <b>Conferma pagamento</b>: solo allora il QR arrivato per email vale all'ingresso.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input class="mc-search" type="text" id="search-contanti" placeholder="Cerca per nome, cognome o telefono..." style="flex:1; margin-bottom:0;">
+        <input class="mc-search" type="text" id="search-contanti" placeholder="Cerca per nome, telefono, invitato da o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-serata-contanti" style="margin-bottom:0;" aria-label="Serata">
           <option value="maga-gala-2026">Maga Gala 2026</option>
           <option value="halloween-2026">Halloween 2026</option>
@@ -326,7 +330,7 @@
     <div id="vista-saltafila" class="hidden">
       <p class="vista-intro">Chi ha chiesto il saltafila (20 € in prevendita). Quando ricevi il pagamento premi <b>Pagato: attiva QR</b>: al bar lo scanner lo riconosce.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input class="mc-search" type="text" id="search-saltafila" placeholder="Cerca per nome, cognome o telefono..." style="flex:1; margin-bottom:0;">
+        <input class="mc-search" type="text" id="search-saltafila" placeholder="Cerca per nome, telefono o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-stato-saltafila" style="margin-bottom:0;" aria-label="Stato">
           <option value="tutti">Tutti</option>
           <option value="in_attesa">Da pagare</option>
@@ -343,7 +347,7 @@
     <div id="vista-galarichieste" class="hidden">
       <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), lista d'attesa della 1ª release e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input class="mc-search" type="text" id="search-galarichieste" placeholder="Cerca per nome, cognome, email o telefono..." style="flex:1; margin-bottom:0;">
+        <input class="mc-search" type="text" id="search-galarichieste" placeholder="Cerca per nome, email, telefono o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-tipo-galarichieste" style="margin-bottom:0;" aria-label="Tipo di richiesta">
           <option value="tutte">Tutte</option>
           <option value="community_si">Community (45 €)</option>
@@ -1734,6 +1738,40 @@ Lì trovi anche la planimetria della villa, piano per piano.
   // ============================== RICHIESTE GALA (ingresso/admin/superadmin) ==============================
   // Biglietti community e 1ª release chiesti dalla pagina del Gala (da ricontattare) e info alloggi.
   let galaRichiesteTutte = [];
+  // Etichetta: nota interna dello staff (es. "amico di Marco") su contanti, saltafila e richieste Gala.
+  // La vedono tutti quelli che hanno la scheda; la scrivono solo admin/superadmin (come da RLS).
+  const TABELLE_ETICHETTA = { contanti: 'pagamenti_contanti', saltafila: 'saltafila', gala: 'gala_richieste' };
+  function htmlEtichetta(dove, r) {
+    const puo = ruolo === 'admin' || ruolo === 'superadmin';
+    const chip = r.etichetta ? `<span class="etichetta-chip">🏷️ ${esc(r.etichetta)}</span>` : '';
+    if (!puo) return chip;
+    return `${chip}
+          <div class="etichetta-riga">
+            <input type="text" maxlength="200" id="etichetta-${dove}-${esc(r.id)}" value="${esc(r.etichetta || '')}" placeholder="Etichetta interna (es. amico di Marco)" aria-label="Etichetta interna per ${esc(r.nome)} ${esc(r.cognome)}" onkeydown="if(event.key==='Enter'){event.preventDefault();salvaEtichetta('${dove}',${jsArg(r.id)});}">
+            <button class="btn-ghost" onclick="salvaEtichetta('${dove}',${jsArg(r.id)})">${r.etichetta ? 'Aggiorna etichetta' : 'Salva etichetta'}</button>
+          </div>`;
+  }
+  async function salvaEtichetta(dove, id) {
+    const tabella = TABELLE_ETICHETTA[dove];
+    if (!tabella) return;
+    const input = document.getElementById(`etichetta-${dove}-${id}`);
+    const valore = (input.value || '').trim().slice(0, 200);
+    input.disabled = true;
+    const { data, error } = await sb.from(tabella).update({ etichetta: valore || null }).eq('id', id).select('id');
+    input.disabled = false;
+    if (error || !data || data.length !== 1) {
+      alert('Etichetta non salvata' + (error ? ': ' + error.message : ': il tuo account non può modificarla.'));
+      return;
+    }
+    const elenco = dove === 'contanti' ? contantiTutti : (dove === 'saltafila' ? saltafilaTutti : galaRichiesteTutte);
+    const r = elenco.find(x => x.id === id);
+    if (r) r.etichetta = valore || null;
+    if (dove === 'contanti') applicaFiltroContanti();
+    else if (dove === 'saltafila') disegnaSaltafila();
+    else disegnaGalaRichieste();
+  }
+  window.salvaEtichetta = salvaEtichetta;
+
   // Messaggio WhatsApp per chi è in lista d'attesa della 1ª release (vendita aperta il 20/12)
   const LINK_GALA_RELEASE = 'https://www.postoriservato.it/biglietti/maga-gala-capodanno-da-sogno-31-dicembre-2026-magazzeno-pontecagnano-pontecagnano-35489.html';
   function inListaAttesaGala(r) {
@@ -1769,7 +1807,7 @@ Matteo`;
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
     const { data, error } = await sb
       .from('gala_richieste')
-      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, stato, created_at')
+      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, stato, etichetta, created_at')
       .order('created_at', { ascending: false });
     if (error) {
       lista.innerHTML = `<div class="mc-empty">Errore nel caricamento: ${esc(error.message)}</div>`;
@@ -1782,7 +1820,7 @@ Matteo`;
   function filtraGalaRichieste() {
     const q = document.getElementById('search-galarichieste').value.trim().toLowerCase();
     const t = document.getElementById('filtro-tipo-galarichieste').value;
-    let items = q ? galaRichiesteTutte.filter(r => `${r.nome} ${r.cognome} ${r.email} ${r.telefono}`.toLowerCase().includes(q)) : galaRichiesteTutte;
+    let items = q ? galaRichiesteTutte.filter(r => `${r.nome} ${r.cognome} ${r.email} ${r.telefono} ${r.etichetta || ''}`.toLowerCase().includes(q)) : galaRichiesteTutte;
     if (t === 'community_si') items = items.filter(r => r.tipo === 'community' && r.community === true);
     else if (t === 'community_no') items = items.filter(r => r.tipo === 'community' && r.community === false);
     else if (t !== 'tutte') items = items.filter(r => r.tipo === t);
@@ -1809,6 +1847,7 @@ Matteo`;
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
           <span>${r.data_nascita ? 'Nata/o il ' + esc(formatDataContanti(r.data_nascita)) + ' · ' : ''}${r.instagram ? 'IG: ' + esc(r.instagram) + ' · ' : ''}${esc(new Date(r.created_at).toLocaleString('it-IT'))}</span>
           ${r.note ? `<span>Note: ${esc(r.note)}</span>` : ''}
+          ${htmlEtichetta('gala', r)}
         </div>
         <div class="azioni">
           ${r.telefono && inListaAttesaGala(r) ? `<a class="btn-confirm btn-wa${letta ? ' gia-letto' : ''}" href="${esc(linkWhatsapp(r.telefono, messaggioReleaseGala(r)))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a ${esc(r.nome)} ${esc(r.cognome)}">WhatsApp</a>` : ''}
@@ -1843,7 +1882,7 @@ Matteo`;
     const righe = items.map(r => ({
       'Tipo': tipoGala(r), 'Nome': r.nome, 'Cognome': r.cognome, 'Telefono': r.telefono || '', 'Email': r.email || '',
       'Data di nascita': r.data_nascita || '', 'Instagram': r.instagram || '', 'Persone': r.numero_persone || '',
-      'Note': r.note || '', 'Letto': r.stato === 'letto' ? 'sì' : 'no', 'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
+      'Note': r.note || '', 'Letto': r.stato === 'letto' ? 'sì' : 'no', 'Etichetta': r.etichetta || '', 'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
     }));
     const ws = XLSX.utils.json_to_sheet(righe);
     const wb = XLSX.utils.book_new();
@@ -1862,7 +1901,7 @@ Matteo`;
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
     const { data, error } = await sb
       .from('saltafila')
-      .select('id, nome, cognome, email, telefono, data_nascita, instagram, prezzo, stato, usi, created_at')
+      .select('id, nome, cognome, email, telefono, data_nascita, instagram, prezzo, stato, usi, etichetta, created_at')
       .eq('serata', 'maga-gala-2026')
       .order('created_at', { ascending: false });
     if (error) {
@@ -1877,7 +1916,7 @@ Matteo`;
   function disegnaSaltafila() {
     const q = document.getElementById('search-saltafila').value.trim().toLowerCase();
     const st = document.getElementById('filtro-stato-saltafila').value;
-    let items = q ? saltafilaTutti.filter(r => `${r.nome} ${r.cognome} ${r.telefono}`.toLowerCase().includes(q)) : saltafilaTutti;
+    let items = q ? saltafilaTutti.filter(r => `${r.nome} ${r.cognome} ${r.telefono} ${r.etichetta || ''}`.toLowerCase().includes(q)) : saltafilaTutti;
     if (st !== 'tutti') items = items.filter(r => r.stato === st);
     const lista = document.getElementById('lista-saltafila');
     document.getElementById('saltafila-count').textContent = `${items.length} richiest${items.length === 1 ? 'a' : 'e'}`;
@@ -1895,6 +1934,7 @@ Matteo`;
           <b>${esc(r.nome)} ${esc(r.cognome)}</b>${chip(r)}
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
           <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}${r.prezzo != null ? ' · Pagato €' + esc(r.prezzo) : ''}</span>
+          ${htmlEtichetta('saltafila', r)}
         </div>
         ${puoModificare && r.stato === 'in_attesa' ? `
         <div class="contanti-azioni">
@@ -1955,7 +1995,7 @@ Matteo`;
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
     const { data, error } = await sb
       .from('pagamenti_contanti')
-      .select('id, nome, cognome, email, telefono, data_nascita, instagram, prezzo, stato, serata, created_at')
+      .select('id, nome, cognome, email, telefono, data_nascita, instagram, invitato_da, prezzo, stato, serata, etichetta, created_at')
       .eq('serata', document.getElementById('filtro-serata-contanti').value)
       .order('created_at', { ascending: false });
     if (error) {
@@ -1971,7 +2011,7 @@ Matteo`;
     const q = document.getElementById('search-contanti').value.trim().toLowerCase();
     const stato = document.getElementById('filtro-stato-contanti').value;
     let filtrati = q
-      ? contantiTutti.filter(r => `${r.nome} ${r.cognome} ${r.telefono}`.toLowerCase().includes(q))
+      ? contantiTutti.filter(r => `${r.nome} ${r.cognome} ${r.telefono} ${r.invitato_da || ''} ${r.etichetta || ''}`.toLowerCase().includes(q))
       : contantiTutti;
     if (stato === 'non_pagato') filtrati = filtrati.filter(r => r.stato === 'in_attesa');
     else if (stato === 'pagato') filtrati = filtrati.filter(r => r.stato === 'confermato' || r.stato === 'usato');
@@ -2003,7 +2043,9 @@ Matteo`;
           <b>${esc(r.nome)} ${esc(r.cognome)}</b>${statoChipContanti(r.stato)}
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
           <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}</span>
+          ${r.invitato_da ? `<span>Invitato da: <b>${esc(r.invitato_da)}</b></span>` : ''}
           ${!puoModificare && r.prezzo != null ? `<span>Prezzo: €${esc(r.prezzo)}</span>` : ''}
+          ${htmlEtichetta('contanti', r)}
         </div>
         ${puoModificare || r.stato === 'confermato' ? `
         <div class="contanti-azioni">
@@ -2036,6 +2078,8 @@ Matteo`;
       'Email': r.email || '',
       'Data di nascita': r.data_nascita || '',
       'Instagram': r.instagram || '',
+      'Invitato da': r.invitato_da || '',
+      'Etichetta': r.etichetta || '',
       'Stato': r.stato === 'in_attesa' ? 'Non pagato' : (r.stato === 'confermato' ? 'Pagato · QR attivo' : 'Pagato · ingresso effettuato'),
       'Prezzo (€)': r.prezzo != null ? r.prezzo : '',
       'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
