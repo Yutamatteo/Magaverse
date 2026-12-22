@@ -43,18 +43,39 @@
       desc.textContent = b.dataset.desc;
       scheda.classList.add('aperta');
       scheda.setAttribute('aria-hidden', 'false');
+      bChiudi.removeAttribute('tabindex');
+      pins.forEach(function (p) { p.setAttribute('aria-expanded', p === b ? 'true' : 'false'); });
       aperto = b.id;
     };
-    var chiudi = function () {
+    /* da chiusa la scheda esce dal Tab; col × o Esc il focus torna al pin che l'aveva aperta */
+    var chiudi = function (rendiFuoco) {
+      var pin = aperto && document.getElementById(aperto);
       scheda.classList.remove('aperta');
       scheda.setAttribute('aria-hidden', 'true');
+      bChiudi.setAttribute('tabindex', '-1');
+      pins.forEach(function (p) { p.setAttribute('aria-expanded', 'false'); });
       aperto = null;
+      if (rendiFuoco === true && pin) pin.focus();
+      /* chiusa da sola (cambio di piano con lo scroll) col focus sul ×: il pin è in un piano che sparisce, il focus va al pulsante del piano attivo */
+      else if (document.activeElement === bChiudi) {
+        var att = document.querySelector('.gv-livello.is-active');
+        if (att) att.focus({ preventScroll: true });
+      }
     };
-    [].forEach.call(palco.querySelectorAll('.gv-pin'), function (b) {
-      b.addEventListener('click', function () { if (aperto === b.id) chiudi(); else apri(b); });
+    var bChiudi = document.getElementById('gv-chiudi');
+    var pins = [].slice.call(palco.querySelectorAll('.gv-pin'));
+    pins.forEach(function (b) {
+      b.setAttribute('aria-controls', 'gv-scheda');
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function (e) {
+        if (aperto === b.id) { chiudi(); return; }
+        apri(b);
+        /* detail 0 = Invio/Spazio: il focus passa al × (ha un nome, la scheda è un dialog col titolo), così Tab/Esc chiudono e tornano al pin; mouse e tocco restano com'erano */
+        if (e.detail === 0) bChiudi.focus({ preventScroll: true });
+      });
     });
-    document.getElementById('gv-chiudi').addEventListener('click', chiudi);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aperto) chiudi(); });
+    bChiudi.addEventListener('click', function () { chiudi(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aperto) chiudi(true); });
     [].forEach.call(livelli, function (b) {
       b.setAttribute('aria-pressed', b.classList.contains('is-active') ? 'true' : 'false');
       b.addEventListener('click', function () {

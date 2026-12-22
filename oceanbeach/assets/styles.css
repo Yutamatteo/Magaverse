@@ -483,7 +483,7 @@ section.muted { background: var(--muted); }
     padding: 56px 0;
 }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 5fr 3fr 4fr; } }
-.footer h3, .footer h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(62,39,35,0.8); margin: 0 0 16px; font-family: inherit; }
+.footer h3, .footer .footer-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(62,39,35,0.8); margin: 0 0 16px; font-family: inherit; font-weight: 700; }
 .footer ul { list-style: none; padding: 0; margin: 0; }
 .footer ul li { padding: 4px 0; color: var(--muted-fg); }
 .footer ul li a:hover { color: var(--primary); }

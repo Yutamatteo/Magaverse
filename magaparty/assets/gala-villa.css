@@ -94,8 +94,8 @@ body.gv {
 .gv-livello.is-active { background: var(--oro); border-color: var(--oro); color: #0E0D0F; }
 .gv-palco { position: relative; aspect-ratio: 10 / 7; overflow: hidden; border-radius: 18px; border: 1px solid var(--gv-linea);
   background: radial-gradient(ellipse 65% 55% at 85% 10%, rgba(156,140,224,.08), transparent 62%), var(--gv-sup); }
-.gv-piano { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform-origin: 50% 50%; transition: opacity .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-.gv-piano.is-active { opacity: 1; pointer-events: auto; }
+.gv-piano { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 50% 50%; transition: opacity .6s ease, visibility 0s linear .6s, transform .9s cubic-bezier(.2,.7,.2,1); }
+.gv-piano.is-active { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .gv-palco.is-zoom .gv-piano { transform: scale(1.35); }
 @media (max-width: 420px) { .gv-livello { font-size: 12px; letter-spacing: .04em; padding: 8px 10px; } }
 .gv-piano svg { position: absolute; inset: 0; width: 100%; height: 100%; }

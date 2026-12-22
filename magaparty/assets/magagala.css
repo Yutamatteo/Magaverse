@@ -390,7 +390,7 @@ button.gala-btn { border: 0; font: inherit; font-weight: 400; font-size: 18px; c
 .contanti-privacy { grid-column: 1 / -1; margin: -4px 0 0 36px; font-size: 14px; }
 .contanti-privacy a { color: var(--oro); display: inline-block; padding: 8px 0; }
 .contanti[hidden], .esito[hidden], .esito [hidden] { display: none !important; }
-.esito h4 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--oro); }
+.esito h3, .esito h4 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--oro); }
 .esito p { margin: 0 0 16px; color: rgba(246,239,228,.86); }
 .esito .contanti-nota { margin-top: 16px; }
 .esito .contanti-nota a { color: var(--oro); }

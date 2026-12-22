@@ -28,7 +28,7 @@
      "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
      "location":{"@type":"Place","name":"Via Maiori 1, Magazzeno","address":{"@type":"PostalAddress","streetAddress":"Via Maiori 1","addressLocality":"Magazzeno","addressRegion":"SA","addressCountry":"IT"}},
      "image":"https://www.magaverse.it/magaparty/assets/img/og-magagala-27.jpg",
-     "offers":{"@type":"AggregateOffer","lowPrice":"50","highPrice":"50","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","url":"https://www.magaverse.it/magaparty/magagala.html"},
+     "offers":{"@type":"Offer","price":"50","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","url":"https://www.magaverse.it/magaparty/magagala.html"},
      "organizer":{"@type":"Organization","name":"Magaparty","url":"https://www.magaverse.it/magaparty/"},
      "url":"https://www.magaverse.it/magaparty/magagala.html"}
     </script>
@@ -310,7 +310,7 @@
                 <div class="gv-scheda" id="gv-scheda" role="dialog" aria-labelledby="gv-scheda-nome" aria-hidden="true">
                     <div class="gv-scheda-top">
                         <div><span class="gv-scheda-tipo" id="gv-scheda-tipo">Spazio comune</span><h4 id="gv-scheda-nome">—</h4></div>
-                        <button type="button" class="gv-chiudi" id="gv-chiudi" aria-label="Chiudi la scheda">&times;</button>
+                        <button type="button" class="gv-chiudi" id="gv-chiudi" tabindex="-1" aria-label="Chiudi la scheda">&times;</button>
                     </div>
                     <p id="gv-scheda-desc"></p>
                 </div>
@@ -375,7 +375,7 @@
                 <button type="submit" class="gala-btn" id="s-invia">Richiedi il saltafila</button>
             </form>
             <div class="esito" id="s-esito" tabindex="-1" hidden>
-                <h4>Richiesta inviata</h4>
+                <h3>Richiesta inviata</h3>
                 <p>Controlla la tua email, anche nello spam: trovi il QR Magaverse. Non è ancora attivo: ti contattiamo per il pagamento e, appena lo riceviamo, lo attiviamo.</p>
             </div>
         </article>
@@ -399,7 +399,7 @@
                 <button type="submit" class="gala-btn" id="a-invia">Ricontattatemi</button>
             </form>
             <div class="esito" id="a-esito" tabindex="-1" hidden>
-                <h4>Richiesta ricevuta</h4>
+                <h3>Richiesta ricevuta</h3>
                 <p>Ti ricontattiamo appena le soluzioni per dormire sono pronte.</p>
             </div>
         </article>
