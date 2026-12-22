@@ -119,9 +119,16 @@
     if (f) return;
     var d = Math.max(0, fine - Date.now()), m = Math.floor(d / 60000);
     var a = anima && visibile && !riduci && !document.hidden;
-    mvCifre(u.g, String(Math.floor(m / 1440)), a);
-    mvCifre(u.h, String(Math.floor(m / 60) % 24), a);
-    mvCifre(u.m, String(m % 60), a);
+    var gg = Math.floor(m / 1440), hh = Math.floor(m / 60) % 24, mm = m % 60;
+    mvCifre(u.g, String(gg), a);
+    mvCifre(u.h, String(hh), a);
+    mvCifre(u.m, String(mm), a);
+    /* singolare con 1: la parola è il testo subito dopo la cifra */
+    etichetta(u.g, gg, 'giorno', 'giorni'); etichetta(u.h, hh, 'ora', 'ore'); etichetta(u.m, mm, 'minuto', 'minuti');
+  }
+  function etichetta(b, n, uno, molti) {
+    var t = b.nextSibling, v = t && t.nodeValue.replace(/^(\s*)\S+/, '$1' + (n === 1 ? uno : molti));
+    if (t && t.nodeValue !== v) t.nodeValue = v;
   }
   tic(false); setInterval(function () { tic(true); }, 1000);
   if ('IntersectionObserver' in window) {

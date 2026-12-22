@@ -19,9 +19,16 @@
       }
       if (f) return;
       var d = Math.max(0, Math.floor((meta - Date.now()) / 60000));
-      u.g.textContent = String(Math.floor(d / 1440));
-      u.h.textContent = due(Math.floor(d % 1440 / 60));
-      u.m.textContent = due(d % 60);
+      var g = Math.floor(d / 1440), h = Math.floor(d % 1440 / 60), m = d % 60;
+      u.g.textContent = String(g);
+      u.h.textContent = due(h);
+      u.m.textContent = due(m);
+      /* singolare con 1: la parola è il testo subito dopo la cifra */
+      etichetta(u.g, g, 'giorno', 'giorni'); etichetta(u.h, h, 'ora', 'ore'); etichetta(u.m, m, 'minuto', 'minuti');
+    };
+    var etichetta = function (b, n, uno, molti) {
+      var t = b.nextSibling, v = t && t.nodeValue.replace(/^(\s*)\S+/, '$1' + (n === 1 ? uno : molti));
+      if (t && t.nodeValue !== v) t.nodeValue = v;
     };
     segna(); setInterval(segna, 20000);
   }
