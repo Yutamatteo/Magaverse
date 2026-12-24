@@ -112,8 +112,11 @@
     var ora = Date.now(), f = ora >= FINE ? 2 : ora >= INIZIO ? 1 : 0;
     if (f !== fase) {
       fase = f;
+      document.documentElement.classList.toggle('gala-incorso', f === 1);
       document.documentElement.classList.toggle('gala-finito', f === 2);
       if (f === 2) [].forEach.call(document.querySelectorAll('[data-gala-btn]'), function (b) { b.textContent = 'Il Maga Gala'; });
+      /* card della stagione: il testo per dopo la festa è scritto accanto a quello di prima */
+      if (f === 2) [].forEach.call(document.querySelectorAll('[data-dopo-gala]'), function (e) { e.textContent = e.getAttribute('data-dopo-gala'); });
       if (f) c.textContent = f === 1 ? 'Stanotte · il Maga Gala è in corso' : 'Grazie a chi c\u2019era';
     }
     if (f) return;
