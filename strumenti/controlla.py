@@ -116,7 +116,14 @@ async def main(pagine, foto, solo_tel, veloce):
                 await ctx.close()
                 return ok, riga
 
-        esiti = await asyncio.gather(*(prova(n, o, pag) for n, o in schermi for pag in pagine))
+        async def prova_sicura(nome, opz, pag):
+            # un timeout o un errore su una pagina non deve nascondere l'esito delle altre
+            try:
+                return await prova(nome, opz, pag)
+            except Exception as e:
+                return False, f"ERRORE {pag or 'hub'}  {nome}  non controllata -> {str(e).splitlines()[0][:160]}"
+
+        esiti = await asyncio.gather(*(prova_sicura(n, o, pag) for n, o in schermi for pag in pagine))
         await b.close()
     for _, riga in esiti:
         print(riga)

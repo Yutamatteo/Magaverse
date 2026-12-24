@@ -50,7 +50,7 @@ async def main(a):
                dict(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True))
     async with async_playwright() as p:
         b = await p.chromium.launch(args=controlla.GPU)
-        posti = asyncio.Semaphore(INSIEME)
+        posti = asyncio.Semaphore(2 if controlla.BASE else INSIEME)
 
         async def prova(pag, ora):
             async with posti:
@@ -61,7 +61,11 @@ async def main(a):
                 await pg.clock.install(time=ora_italiana(ora))
                 errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
-                await pg.goto(f"{base}/{pag}", wait_until="load")
+                # ERR_FAILED in console è una richiesta bloccata da noi qui sopra, non un errore della pagina
+                pg.on("console", lambda m: errs.append(m.text[:120]) if m.type == "error" and "ERR_FAILED" not in m.text else None)
+                risposta = await pg.goto(f"{base}/{pag}", wait_until="load")
+                if risposta and risposta.status >= 400:
+                    errs.append(f"la pagina risponde {risposta.status}")
                 await pg.wait_for_timeout(1500 + int(a.passa * 1000))
                 largo = await pg.evaluate("document.documentElement.scrollWidth > innerWidth")
                 ko = bool(errs or largo)
@@ -82,7 +86,14 @@ async def main(a):
                 await ctx.close()
                 return ko, righe
 
-        esiti = await asyncio.gather(*(prova(pag, ora) for ora in a.ore for pag in a.pagine))
+        async def prova_sicura(pag, ora):
+            # un timeout o un errore su una pagina non deve nascondere l'esito delle altre
+            try:
+                return await prova(pag, ora)
+            except Exception as e:
+                return True, [f"ERRORE {pag or 'hub'}  {ora}  non controllata -> {str(e).splitlines()[0][:160]}"]
+
+        esiti = await asyncio.gather(*(prova_sicura(pag, ora) for ora in a.ore for pag in a.pagine))
         await b.close()
     for _, righe in esiti:
         print("\n".join(righe))
