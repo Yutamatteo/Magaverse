@@ -151,7 +151,10 @@
       data_nascita: v('nascita'), instagram: v('instagram') || null, invitato_da: v('invitato_da').slice(0, 120),
       termini_accettati: true, serata: SERATA
     };
-    sb.from('pagamenti_contanti').insert(dati).then(function (res) {
+    // rete bloccata a metà: dopo 25 s il pulsante si sblocca (la richiesta può essere arrivata lo stesso)
+    var sveglia, attesa = new Promise(function (_, no) { sveglia = setTimeout(function () { no({ lento: true }); }, 25000); });
+    Promise.race([sb.from('pagamenti_contanti').insert(dati), attesa]).then(function (res) {
+      clearTimeout(sveglia);
       btn.disabled = false; btn.textContent = etichetta;
       if (res && res.error) return sbaglio(null, 'Invio non riuscito: riprova tra poco o scrivici su WhatsApp.');
       var testo = 'Ciao! Ho fatto la richiesta per il Maga Gala in contanti a nome ' + dati.nome + ' ' + dati.cognome + '.';
@@ -160,9 +163,10 @@
       var fatto = document.getElementById('fatto');
       fatto.classList.add('si');
       fatto.focus();
-    }, function () {
+    }, function (e) {
+      clearTimeout(sveglia);
       btn.disabled = false; btn.textContent = etichetta;
-      sbaglio(null, 'Invio non riuscito: riprova tra poco o scrivici su WhatsApp.');
+      sbaglio(null, e && e.lento ? 'La risposta tarda ad arrivare. Prima di riprovare guarda se ti è arrivata l\'email col QR, oppure scrivici su WhatsApp.' : 'Invio non riuscito: riprova tra poco o scrivici su WhatsApp.');
     });
   });
 })();

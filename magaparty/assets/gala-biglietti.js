@@ -9,14 +9,22 @@
   var CHIAVE = 'sb_publishable_1FjHMhqLPVCC50fguLVmyw_XNfbv_9Q';
   var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(URL, CHIAVE) : null;
   var FESTA = new Date(2026, 11, 31);
+  var LENTO = 'La risposta tarda ad arrivare: controlla la connessione e riprova.';
 
   function chiama(percorso, corpo) {
     if (!sb) return Promise.reject(new Error('supabase non caricato'));
     var nome = percorso.replace(/^rpc\//, '');
-    return sb.rpc(nome, corpo).then(function (res) {
+    var risposta = sb.rpc(nome, corpo).then(function (res) {
       if (res.error) throw res.error;
       return res.data;
     });
+    /* rete bloccata a metà: dopo 25 s il pulsante si sblocca. La richiesta può essere arrivata lo stesso,
+       quindi il messaggio è diverso da quello di un invio fallito */
+    var sveglia;
+    var attesa = new Promise(function (_, no) {
+      sveglia = setTimeout(function () { no({ lento: true }); }, 25000);
+    });
+    return Promise.race([risposta, attesa]).finally(function () { clearTimeout(sveglia); });
   }
 
   function eta(nascita) {
@@ -81,9 +89,9 @@
         if (r.errore) return m.sbaglio(null, 'Controlla i dati e riprova.');
         if (typeof r.community !== 'boolean') return m.sbaglio(null, 'Verifica non riuscita: riprova tra poco.');
         esitoCommunity(r);
-      }, function () {
+      }, function (e) {
         bc.disabled = false; bc.textContent = etc;
-        m.sbaglio(null, 'Verifica non riuscita: riprova tra poco.');
+        m.sbaglio(null, e && e.lento ? LENTO : 'Verifica non riuscita: riprova tra poco.');
       });
     });
   }
@@ -153,9 +161,9 @@
         if (r.errore) return a.sbaglio(null, 'Controlla i dati e riprova.');
         if (r.ok !== true) return a.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
         mostra(fa, document.getElementById('a-esito'));
-      }, function () {
+      }, function (e) {
         ba.disabled = false; ba.textContent = eta2;
-        a.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+        a.sbaglio(null, e && e.lento ? LENTO : 'Invio non riuscito: riprova tra poco.');
       });
     });
   }
@@ -188,9 +196,9 @@
         if (r.ok !== true) return ms.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
         document.getElementById('s-intro').hidden = true;
         mostra(fs, document.getElementById('s-esito'));
-      }, function () {
+      }, function (e) {
         bs.disabled = false; bs.textContent = ets;
-        ms.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+        ms.sbaglio(null, e && e.lento ? 'La risposta tarda ad arrivare. Prima di riprovare guarda se ti è arrivata l\'email col QR.' : 'Invio non riuscito: riprova tra poco.');
       });
     });
   }
@@ -234,9 +242,9 @@
         document.getElementById('r-intro').hidden = true;
         mostra(fr, document.getElementById('r-esito'));
         if (buono) setTimeout(function () { window.location.assign(r.link); }, 900);
-      }, function () {
+      }, function (e) {
         br.disabled = false; br.textContent = etr;
-        mr.sbaglio(null, 'Invio non riuscito: riprova tra poco.');
+        mr.sbaglio(null, e && e.lento ? LENTO : 'Invio non riuscito: riprova tra poco.');
       });
     });
   }
