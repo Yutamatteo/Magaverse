@@ -22,6 +22,7 @@ MV_RADICE = os.environ.get("MV_RADICE")
 if MV_RADICE:
     RADICE, PORTA = MV_RADICE, int(os.environ.get("MV_PORTA", "8799"))
 BASE = os.environ.get("MV_BASE", "").rstrip("/") or None
+INSIEME = 4  # pagine aperte nello stesso momento in locale (sul sito online una alla volta, per non rallentarlo)
 GPU = ["--enable-gpu", "--use-angle=d3d11", "--ignore-gpu-blocklist"]
 
 
@@ -83,16 +84,17 @@ async def main(pagine, foto, solo_tel, veloce):
             schermi.append(("tablet", dict(viewport={"width": 820, "height": 1180}, device_scale_factor=2, has_touch=True)))
             schermi.append(("sito-desktop", dict(viewport={"width": 980, "height": 2120}, device_scale_factor=1)))
         schermi.append(("pc", dict(viewport={"width": 1280, "height": 800})))
-    errori_tot = 0
     async with async_playwright() as p:
         b = await p.chromium.launch(args=GPU)
-        for nome, opz in schermi:
-            ctx = await b.new_context(**opz)
-            for pag in pagine:
+        posti = asyncio.Semaphore(1 if BASE else INSIEME)
+
+        async def prova(nome, opz, pag):
+            async with posti:
+                ctx = await b.new_context(**opz)
                 pg = await ctx.new_page()
                 errs = []
-                pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:120]))
-                pg.on("console", lambda m, errs=errs: errs.append(m.text[:120]) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
+                pg.on("console", lambda m: errs.append(m.text[:120]) if m.type == "error" else None)
                 await pg.goto(f"{BASE or f'http://localhost:{PORTA}'}/{pag}", wait_until="load")
                 await pg.wait_for_timeout(1500)  # dopo il load (1,5 s per vedere anche gli errori degli script pigri, es. three.js): script e immagini tardive (networkidle andava in timeout con WebGL e connessioni aperte)
                 sw = await pg.evaluate("[document.documentElement.scrollWidth, innerWidth]")
@@ -105,17 +107,20 @@ async def main(pagine, foto, solo_tel, veloce):
                 if inviti:
                     errs.append("serata passata con inviti visibili: " + "; ".join(inviti[:3]))
                 ok = not errs and not largo
-                errori_tot += 0 if ok else 1
-                print(f"{'OK    ' if ok else 'ERRORE'} {pag or 'hub'}  {nome}  js:{len(errs)}  scorrimento:{'SI ' + str(sw[0]) + '>' + str(sw[1]) if largo else 'no'}"
-                      + (("  -> " + " | ".join(errs[:3])) if errs else ""))
+                riga = (f"{'OK    ' if ok else 'ERRORE'} {pag or 'hub'}  {nome}  js:{len(errs)}  scorrimento:{'SI ' + str(sw[0]) + '>' + str(sw[1]) if largo else 'no'}"
+                        + (("  -> " + " | ".join(errs[:3])) if errs else ""))
                 if foto:
                     os.makedirs(foto, exist_ok=True)
                     f = os.path.join(foto, f"{(pag or 'hub').replace('/', '_').replace('.html', '')}_{nome}.png")
                     await pg.screenshot(path=f)
-                await pg.close()
-            await ctx.close()
+                await ctx.close()
+                return ok, riga
+
+        esiti = await asyncio.gather(*(prova(n, o, pag) for n, o in schermi for pag in pagine))
         await b.close()
-    sys.exit(1 if errori_tot else 0)
+    for _, riga in esiti:
+        print(riga)
+    sys.exit(0 if all(ok for ok, _ in esiti) else 1)
 
 
 if __name__ == "__main__":
