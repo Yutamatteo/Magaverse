@@ -77,10 +77,18 @@
       if (f) return;
       var d = Math.max(0, Math.floor((meta - Date.now()) / 1000));
       var a = anima && visibile && !riduci && !document.hidden;
-      mvCifre(u.g, String(Math.floor(d / 86400)), a);
-      mvCifre(u.o, due(Math.floor(d % 86400 / 3600)), a);
-      mvCifre(u.m, due(Math.floor(d % 3600 / 60)), a);
-      mvCifre(u.s, due(d % 60), a);
+      var g = Math.floor(d / 86400), o = Math.floor(d % 86400 / 3600), mi = Math.floor(d % 3600 / 60), s = d % 60;
+      mvCifre(u.g, String(g), a);
+      mvCifre(u.o, due(o), a);
+      mvCifre(u.m, due(mi), a);
+      mvCifre(u.s, due(s), a);
+      etichetta(u.g, g, 'giorno', 'giorni'); etichetta(u.o, o, 'ora', 'ore');
+      etichetta(u.m, mi, 'minuto', 'minuti'); etichetta(u.s, s, 'secondo', 'secondi');
+    };
+    /* singolare con 1: la parola sta nel <small> dopo la cifra */
+    var etichetta = function (cifra, n, uno, molti) {
+      var p = cifra.nextElementSibling, v = n === 1 ? uno : molti;
+      if (p && p.textContent !== v) p.textContent = v;
     };
     segna(false); setInterval(function () { segna(true); }, 1000);
     if ('IntersectionObserver' in window) {

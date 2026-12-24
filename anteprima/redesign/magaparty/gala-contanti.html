@@ -69,6 +69,7 @@
             <div class="campo campo-largo"><label for="f-email">Email (qui arriva il QR)</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
             <div class="campo"><label for="f-telefono">Telefono WhatsApp</label><input type="tel" id="f-telefono" name="telefono" autocomplete="tel" required></div>
             <div class="campo"><label for="f-nascita">Data di nascita</label><input type="date" id="f-nascita" name="nascita" required></div>
+            <div class="campo campo-largo"><label for="f-invitato">Chi ti ha invitato?</label><input type="text" id="f-invitato" name="invitato_da" maxlength="120" placeholder="Nome e cognome di chi ti ha invitato" autocomplete="off" required></div>
             <div class="campo campo-largo"><label for="f-instagram">Instagram (facoltativo)</label><input type="text" id="f-instagram" name="instagram" placeholder="@nomeutente" autocomplete="off"></div>
             <div class="spunta-riga"><input type="checkbox" id="f-termini" name="accetta_termini" required><label for="f-termini">Ho almeno 18 anni e accetto che i miei dati vengano usati per gestire il mio ingresso al Maga Gala.</label></div>
             <p class="contanti-privacy"><a href="/anteprima/redesign/privacy.html">Leggi l'informativa privacy</a></p>
@@ -138,6 +139,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return sbaglio(el.email, 'Controlla l\'email: lì arriva il QR.');
     if (v('telefono').replace(/\D/g, '').length < 8) return sbaglio(el.telefono, 'Scrivi un numero di telefono valido.');
     if (!v('nascita')) return sbaglio(el.nascita, 'Inserisci la data di nascita.');
+    if (!v('invitato_da')) return sbaglio(el.invitato_da, 'Scrivi chi ti ha invitato.');
     var anni = eta(v('nascita'));
     if (anni < 18 || anni > 110) return sbaglio(el.nascita, 'Il Maga Gala è solo per maggiorenni: devi avere 18 anni compiuti il 31 dicembre.');
     if (!el.accetta_termini.checked) return sbaglio(el.accetta_termini, 'Spunta la casella per inviare la richiesta.');
@@ -147,7 +149,7 @@
     btn.disabled = true; btn.textContent = 'Invio…';
     var dati = {
       nome: v('nome'), cognome: v('cognome'), email: v('email'), telefono: v('telefono'),
-      data_nascita: v('nascita'), instagram: v('instagram') || null,
+      data_nascita: v('nascita'), instagram: v('instagram') || null, invitato_da: v('invitato_da').slice(0, 120),
       termini_accettati: true, serata: SERATA
     };
     sb.from('pagamenti_contanti').insert(dati).then(function (res) {

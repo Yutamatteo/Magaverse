@@ -183,4 +183,6 @@
 }
 
 /* Dopo le 5 del 1/1 (classe messa da saga.js) */
-.gala-finito .g27-riga, .gala-finito .g-prossimo { display: none; }
+.gala-finito .g27-riga, .gala-finito .g-prossimo, .gala-finito .notte-gala .notte-frase, .gala-finito .notte-gala .notte-quando, .gala-finito .notte-gala .cap-btn-vuoto { display: none; }
+/* Durante la festa (23-5): niente data e frase al futuro, resta 'Stanotte' */
+.gala-incorso .g-prossimo, .gala-incorso .notte-gala .notte-frase, .gala-incorso .notte-gala .notte-quando { display: none; }

@@ -112,16 +112,26 @@
     var ora = Date.now(), f = ora >= FINE ? 2 : ora >= INIZIO ? 1 : 0;
     if (f !== fase) {
       fase = f;
+      document.documentElement.classList.toggle('gala-incorso', f === 1);
       document.documentElement.classList.toggle('gala-finito', f === 2);
       if (f === 2) [].forEach.call(document.querySelectorAll('[data-gala-btn]'), function (b) { b.textContent = 'Il Maga Gala'; });
+      /* card della stagione: il testo per dopo la festa è scritto accanto a quello di prima */
+      if (f === 2) [].forEach.call(document.querySelectorAll('[data-dopo-gala]'), function (e) { e.textContent = e.getAttribute('data-dopo-gala'); });
       if (f) c.textContent = f === 1 ? 'Stanotte · il Maga Gala è in corso' : 'Grazie a chi c\u2019era';
     }
     if (f) return;
     var d = Math.max(0, fine - Date.now()), m = Math.floor(d / 60000);
     var a = anima && visibile && !riduci && !document.hidden;
-    mvCifre(u.g, String(Math.floor(m / 1440)), a);
-    mvCifre(u.h, String(Math.floor(m / 60) % 24), a);
-    mvCifre(u.m, String(m % 60), a);
+    var gg = Math.floor(m / 1440), hh = Math.floor(m / 60) % 24, mm = m % 60;
+    mvCifre(u.g, String(gg), a);
+    mvCifre(u.h, String(hh), a);
+    mvCifre(u.m, String(mm), a);
+    /* singolare con 1: la parola è il testo subito dopo la cifra */
+    etichetta(u.g, gg, 'giorno', 'giorni'); etichetta(u.h, hh, 'ora', 'ore'); etichetta(u.m, mm, 'minuto', 'minuti');
+  }
+  function etichetta(b, n, uno, molti) {
+    var t = b.nextSibling, v = t && t.nodeValue.replace(/^(\s*)\S+/, '$1' + (n === 1 ? uno : molti));
+    if (t && t.nodeValue !== v) t.nodeValue = v;
   }
   tic(false); setInterval(function () { tic(true); }, 1000);
   if ('IntersectionObserver' in window) {

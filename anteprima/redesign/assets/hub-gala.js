@@ -6,24 +6,33 @@
   if (conto) {
     var meta = new Date(conto.getAttribute('data-hg-conto')).getTime();
     var u = { g: conto.querySelector('[data-u="g"]'), h: conto.querySelector('[data-u="h"]'), m: conto.querySelector('[data-u="m"]') };
-    var due = function (n) { return (n < 10 ? '0' : '') + n; };
     var INIZIO = Date.parse('2026-12-31T23:00:00+01:00'), FINE = Date.parse('2027-01-01T05:00:00+01:00');
-    var fase = 0;
+    var fase = 0, minuto = -1;
     var segna = function () {
       var ora = Date.now(), f = ora >= FINE ? 2 : ora >= INIZIO ? 1 : 0;
       if (f !== fase) {
         fase = f;
+        document.documentElement.classList.toggle('gala-incorso', f === 1);
         document.documentElement.classList.toggle('gala-finito', f === 2);
         if (f === 2) [].forEach.call(document.querySelectorAll('[data-gala-btn]'), function (b) { b.textContent = 'Il Maga Gala'; });
         if (f) conto.textContent = f === 1 ? 'Stanotte · il Maga Gala è in corso' : 'Grazie a chi c\u2019era';
       }
       if (f) return;
       var d = Math.max(0, Math.floor((meta - Date.now()) / 60000));
-      u.g.textContent = String(Math.floor(d / 1440));
-      u.h.textContent = due(Math.floor(d % 1440 / 60));
-      u.m.textContent = due(d % 60);
+      if (d === minuto) return; /* il DOM si tocca solo quando cambia il minuto */
+      minuto = d;
+      var g = Math.floor(d / 1440), h = Math.floor(d % 1440 / 60), m = d % 60;
+      u.g.textContent = String(g);
+      u.h.textContent = String(h);
+      u.m.textContent = String(m);
+      /* singolare con 1: la parola è il testo subito dopo la cifra */
+      etichetta(u.g, g, 'giorno', 'giorni'); etichetta(u.h, h, 'ora', 'ore'); etichetta(u.m, m, 'minuto', 'minuti');
     };
-    segna(); setInterval(segna, 20000);
+    var etichetta = function (b, n, uno, molti) {
+      var t = b.nextSibling, v = t && t.nodeValue.replace(/^(\s*)\S+/, '$1' + (n === 1 ? uno : molti));
+      if (t && t.nodeValue !== v) t.nodeValue = v;
+    };
+    segna(); setInterval(segna, 1000);
   }
   var tela = document.querySelector('[data-hg-polvere]');
   if (!tela || !tela.getContext || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
