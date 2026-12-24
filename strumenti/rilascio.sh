@@ -55,7 +55,7 @@ fi
 echo "== 2. Costruisco il main dopo il rilascio (indice temporaneo, nessun file toccato)"
 export GIT_INDEX_FILE="$LAV/indice"
 git read-tree "$MAIN"
-# un solo passaggio di awk: avviare grep per ognuno dei ~800 file su Windows costava circa 9 minuti
+# un solo passaggio di awk: avviare grep per ognuno dei ~800 file su Windows costava circa 4 minuti
 git ls-tree -r -z --full-tree "$SRC" | tr '\0' '\n' | ESCLUSI="$ESCLUSI" CONSENTITI="$CONSENTITI" awk -F'\t' '
   { split($1, m, " ") }   # modo tipo hash
   m[2] == "blob" && ($2 ~ ENVIRON["CONSENTITI"] || $2 !~ ENVIRON["ESCLUSI"]) { print m[1] " " m[3] "\t" $2 }
