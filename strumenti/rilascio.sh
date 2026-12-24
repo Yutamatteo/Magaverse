@@ -42,7 +42,7 @@ pulisci() { rm -rf "$LAV"; }
 trap pulisci EXIT
 
 echo "== 1. Aggiorno i riferimenti da GitHub (solo lettura)"
-timeout 120 git fetch -q origin main redesign-grafica || { echo "ERRORE: fetch fallito"; exit 1; }
+timeout 120 git fetch -q origin +refs/heads/main:refs/remotes/origin/main +refs/heads/redesign-grafica:refs/remotes/origin/redesign-grafica || { echo "ERRORE: fetch fallito"; exit 1; }
 git rev-parse -q --verify "refs/tags/$BASE_TAG^{commit}" >/dev/null || { echo "ERRORE: manca il tag base $BASE_TAG (MV_BASE_TAG)"; exit 1; }
 MAIN=$(git rev-parse origin/main); SRC=$(git rev-parse "$SORGENTE")
 echo "   origin/main = ${MAIN:0:7}   sorgente $SORGENTE = ${SRC:0:7}"
@@ -55,11 +55,11 @@ fi
 echo "== 2. Costruisco il main dopo il rilascio (indice temporaneo, nessun file toccato)"
 export GIT_INDEX_FILE="$LAV/indice"
 git read-tree "$MAIN"
-git ls-tree -r -z --full-tree "$SRC" | tr '\0' '\n' | while IFS=$'\t' read -r META PERCORSO; do
-  if ! echo "$PERCORSO" | grep -qE "$CONSENTITI"; then echo "$PERCORSO" | grep -qE "$ESCLUSI" && continue; fi
-  set -- $META   # modo tipo hash
-  [ "$2" = "blob" ] && printf '%s %s\t%s\n' "$1" "$3" "$PERCORSO"
-done > "$LAV/elenco"
+# un solo passaggio di awk: avviare grep per ognuno dei ~800 file su Windows costava circa 9 minuti
+git ls-tree -r -z --full-tree "$SRC" | tr '\0' '\n' | ESCLUSI="$ESCLUSI" CONSENTITI="$CONSENTITI" awk -F'\t' '
+  { split($1, m, " ") }   # modo tipo hash
+  m[2] == "blob" && ($2 ~ ENVIRON["CONSENTITI"] || $2 !~ ENVIRON["ESCLUSI"]) { print m[1] " " m[3] "\t" $2 }
+' > "$LAV/elenco"
 git update-index --index-info < "$LAV/elenco"
 ALBERO=$(git write-tree)
 unset GIT_INDEX_FILE
