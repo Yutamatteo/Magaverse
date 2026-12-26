@@ -177,3 +177,14 @@ body.gv {
 .mv-js .scelta-biglietto:not(.aperto) { display: none; }
 .gv .biglietto-release { margin-top: 0; }
 .scelta-biglietto { scroll-margin-top: 80px; }
+
+/* menù del bar: una carta sola, divisa per gusto */
+.gv .bar-gala { padding-bottom: 64px; }
+.bar-carta { padding: clamp(22px, 4vw, 40px); border: 1px solid var(--gv-linea); border-radius: 18px; background: var(--gv-sup); }
+.bar-carta h3 { margin: 0 0 14px; font-size: 26px; line-height: 1.2; color: var(--avorio); }
+.bar-carta h4 { margin: 0 0 10px; font-size: 21px; line-height: 1.2; font-style: italic; color: var(--oro); }
+.bar-colonne { display: grid; gap: 28px clamp(28px, 4vw, 56px); }
+.bar-altri { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--gv-linea); }
+.bar-gruppo ul { list-style: none; margin: 0; padding: 0; }
+.bar-gruppo li { padding: 7px 0; font-size: 18px; line-height: 1.35; color: rgba(246,239,228,.9); }
+@media (min-width: 760px) { .bar-colonne { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
