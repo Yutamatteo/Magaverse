@@ -345,14 +345,16 @@
          1ª release dalla pagina del Maga Gala (da ricontattare finché non c'è il link di Posto Riservato)
          e chi ha chiesto informazioni sugli alloggi. Solo lettura ed esportazione in Excel. -->
     <div id="vista-galarichieste" class="hidden">
-      <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), lista d'attesa della 1ª release e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
+      <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), richieste delle release (1ª a 50 €, 2ª a 60 €) e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-galarichieste" placeholder="Cerca per nome, email, telefono o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-tipo-galarichieste" style="margin-bottom:0;" aria-label="Tipo di richiesta">
           <option value="tutte">Tutte</option>
           <option value="community_si">Community (45 €)</option>
           <option value="community_no">Non community (lista d'attesa)</option>
-          <option value="release">Lista d'attesa 1ª release</option>
+          <option value="release">Tutte le release</option>
+          <option value="release_1">1ª release (50 €)</option>
+          <option value="release_2">2ª release (60 €)</option>
           <option value="alloggi">Alloggi</option>
         </select>
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-letto-galarichieste" style="margin-bottom:0;" aria-label="Letto o da leggere">
@@ -1772,7 +1774,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
   }
   window.salvaEtichetta = salvaEtichetta;
 
-  // Messaggio WhatsApp per chi è in lista d'attesa della 1ª release (vendita aperta il 20/12)
+  // Messaggio WhatsApp per chi ha lasciato i dati per il biglietto (2ª release a 60 €, aperta il 26/12)
   const LINK_GALA_RELEASE = 'https://www.postoriservato.it/biglietti/maga-gala-capodanno-da-sogno-31-dicembre-2026-magazzeno-pontecagnano-pontecagnano-35489.html';
   function inListaAttesaGala(r) {
     return r.tipo === 'release' || (r.tipo === 'community' && r.community === false);
@@ -1782,15 +1784,15 @@ Lì trovi anche la planimetria della villa, piano per piano.
     const nome = primo ? primo.charAt(0).toUpperCase() + primo.slice(1).toLowerCase() : '';
     return `Ciao${nome ? ' ' + nome : ''}, sono Matteo di Magaparty 👋
 
-Avevi lasciato i tuoi dati nella lista d'attesa per la 1ª release del *Maga Gala*: ti scrivo per dirti che la vendita è aperta!
+Avevi lasciato i tuoi dati per il biglietto del *Maga Gala*: ti scrivo per dirti che la 1ª release è sold out, ma è aperta la 2ª!
 
-Il biglietto della 1ª release costa *50 €* e lo prendi qui, su Posto Riservato:
+Il biglietto della 2ª release costa *60 €* e lo prendi qui, su Posto Riservato:
 👉 ${LINK_GALA_RELEASE}
 
 📍 Giovedì 31.12, dalle 23, in Via Maiori 1 a Magazzeno
 🍸 Open bar fino alle 5, fuochi d'artificio e brindisi a mezzanotte
 
-I posti della 1ª release sono limitati: quando finiscono, si passa alla 2ª release a un prezzo più alto.
+I posti della 2ª release sono limitati: quando finiscono, si passa alla 3ª release a un prezzo più alto.
 
 Tutte le info: https://www.magaverse.it/magaparty/magagala.html
 
@@ -1798,8 +1800,11 @@ Per qualsiasi dubbio scrivimi pure qui. Ci vediamo a Capodanno ✨
 Matteo`;
   }
   function tipoGala(r) {
-    if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa 1ª release';
-    if (r.tipo === 'release') return '1ª release (50 €)';
+    if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa';
+    if (r.tipo === 'release') {
+      const n = r.release || 1, prezzo = { 1: 50, 2: 60 }[n];
+      return `${n}ª release${prezzo ? ` (${prezzo} €)` : ''}`;
+    }
     return 'Alloggi' + (r.numero_persone ? ' · ' + r.numero_persone + ' persone' : '');
   }
   async function caricaGalaRichieste() {
@@ -1807,7 +1812,7 @@ Matteo`;
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
     const { data, error } = await sb
       .from('gala_richieste')
-      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, stato, etichetta, created_at')
+      .select('id, tipo, community, nome, cognome, email, telefono, data_nascita, instagram, numero_persone, note, stato, etichetta, release, created_at')
       .order('created_at', { ascending: false });
     if (error) {
       lista.innerHTML = `<div class="mc-empty">Errore nel caricamento: ${esc(error.message)}</div>`;
@@ -1823,6 +1828,7 @@ Matteo`;
     let items = q ? galaRichiesteTutte.filter(r => `${r.nome} ${r.cognome} ${r.email} ${r.telefono} ${r.etichetta || ''}`.toLowerCase().includes(q)) : galaRichiesteTutte;
     if (t === 'community_si') items = items.filter(r => r.tipo === 'community' && r.community === true);
     else if (t === 'community_no') items = items.filter(r => r.tipo === 'community' && r.community === false);
+    else if (t === 'release_1' || t === 'release_2') items = items.filter(r => r.tipo === 'release' && (r.release || 1) === Number(t.slice(-1)));
     else if (t !== 'tutte') items = items.filter(r => r.tipo === t);
     const l = document.getElementById('filtro-letto-galarichieste').value;
     if (l === 'letto') items = items.filter(r => r.stato === 'letto');
