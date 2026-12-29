@@ -1996,6 +1996,24 @@ Matteo`;
     return '<span class="chip-stato in-attesa">In attesa di pagamento</span>';
   }
 
+  // Il modulo può arrivare due volte (il cliente riprova quando la rete è lenta) e ogni riga ha il
+  // suo QR. Doppione = stesso nome e cognome e in più stesso telefono o stessa email: con un numero
+  // solo si possono iscrivere amici diversi, e quelli non sono doppioni.
+  const testoPiano = (v) => String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+  function doppioniContanti(r) {
+    const nome = testoPiano(`${r.nome} ${r.cognome}`);
+    const tel = String(r.telefono || '').replace(/\D/g, '').slice(-10);
+    const email = testoPiano(r.email);
+    return contantiTutti.filter(x => x.id !== r.id && x.serata === r.serata && testoPiano(`${x.nome} ${x.cognome}`) === nome
+      && ((tel.length >= 8 && String(x.telefono || '').replace(/\D/g, '').slice(-10) === tel) || (email && testoPiano(x.email) === email)));
+  }
+  function htmlDoppioneContanti(r) {
+    const altri = doppioniContanti(r);
+    if (!altri.length) return '';
+    const pagato = altri.some(x => x.stato !== 'in_attesa');
+    return `<span>⚠️ Possibile doppione: ${altri.length === 1 ? 'c\'è un\'altra richiesta' : `ci sono altre ${altri.length} richieste`} della stessa persona${pagato ? ', già pagata' : ''}.</span>`;
+  }
+
   async function caricaContanti() {
     const lista = document.getElementById('lista-contanti');
     lista.innerHTML = '<div class="mc-empty">Caricamento...</div>';
@@ -2051,6 +2069,7 @@ Matteo`;
           <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}</span>
           ${r.invitato_da ? `<span>Invitato da: <b>${esc(r.invitato_da)}</b></span>` : ''}
           ${!puoModificare && r.prezzo != null ? `<span>Prezzo: €${esc(r.prezzo)}</span>` : ''}
+          ${htmlDoppioneContanti(r)}
           ${htmlEtichetta('contanti', r)}
         </div>
         ${puoModificare || r.stato === 'confermato' ? `
@@ -2123,6 +2142,9 @@ Matteo`;
       alert('Inserisci un prezzo valido.');
       return;
     }
+    const riga = contantiTutti.find(x => x.id === id);
+    if (riga && doppioniContanti(riga).some(x => x.stato !== 'in_attesa')
+        && !confirm(`${riga.nome} ${riga.cognome} ha già un'altra richiesta pagata per questa serata. Attivo anche questo QR?`)) return;
     const { error } = await sb.from('pagamenti_contanti').update({ prezzo, stato: 'confermato' }).eq('id', id);
     if (error) {
       alert('Errore nella conferma: ' + error.message);
