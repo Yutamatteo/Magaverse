@@ -3,6 +3,8 @@
 // il QR saltafila Magaverse, NON ancora attivo: lo staff lo attiva dal pannello
 // (scheda Saltafila) quando riceve il pagamento. Al bar lo scanner lo riconosce
 // con valida_saltafila; all'ingresso non vale come biglietto.
+// Se la riga nasce già con stato 'attivo' (inserita dallo staff per chi ha pagato),
+// l'email dice che il pagamento è ricevuto e il QR è attivo.
 //
 // Deploy: supabase functions deploy invia-email-saltafila --no-verify-jwt
 // Webhook: trigger "invia-email-saltafila" su public.saltafila (insert), stesso
@@ -22,10 +24,16 @@ function esc(v: unknown): string {
 }
 
 function email(row: any, qr: string) {
-  const html = `
-  <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;background:#070405;color:#F6EFE4;padding:32px 24px;border-radius:16px;border:1px solid #3A0309">
-    <p style="letter-spacing:2px;font-size:12px;color:#E9C77B;margin:0 0 6px">MAGAVERSE · MAGA GALA 31.12</p>
-    <h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;margin:0 0 18px;color:#F6EFE4">Il tuo saltafila</h1>
+  const testo = row.stato === "attivo"
+    ? `
+    <p style="font-size:15px;line-height:1.6;margin:0 0 14px">
+      Ciao <strong>${esc(row.nome)}</strong>, abbiamo ricevuto il pagamento del tuo saltafila per il Maga Gala:
+      una fila dedicata al bar per tutta la notte.
+    </p>
+    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">
+      Qui sotto c'è il tuo QR Magaverse: <strong>è già attivo</strong>. Al bar basta mostrarlo.
+    </p>`
+    : `
     <p style="font-size:15px;line-height:1.6;margin:0 0 14px">
       Ciao <strong>${esc(row.nome)}</strong>, abbiamo ricevuto la tua richiesta per il saltafila del Maga Gala:
       una fila dedicata al bar per tutta la notte, a 20 € in prevendita.
@@ -33,7 +41,11 @@ function email(row: any, qr: string) {
     <p style="font-size:15px;line-height:1.6;margin:0 0 20px">
       Qui sotto c'è il tuo QR Magaverse: <strong>non è ancora attivo</strong>. Ti contattiamo noi per il pagamento
       e, appena lo riceviamo, lo attiviamo. Poi al bar basta mostrarlo.
-    </p>
+    </p>`;
+  const html = `
+  <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;background:#070405;color:#F6EFE4;padding:32px 24px;border-radius:16px;border:1px solid #3A0309">
+    <p style="letter-spacing:2px;font-size:12px;color:#E9C77B;margin:0 0 6px">MAGAVERSE · MAGA GALA 31.12</p>
+    <h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;margin:0 0 18px;color:#F6EFE4">Il tuo saltafila</h1>${testo}
     <div style="background:#1a0d0f;border:1px solid #8E0B16;border-radius:14px;padding:20px;text-align:center">
       <img src="${qr}" width="220" height="220" alt="QR saltafila" style="display:block;margin:0 auto 16px;border-radius:8px" />
       <p style="font-size:12px;color:#c9bcae;margin:0 0 4px">Saltafila a nome di</p>
