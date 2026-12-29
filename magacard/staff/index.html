@@ -110,6 +110,7 @@
   .chip-stato.usato { background: var(--mc-violet-soft); color: var(--mc-violet); }
 
   .contanti-azioni { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .mc-row .info span.avviso-doppione { color:#FFC46B; font-weight:600; }
   .contanti-azioni input { width:84px; margin:0; padding:9px 10px; font-size:12px; }
   .contanti-azioni button { width:auto; margin:0; padding:9px 14px; font-size:12px; white-space:nowrap; }
 
@@ -1999,19 +2000,20 @@ Matteo`;
   // Il modulo può arrivare due volte (il cliente riprova quando la rete è lenta) e ogni riga ha il
   // suo QR. Doppione = stesso nome e cognome e in più stesso telefono o stessa email: con un numero
   // solo si possono iscrivere amici diversi, e quelli non sono doppioni.
-  const testoPiano = (v) => String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
-  function doppioniContanti(r) {
+  const testoPiano = (v) => String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘`´]/g, '').replace(/\s+/g, ' ');
+  const telPiano = (v) => String(v || '').replace(/\D/g, '').replace(/^0039/, '').replace(/^39(?=\d{9,10}$)/, '');
+  function doppioniContanti(r, righe = contantiTutti) {
     const nome = testoPiano(`${r.nome} ${r.cognome}`);
-    const tel = String(r.telefono || '').replace(/\D/g, '').slice(-10);
+    const tel = telPiano(r.telefono);
     const email = testoPiano(r.email);
-    return contantiTutti.filter(x => x.id !== r.id && x.serata === r.serata && testoPiano(`${x.nome} ${x.cognome}`) === nome
-      && ((tel.length >= 8 && String(x.telefono || '').replace(/\D/g, '').slice(-10) === tel) || (email && testoPiano(x.email) === email)));
+    return righe.filter(x => x.id !== r.id && x.serata === r.serata && testoPiano(`${x.nome} ${x.cognome}`) === nome
+      && ((tel.length >= 8 && telPiano(x.telefono) === tel) || (email && testoPiano(x.email) === email)));
   }
   function htmlDoppioneContanti(r) {
     const altri = doppioniContanti(r);
     if (!altri.length) return '';
     const pagato = altri.some(x => x.stato !== 'in_attesa');
-    return `<span>⚠️ Possibile doppione: ${altri.length === 1 ? 'c\'è un\'altra richiesta' : `ci sono altre ${altri.length} richieste`} della stessa persona${pagato ? ', già pagata' : ''}.</span>`;
+    return `<span class="avviso-doppione">⚠️ Possibile doppione: ${altri.length === 1 ? 'c\'è un\'altra richiesta' : `ci sono altre ${altri.length} richieste`} della stessa persona${pagato ? ', già pagata' : ''}.</span>`;
   }
 
   async function caricaContanti() {
@@ -2143,7 +2145,10 @@ Matteo`;
       return;
     }
     const riga = contantiTutti.find(x => x.id === id);
-    if (riga && doppioniContanti(riga).some(x => x.stato !== 'in_attesa')
+    // rilegge le richieste: un altro admin può aver attivato il gemello da quando l'elenco è aperto
+    const { data: adesso } = riga ? await sb.from('pagamenti_contanti')
+      .select('id, nome, cognome, email, telefono, stato, serata').eq('serata', riga.serata) : {};
+    if (riga && doppioniContanti(riga, adesso || contantiTutti).some(x => x.stato !== 'in_attesa')
         && !confirm(`${riga.nome} ${riga.cognome} ha già un'altra richiesta pagata per questa serata. Attivo anche questo QR?`)) return;
     const { error } = await sb.from('pagamenti_contanti').update({ prezzo, stato: 'confermato' }).eq('id', id);
     if (error) {
