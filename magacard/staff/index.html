@@ -346,7 +346,7 @@
          1ª release dalla pagina del Maga Gala (da ricontattare finché non c'è il link di Posto Riservato)
          e chi ha chiesto informazioni sugli alloggi. Solo lettura ed esportazione in Excel. -->
     <div id="vista-galarichieste" class="hidden">
-      <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), richieste delle release (1ª a 50 €, 2ª a 55 €, 3ª a 60 €) e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
+      <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), richieste delle release (1ª a 50 €, 2ª a 55 €, 3ª a 60 €, 4ª a 70 € dal 31/12) e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-galarichieste" placeholder="Cerca per nome, email, telefono o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-tipo-galarichieste" style="margin-bottom:0;" aria-label="Tipo di richiesta">
@@ -357,6 +357,7 @@
           <option value="release_1">1ª release (50 €)</option>
           <option value="release_2">2ª release (55 €)</option>
           <option value="release_3">3ª release (60 €)</option>
+          <option value="release_4">4ª release (70 €)</option>
           <option value="alloggi">Alloggi</option>
         </select>
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-letto-galarichieste" style="margin-bottom:0;" aria-label="Letto o da leggere">
@@ -1776,25 +1777,27 @@ Lì trovi anche la planimetria della villa, piano per piano.
   }
   window.salvaEtichetta = salvaEtichetta;
 
-  // Messaggio WhatsApp per chi ha lasciato i dati per il biglietto (3ª release a 60 €, aperta il 30/12)
+  // Messaggio WhatsApp per chi ha lasciato i dati per il biglietto (4ª release a 70 €, apre a mezzanotte tra il 30 e il 31/12)
   const LINK_GALA_RELEASE = 'https://www.postoriservato.it/biglietti/maga-gala-capodanno-da-sogno-31-dicembre-2026-magazzeno-pontecagnano-pontecagnano-35489.html';
   function inListaAttesaGala(r) {
     return r.tipo === 'release' || (r.tipo === 'community' && r.community === false);
   }
+  const APERTURA_RELEASE_4 = Date.parse('2026-12-31T00:00:00+01:00');
   function messaggioReleaseGala(r) {
+    const aperta = Date.now() >= APERTURA_RELEASE_4;
     const primo = String(r.nome || '').trim().split(/\s+/)[0] || '';
     const nome = primo ? primo.charAt(0).toUpperCase() + primo.slice(1).toLowerCase() : '';
     return `Ciao${nome ? ' ' + nome : ''}, sono Matteo di Magaparty 👋
 
-Avevi lasciato i tuoi dati per il biglietto del *Maga Gala*: ti scrivo per dirti che la 1ª e la 2ª release sono sold out, ma è aperta la 3ª!
+Avevi lasciato i tuoi dati per il biglietto del *Maga Gala*: ti scrivo per dirti che le prime tre release sono sold out, ma ${aperta ? 'è aperta la 4ª' : 'stanotte a mezzanotte apre la 4ª'}!
 
-Il biglietto della 3ª release costa *60 €* e lo prendi qui, su Posto Riservato:
+Il biglietto della 4ª release costa *70 €* e lo prendi qui, su Posto Riservato${aperta ? '' : ', da mezzanotte'}:
 👉 ${LINK_GALA_RELEASE}
 
 📍 Giovedì 31.12, dalle 23, in Via Maiori 1 a Magazzeno
 🍸 Open bar fino alle 5, fuochi d'artificio e brindisi a mezzanotte
 
-I posti della 3ª release sono limitati.
+I posti della 4ª release sono limitati.
 
 Tutte le info: https://www.magaverse.it/magaparty/magagala.html
 
@@ -1804,7 +1807,7 @@ Matteo`;
   function tipoGala(r) {
     if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa';
     if (r.tipo === 'release') {
-      const n = r.release || 1, prezzo = { 1: 50, 2: 55, 3: 60 }[n];
+      const n = r.release || 1, prezzo = { 1: 50, 2: 55, 3: 60, 4: 70 }[n];
       return `${n}ª release${prezzo ? ` (${prezzo} €)` : ''}`;
     }
     return 'Alloggi' + (r.numero_persone ? ' · ' + r.numero_persone + ' persone' : '');
@@ -1837,6 +1840,8 @@ Matteo`;
     else if (l === 'da_leggere') items = items.filter(r => r.stato !== 'letto');
     return items;
   }
+  // a mezzanotte il messaggio WhatsApp cambia: chi ha il pannello aperto lo riceve aggiornato
+  if (Date.now() < APERTURA_RELEASE_4) setTimeout(() => { if (galaRichiesteTutte.length) disegnaGalaRichieste(); }, APERTURA_RELEASE_4 - Date.now() + 500);
   function disegnaGalaRichieste() {
     const items = filtraGalaRichieste();
     const lista = document.getElementById('lista-galarichieste');
