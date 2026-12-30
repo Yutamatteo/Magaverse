@@ -2,6 +2,8 @@
 // pagamenti_contanti (modulo "paga in contanti"). Invia UNA sola email, al
 // cliente: il QR d'ingresso, con l'avviso che non è ancora attivo finché lo
 // staff non conferma il pagamento in contanti dal pannello.
+// Se la riga nasce già con stato 'confermato' (email rimandata a chi ha pagato),
+// l'email del Gala dice che il pagamento è ricevuto e il QR è attivo.
 //
 // Ogni richiesta ha una serata (colonna `serata`): il testo dell'email
 // cambia di conseguenza. Oggi il modulo pubblico accetta solo il Maga Gala
@@ -44,11 +46,13 @@ function emailGala(row: any, qrImageUrl: string) {
   const wa = `https://wa.me/${WHATSAPP}?text=${
     encodeURIComponent(`Ciao! Ho fatto la richiesta per il Maga Gala in contanti a nome ${row.nome} ${row.cognome}.`)
   }`;
-  const html = `
-  <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;background:#070405;color:#F6EFE4;padding:32px 24px;border-radius:16px;border:1px solid #3A0309">
-    <p style="letter-spacing:2px;font-size:12px;color:#E9C77B;margin:0 0 6px">MAGA GALA · CAPODANNO 31.12</p>
-    <h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;margin:0 0 18px;color:#F6EFE4">Il tuo QR d'ingresso</h1>
-
+  const testo = row.stato === "confermato"
+    ? `
+    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">
+      Ciao <strong>${esc(row.nome)}</strong>, abbiamo ricevuto il tuo pagamento per il Maga Gala, giovedì 31 dicembre dalle 23 in Via Maiori 1, Magazzeno.
+      Ecco il QR da mostrare all'ingresso: <strong>è già attivo</strong>.
+    </p>`
+    : `
     <p style="font-size:15px;line-height:1.6;margin:0 0 14px">
       Ciao <strong>${esc(row.nome)}</strong>, abbiamo ricevuto la tua richiesta per il Maga Gala, giovedì 31 dicembre dalle 23 in Via Maiori 1, Magazzeno.
       Ecco il QR da mostrare all'ingresso: <strong>non è ancora attivo</strong>. Lo attiviamo appena completi il
@@ -56,7 +60,11 @@ function emailGala(row: any, qrImageUrl: string) {
     </p>
     <p style="font-size:15px;line-height:1.6;margin:0 0 20px">
       Prezzo e pagamento li concordiamo su WhatsApp: se non ti abbiamo ancora scritto, scrivici tu.
-    </p>
+    </p>`;
+  const html = `
+  <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;background:#070405;color:#F6EFE4;padding:32px 24px;border-radius:16px;border:1px solid #3A0309">
+    <p style="letter-spacing:2px;font-size:12px;color:#E9C77B;margin:0 0 6px">MAGA GALA · CAPODANNO 31.12</p>
+    <h1 style="font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;margin:0 0 18px;color:#F6EFE4">Il tuo QR d'ingresso</h1>${testo}
     <p style="margin:0 0 22px">
       <a href="${wa}" style="display:inline-block;background:#E0182B;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:999px">Scrivici su WhatsApp</a>
     </p>
