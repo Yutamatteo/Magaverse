@@ -168,6 +168,15 @@ body.gv {
   border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer;
   transition: background-color .3s cubic-bezier(.83,0,.17,1), transform .3s cubic-bezier(.83,0,.17,1);
 }
+/* cinque fasce: sul telefono quella da comprare prende tutta la riga */
+.gv .release-cinque { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 900px; }
+.gv .release [hidden], .gv .biglietti-intro[hidden] { display: none; }
+.release-in-arrivo { border-color: var(--oro) !important; }
+.release-in-arrivo small { display: block; margin-top: 6px; font-size: 14px; font-style: italic; color: rgba(246,240,238,.85); }
+@media (max-width: 760px) {
+  .gv .release-cinque { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gv .release-cinque > :is(.release-aperta, .release-in-arrivo) { grid-column: 1 / -1; }
+}
 .release-scelta small { display: block; margin-top: 6px; font-size: 14px; font-style: italic; color: rgba(246,240,238,.7); }
 .release-scelta:hover { background: rgba(156,140,224,.12); }
 .release-scelta:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
