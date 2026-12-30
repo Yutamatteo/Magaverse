@@ -226,7 +226,7 @@
       }).then(function (r) {
         br.disabled = false; br.textContent = etr;
         r = r || {};
-        if (r.errore === 'chiusa') return mr.sbaglio(null, 'La 4ª release non è ancora aperta: apre a mezzanotte.');
+        if (r.errore === 'chiusa') return mr.sbaglio(null, 'In questo momento i biglietti sono esauriti.');
         if (r.errore === 'troppi') return mr.sbaglio(null, 'Troppe richieste in questo momento: riprova tra un minuto.');
         if (r.errore === 'eta') return mr.sbaglio(mr.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
         if (r.errore) return mr.sbaglio(null, 'Controlla i dati e riprova.');
@@ -250,7 +250,7 @@
     });
   }
 
-  /* release che apre a un'ora precisa (data-apertura): fino ad allora si vede "Apre a mezzanotte", poi il pulsante.
+  /* release che esce da sola (data-apertura): fino ad allora si vedono solo quelle esaurite, senza annunci.
      Vale anche per chi ha la pagina aperta. L'orario lo controlla comunque il server (gala_config, release_dal) */
   var lista = document.querySelector('.release[data-apertura]');
   if (lista) {
