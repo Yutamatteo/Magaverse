@@ -306,7 +306,7 @@
          cliente e confermano il pagamento: solo allora il QR già inviato
          via email diventa scansionabile all'ingresso. -->
     <div id="vista-contanti" class="hidden">
-      <p class="vista-intro">Chi ha chiesto il biglietto in contanti dal link mandato in chat. Quando ricevi i soldi metti il prezzo e premi <b>Conferma pagamento</b>: solo allora il QR arrivato per email vale all'ingresso.</p>
+      <p class="vista-intro">Chi ha chiesto il biglietto in contanti dal link mandato in chat. Quando ricevi i soldi metti il prezzo (0 per un omaggio) e premi <b>Conferma pagamento</b>: solo allora il QR arrivato per email vale all'ingresso.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-contanti" placeholder="Cerca per nome, telefono, invitato da o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-serata-contanti" style="margin-bottom:0;" aria-label="Serata">
@@ -913,7 +913,7 @@
         const r = contanti.data[0];
         html = `<div class="nome">${esc(r.nome)} ${esc(r.cognome)}</div>
                 <div class="esito ok">✓ Accesso consentito (pagamento in contanti)</div>
-                ${r.prezzo != null ? `<p style="margin-top:8px; font-size:14px;">Prezzo pagato: €${esc(r.prezzo)}</p>` : ''}`;
+                ${r.prezzo != null ? `<p style="margin-top:8px; font-size:14px;">${eOmaggio(r.prezzo) ? 'Omaggio' : 'Prezzo pagato: €' + esc(r.prezzo)}</p>` : ''}`;
       } else if (cEsito === 'gia_usato') {
         const r = contanti.data[0];
         html = `<div class="nome">${esc(r.nome)} ${esc(r.cognome)}</div>
@@ -1901,6 +1901,14 @@ Matteo`;
   // Richieste del saltafila del Maga Gala. Tutto lo staff con la scheda vede l'elenco; solo
   // admin/superadmin attivano il QR quando ricevono il pagamento (anche lato RLS).
   const PREZZO_SALTAFILA = 20;
+
+  // Prezzo scritto a mano in Saltafila e Contanti: 0 vale (omaggio), casella vuota o testo no (null)
+  function leggiPrezzo(valore) {
+    const testo = String(valore || '').replace(/[€\s]/g, '').replace(',', '.');
+    return /^\d+(\.\d{1,2})?$/.test(testo) ? Number(testo) : null;
+  }
+  const eOmaggio = (prezzo) => prezzo != null && Number(prezzo) === 0;
+
   let saltafilaTutti = [];
 
   async function caricaSaltafila() {
@@ -1940,7 +1948,7 @@ Matteo`;
         <div class="info">
           <b>${esc(r.nome)} ${esc(r.cognome)}</b>${chip(r)}
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
-          <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}${r.prezzo != null ? ' · Pagato €' + esc(r.prezzo) : ''}</span>
+          <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}${r.prezzo != null ? (eOmaggio(r.prezzo) ? ' · Omaggio' : ' · Pagato €' + esc(r.prezzo)) : ''}</span>
           ${htmlEtichetta('saltafila', r)}
         </div>
         ${puoModificare && r.stato === 'in_attesa' ? `
@@ -1956,9 +1964,9 @@ Matteo`;
 
   window.attivaSaltafila = async (id) => {
     const input = document.getElementById(`prezzo-saltafila-${id}`);
-    const prezzo = parseFloat((input.value || '').trim().replace(',', '.'));
-    if (!prezzo || isNaN(prezzo) || prezzo <= 0) {
-      alert('Inserisci un prezzo valido.');
+    const prezzo = leggiPrezzo(input.value);
+    if (prezzo === null) {
+      alert('Inserisci un prezzo valido (0 per un omaggio).');
       return;
     }
     const { data, error } = await sb.from('saltafila')
@@ -2051,7 +2059,7 @@ Matteo`;
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
           <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}</span>
           ${r.invitato_da ? `<span>Invitato da: <b>${esc(r.invitato_da)}</b></span>` : ''}
-          ${!puoModificare && r.prezzo != null ? `<span>Prezzo: €${esc(r.prezzo)}</span>` : ''}
+          ${!puoModificare && r.prezzo != null ? `<span>${eOmaggio(r.prezzo) ? 'Omaggio' : 'Prezzo: €' + esc(r.prezzo)}</span>` : ''}
           ${htmlEtichetta('contanti', r)}
         </div>
         ${puoModificare || r.stato === 'confermato' ? `
@@ -2102,9 +2110,9 @@ Matteo`;
   // effettivamente il pagamento (che invece abilita il QR).
   window.salvaPrezzoContanti = async (id) => {
     const input = document.getElementById(`prezzo-contanti-${id}`);
-    const prezzo = parseFloat((input.value || '').trim().replace(',', '.'));
-    if (!prezzo || isNaN(prezzo) || prezzo <= 0) {
-      alert('Inserisci un prezzo valido.');
+    const prezzo = leggiPrezzo(input.value);
+    if (prezzo === null) {
+      alert('Inserisci un prezzo valido (0 per un omaggio).');
       return;
     }
     const { error } = await sb.from('pagamenti_contanti').update({ prezzo }).eq('id', id);
@@ -2119,9 +2127,9 @@ Matteo`;
   // all'ingresso. Mostrato solo per le richieste ancora "in attesa".
   window.confermaPagamentoContanti = async (id) => {
     const input = document.getElementById(`prezzo-contanti-${id}`);
-    const prezzo = parseFloat((input.value || '').trim().replace(',', '.'));
-    if (!prezzo || isNaN(prezzo) || prezzo <= 0) {
-      alert('Inserisci un prezzo valido.');
+    const prezzo = leggiPrezzo(input.value);
+    if (prezzo === null) {
+      alert('Inserisci un prezzo valido (0 per un omaggio).');
       return;
     }
     const { error } = await sb.from('pagamenti_contanti').update({ prezzo, stato: 'confermato' }).eq('id', id);
