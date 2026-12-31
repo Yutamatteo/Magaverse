@@ -226,6 +226,7 @@
       }).then(function (r) {
         br.disabled = false; br.textContent = etr;
         r = r || {};
+        if (r.errore === 'chiusa') return mr.sbaglio(null, 'In questo momento i biglietti sono esauriti.');
         if (r.errore === 'troppi') return mr.sbaglio(null, 'Troppe richieste in questo momento: riprova tra un minuto.');
         if (r.errore === 'eta') return mr.sbaglio(mr.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
         if (r.errore) return mr.sbaglio(null, 'Controlla i dati e riprova.');
@@ -247,6 +248,23 @@
         mr.sbaglio(null, e && e.lento ? LENTO : 'Invio non riuscito: riprova tra poco.');
       });
     });
+  }
+
+  /* release che esce da sola (data-apertura): fino ad allora si vedono solo quelle esaurite, senza annunci.
+     Vale anche per chi ha la pagina aperta. L'orario lo controlla comunque il server (gala_config, release_dal) */
+  var lista = document.querySelector('.release[data-apertura]');
+  if (lista) {
+    var apertura = Date.parse(lista.getAttribute('data-apertura')), timer = 0;
+    var aggiornaApertura = function () {
+      clearTimeout(timer);
+      var manca = apertura - Date.now(), aperta = manca <= 0;
+      [].forEach.call(document.querySelectorAll('[data-prima-apertura]'), function (x) { x.hidden = aperta; });
+      [].forEach.call(document.querySelectorAll('[data-dopo-apertura]'), function (x) { x.hidden = !aperta; });
+      if (!aperta) timer = setTimeout(aggiornaApertura, Math.min(manca + 200, 60000));
+    };
+    aggiornaApertura();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) aggiornaApertura(); });
+    window.addEventListener('pageshow', aggiornaApertura);
   }
 
   /* fasce di prezzo: toccandone una si apre solo il suo modulo e la pagina ci arriva */
