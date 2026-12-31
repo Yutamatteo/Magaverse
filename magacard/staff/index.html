@@ -71,6 +71,13 @@
     details.tab-archivio { padding-top: 6px; }
     .tabs { margin-bottom: 12px; }
   }
+  /* quanti sono entrati: striscia sopra lo scanner */
+  .ingressi { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; padding:10px 12px; border-radius:12px; background: var(--mc-cyan-soft); position:relative; z-index:1; }
+  .ingressi p { margin:0; font-size:14px; line-height:1.4; color:var(--mc-text); }
+  .ingressi p b { font-size:22px; color:var(--mc-cyan); font-variant-numeric:tabular-nums; }
+  .ingressi small { display:block; font-size:12.5px; color:var(--mc-muted); }
+  .ingressi button { flex:none; width:auto; margin:0; padding:10px 12px; min-height:44px; font-size:12.5px; }
+
   .vista-intro { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--mc-border-soft); color: var(--mc-muted); font-size: 13.5px; line-height: 1.5; }
   .vista-intro b { color: var(--mc-text); }
   /* barra dei filtri: ricerca su tutta la riga, sotto i filtri affiancati e Esporta Excel */
@@ -219,6 +226,10 @@
 
     <!-- VISTA SCANNER -->
     <div id="vista-scanner">
+      <div class="ingressi hidden" id="ingressi">
+        <p><span id="ingressi-testo">Conto gli ingressi...</span><small id="ingressi-nota"></small></p>
+        <button class="btn-ghost" id="btn-ingressi-lista">Vedi chi</button>
+      </div>
       <div id="scan-area">
         <p class="mc-sub" style="margin-bottom:8px;">Inquadra il QR: biglietto in contanti, saltafila o prenotazione.</p>
         <div id="qr-reader"></div>
@@ -317,6 +328,8 @@
           <option value="tutti">Tutti</option>
           <option value="non_pagato">Non pagato</option>
           <option value="pagato">Pagato</option>
+          <option value="entrato">Già entrati</option>
+          <option value="da_entrare">Pagato, non entrati</option>
         </select>
         <button class="btn-ghost" id="btn-esporta-excel-contanti" style="width:auto; margin:0; padding:12px 16px; white-space:nowrap;">Esporta Excel</button>
       </div>
@@ -566,6 +579,39 @@
     } catch (e) { /* i contatori sono un aiuto: se non arrivano le schede funzionano lo stesso */ }
   }
 
+  // Quante persone sono entrate stasera: biglietti in contanti passati allo scanner o col check-in a
+  // mano. Posto Riservato si controlla sulla sua app e qui non si vede. Il bar non legge questi dati.
+  async function aggiornaIngressi() {
+    const box = document.getElementById('ingressi');
+    const vede = ['ingresso', 'admin', 'superadmin'].includes(ruolo) && modalitaScanner !== 'bar';
+    box.classList.toggle('hidden', !vede);
+    if (!vede) return;
+    const testo = document.getElementById('ingressi-testo'), nota = document.getElementById('ingressi-nota');
+    try {
+      const [entrati, pagati] = await Promise.all([
+        sb.from('pagamenti_contanti').select('used_at', { count: 'exact' }).eq('serata', 'maga-gala-2026').eq('stato', 'usato').order('used_at', { ascending: false }).limit(1),
+        sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').in('stato', ['confermato', 'usato']),
+      ]);
+      if (entrati.error || pagati.error) throw entrati.error || pagati.error;
+      const ultimo = entrati.data?.[0]?.used_at;
+      const ora = ultimo ? new Date(ultimo).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }) : '';
+      testo.innerHTML = `<b>${Number(entrati.count)}</b> entrat${entrati.count === 1 ? 'o' : 'i'} su ${Number(pagati.count)} pagati in contanti`;
+      nota.textContent = (ora ? `Ultimo ingresso alle ${ora}. ` : '') + 'Senza Posto Riservato.';
+    } catch (e) {
+      nota.textContent = 'Conteggio non aggiornato: controlla la connessione.';
+    }
+  }
+  // più telefoni all'ingresso: il numero si aggiorna da solo mentre lo scanner è aperto
+  setInterval(() => {
+    if (!document.hidden && !panel.classList.contains('hidden') && !vistaScanner.classList.contains('hidden')) aggiornaIngressi();
+  }, 30000);
+  document.getElementById('btn-ingressi-lista').addEventListener('click', () => {
+    document.getElementById('filtro-serata-contanti').value = 'maga-gala-2026';
+    document.getElementById('filtro-stato-contanti').value = 'entrato';
+    document.getElementById('search-contanti').value = '';
+    document.getElementById('tab-contanti').click();
+  });
+
   document.querySelectorAll('#mode-picker button').forEach(btn => {
     btn.addEventListener('click', () => {
       const soloGestione = btn.dataset.mode === 'gestione';
@@ -741,6 +787,7 @@
 
   // ============================== SCANNER ==============================
   function avviaScanner() {
+    aggiornaIngressi();
     scanArea.classList.remove('hidden');
     resultArea.classList.add('hidden');
     html5QrCode = new Html5Qrcode('qr-reader');
@@ -915,6 +962,7 @@
         html = `<div class="nome">${esc(r.nome)} ${esc(r.cognome)}</div>
                 <div class="esito ok">✓ Accesso consentito (pagamento in contanti)</div>
                 ${r.prezzo != null ? `<p style="margin-top:8px; font-size:14px;">${eOmaggio(r.prezzo) ? 'Omaggio' : 'Prezzo pagato: €' + esc(r.prezzo)}</p>` : ''}`;
+        aggiornaIngressi();
       } else if (cEsito === 'gia_usato') {
         const r = contanti.data[0];
         html = `<div class="nome">${esc(r.nome)} ${esc(r.cognome)}</div>
@@ -2035,6 +2083,8 @@ Matteo`;
       : contantiTutti;
     if (stato === 'non_pagato') filtrati = filtrati.filter(r => r.stato === 'in_attesa');
     else if (stato === 'pagato') filtrati = filtrati.filter(r => r.stato === 'confermato' || r.stato === 'usato');
+    else if (stato === 'entrato') filtrati = filtrati.filter(r => r.stato === 'usato');
+    else if (stato === 'da_entrare') filtrati = filtrati.filter(r => r.stato === 'confermato');
     return filtrati;
   }
 
