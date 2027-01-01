@@ -830,9 +830,9 @@
     return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
   }
 
-  // Chiamata non arrivata in fondo (rete assente, server che non risponde): supabase-js non mette un codice.
-  // Gli errori del database invece ce l'hanno, e riprovare non servirebbe.
-  const senzaRete = (errore) => !!errore && !errore.code;
+  // Un controllo fallito (rete assente, server in difficoltà, sessione scaduta) non dice se il QR vale.
+  // Se la risposta si è persa dopo la registrazione, al secondo tentativo il QR risulta già usato.
+  const CONTROLLO_FALLITO = '<div class="esito errore">Controllo non riuscito, riprova. Se continua, o se ora risulta già usato, avvisa un responsabile.</div>';
 
   async function gestisciIngresso(codice) {
     resultArea.classList.remove('hidden');
@@ -1002,10 +1002,10 @@
     const esito = data?.[0]?.esito;
 
     let html = '';
-    // se un controllo di prima è saltato per la rete non si può dire "non riconosciuto": chi ha pagato va riscansionato
-    const saltato = [marea, ultimaOnda, tardeo, battigia, contanti, sf].some(x => senzaRete(x.error));
+    // se uno dei controlli di prima è fallito non si può dire "non riconosciuto": chi ha pagato va riscansionato
+    const saltato = [marea, ultimaOnda, tardeo, battigia, contanti, sf].some(x => x.error);
     if (error || !esito || (esito === 'card_non_trovata' && saltato)) {
-      html = `<div class="esito errore">Errore di connessione, riprova.</div>`;
+      html = CONTROLLO_FALLITO;
     } else if (esito === 'card_non_trovata') {
       html = `<div class="esito errore">Codice non riconosciuto (né Marea, né Ultima Onda, né Tardeo, né Battigia, né Contanti, né MagaCard).</div>`;
     } else if (esito === 'gia_timbrato_oggi') {
@@ -1054,9 +1054,9 @@
     const { data, error } = await sb.rpc('cerca_card', { p_card_code: cardCode });
     const risultato = data?.[0];
 
-    // senza rete non si può dire se il QR vale: chi ha pagato il saltafila non va respinto
-    if (error || (senzaRete(sf.error) && !risultato)) {
-      resultArea.innerHTML = `<div class="result-card"><div class="esito errore">Errore di connessione, riprova.</div></div>
+    // con un controllo fallito non si può dire "non trovata": chi ha pagato il saltafila non va respinto
+    if (error || (sf.error && !risultato)) {
+      resultArea.innerHTML = `<div class="result-card">${CONTROLLO_FALLITO}</div>
         <button class="btn-primary" id="btn-prossima" style="margin-top:16px;">Scansiona la prossima</button>`;
       document.getElementById('btn-prossima').addEventListener('click', prossimaScan);
       return;
