@@ -830,6 +830,10 @@
     return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
   }
 
+  // Chiamata non arrivata in fondo (rete assente, server che non risponde): supabase-js non mette un codice.
+  // Gli errori del database invece ce l'hanno, e riprovare non servirebbe.
+  const senzaRete = (errore) => !!errore && !errore.code;
+
   async function gestisciIngresso(codice) {
     resultArea.classList.remove('hidden');
     resultArea.innerHTML = `<div class="result-card"><div class="esito">Verifica in corso...</div></div>`;
@@ -998,7 +1002,9 @@
     const esito = data?.[0]?.esito;
 
     let html = '';
-    if (error || !esito) {
+    // se un controllo di prima è saltato per la rete non si può dire "non riconosciuto": chi ha pagato va riscansionato
+    const saltato = [marea, ultimaOnda, tardeo, battigia, contanti, sf].some(x => senzaRete(x.error));
+    if (error || !esito || (esito === 'card_non_trovata' && saltato)) {
       html = `<div class="esito errore">Errore di connessione, riprova.</div>`;
     } else if (esito === 'card_non_trovata') {
       html = `<div class="esito errore">Codice non riconosciuto (né Marea, né Ultima Onda, né Tardeo, né Battigia, né Contanti, né MagaCard).</div>`;
@@ -1048,7 +1054,15 @@
     const { data, error } = await sb.rpc('cerca_card', { p_card_code: cardCode });
     const risultato = data?.[0];
 
-    if (error || !risultato || risultato.stato !== 'attiva') {
+    // senza rete non si può dire se il QR vale: chi ha pagato il saltafila non va respinto
+    if (error || (senzaRete(sf.error) && !risultato)) {
+      resultArea.innerHTML = `<div class="result-card"><div class="esito errore">Errore di connessione, riprova.</div></div>
+        <button class="btn-primary" id="btn-prossima" style="margin-top:16px;">Scansiona la prossima</button>`;
+      document.getElementById('btn-prossima').addEventListener('click', prossimaScan);
+      return;
+    }
+
+    if (!risultato || risultato.stato !== 'attiva') {
       resultArea.innerHTML = `<div class="result-card"><div class="esito errore">Card non trovata o non ancora attiva.</div></div>
         <button class="btn-primary" id="btn-prossima" style="margin-top:16px;">Scansiona la prossima</button>`;
       document.getElementById('btn-prossima').addEventListener('click', prossimaScan);
@@ -1962,6 +1976,9 @@ Matteo`;
     return /^\d+(\.\d{1,2})?$/.test(testo) ? Number(testo) : null;
   }
   const eOmaggio = (prezzo) => prezzo != null && Number(prezzo) === 0;
+  // Uno 0 battuto per sbaglio attiverebbe il QR di chi non ha pagato: si chiede conferma
+  const confermaOmaggio = (prezzo, r) => !eOmaggio(prezzo)
+    || confirm(`Prezzo 0 €: attivo il QR${r ? ` di ${r.nome} ${r.cognome}` : ''} come omaggio, senza pagamento?`);
 
   let saltafilaTutti = [];
 
@@ -1995,7 +2012,7 @@ Matteo`;
     }
     const puoModificare = ruolo === 'admin' || ruolo === 'superadmin';
     const chip = (r) => r.stato === 'attivo'
-      ? `<span class="chip-stato confermato">Pagato · QR attivo${r.usi ? ' · ' + esc(r.usi) + ' al bar' : ''}</span>`
+      ? `<span class="chip-stato confermato">${eOmaggio(r.prezzo) ? 'Omaggio' : 'Pagato'} · QR attivo${r.usi ? ' · ' + esc(r.usi) + ' al bar' : ''}</span>`
       : (r.stato === 'annullato' ? '<span class="chip-stato usato">Annullato</span>' : '<span class="chip-stato in-attesa">Da pagare</span>');
     lista.innerHTML = items.map(r => `
       <div class="mc-row" data-id="${esc(r.id)}">
@@ -2023,6 +2040,7 @@ Matteo`;
       alert('Inserisci un prezzo valido (0 per un omaggio).');
       return;
     }
+    if (!confermaOmaggio(prezzo, saltafilaTutti.find(x => x.id === id))) return;
     const { data, error } = await sb.from('saltafila')
       .update({ prezzo, stato: 'attivo', attivato_il: new Date().toISOString() })
       .eq('id', id).eq('stato', 'in_attesa')
@@ -2053,8 +2071,8 @@ Matteo`;
     return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  function statoChipContanti(stato) {
-    if (stato === 'confermato') return '<span class="chip-stato confermato">Pagato · QR attivo</span>';
+  function statoChipContanti(stato, prezzo) {
+    if (stato === 'confermato') return `<span class="chip-stato confermato">${eOmaggio(prezzo) ? 'Omaggio' : 'Pagato'} · QR attivo</span>`;
     if (stato === 'usato') return '<span class="chip-stato usato">Ingresso effettuato</span>';
     return '<span class="chip-stato in-attesa">In attesa di pagamento</span>';
   }
@@ -2130,7 +2148,7 @@ Matteo`;
     lista.innerHTML = items.map(r => `
       <div class="mc-row" data-id="${esc(r.id)}">
         <div class="info">
-          <b>${esc(r.nome)} ${esc(r.cognome)}</b>${statoChipContanti(r.stato)}
+          <b>${esc(r.nome)} ${esc(r.cognome)}</b>${statoChipContanti(r.stato, r.prezzo)}
           <span>${esc(r.telefono || '—')} · ${esc(r.email || '—')}</span>
           <span>Nata/o il ${esc(formatDataContanti(r.data_nascita))}${r.instagram ? ' · IG: ' + esc(r.instagram) : ''}</span>
           ${r.invitato_da ? `<span>Invitato da: <b>${esc(r.invitato_da)}</b></span>` : ''}
@@ -2171,7 +2189,7 @@ Matteo`;
       'Instagram': r.instagram || '',
       'Invitato da': r.invitato_da || '',
       'Etichetta': r.etichetta || '',
-      'Stato': r.stato === 'in_attesa' ? 'Non pagato' : (r.stato === 'confermato' ? 'Pagato · QR attivo' : 'Pagato · ingresso effettuato'),
+      'Stato': r.stato === 'in_attesa' ? 'Non pagato' : `${eOmaggio(r.prezzo) ? 'Omaggio' : 'Pagato'} · ${r.stato === 'confermato' ? 'QR attivo' : 'ingresso effettuato'}`,
       'Prezzo (€)': r.prezzo != null ? r.prezzo : '',
       'Data richiesta': new Date(r.created_at).toLocaleString('it-IT'),
     }));
@@ -2209,6 +2227,7 @@ Matteo`;
       return;
     }
     const riga = contantiTutti.find(x => x.id === id);
+    if (!confermaOmaggio(prezzo, riga)) return;
     // rilegge le richieste: un altro admin può aver attivato il gemello da quando l'elenco è aperto
     const { data: adesso } = riga ? await sb.from('pagamenti_contanti')
       .select('id, nome, cognome, email, telefono, stato, serata').eq('serata', riga.serata) : {};
