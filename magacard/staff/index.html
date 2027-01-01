@@ -1007,7 +1007,7 @@
     if (error || !esito || (esito === 'card_non_trovata' && saltato)) {
       html = CONTROLLO_FALLITO;
     } else if (esito === 'card_non_trovata') {
-      html = `<div class="esito errore">Codice non riconosciuto (né Marea, né Ultima Onda, né Tardeo, né Battigia, né Contanti, né MagaCard).</div>`;
+      html = `<div class="esito errore">Codice non riconosciuto (né Marea, né Ultima Onda, né Tardeo, né Battigia, né Contanti, né MagaCard). Se è un biglietto di Posto Riservato, si controlla con la sua app.</div>`;
     } else if (esito === 'gia_timbrato_oggi') {
       html = `<div class="esito errore">Timbro già assegnato oggi per questa card.</div>`;
     } else {
