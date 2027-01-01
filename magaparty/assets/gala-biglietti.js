@@ -1,6 +1,5 @@
-/* Maga Gala: biglietto community e richiesta info alloggi.
-   La verifica community si fa sul server (funzione gala_verifica_community):
-   link di Posto Riservato e prezzi delle release non stanno in questa pagina. */
+/* Maga Gala: biglietto della release, saltafila e richiesta info alloggi.
+   Il link di Posto Riservato arriva dal server (funzione gala_richiesta_release): non sta in questa pagina. */
 (function () {
   'use strict';
   /* stessa libreria ufficiale (e stessa chiave pubblica) del modulo dei contanti, che funziona da Halloween:
@@ -60,81 +59,6 @@
     esito.hidden = false;
     esito.focus();
   }
-
-  /* biglietto community */
-  var fc = document.getElementById('form-community');
-  if (fc) {
-    var ec = document.getElementById('c-errore');
-    var bc = document.getElementById('c-invia');
-    var etc = bc.textContent;
-    var m = preparaModulo(fc, ec);
-    fc.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (bc.disabled) return;
-      if (!m.base()) return;
-      if (!m.v('nascita')) return m.sbaglio(m.el.nascita, 'Inserisci la data di nascita.');
-      var anni = eta(m.v('nascita'));
-      if (anni < 18 || anni > 110) return m.sbaglio(m.el.nascita, 'Il Maga Gala è solo per maggiorenni: devi avere 18 anni compiuti il 31 dicembre.');
-      if (!m.el.accetta_termini.checked) return m.sbaglio(m.el.accetta_termini, 'Spunta la casella per continuare.');
-      m.sbaglio(null, '');
-      bc.disabled = true; bc.textContent = 'Verifica…';
-      chiama('rpc/gala_verifica_community', {
-        p_nome: m.v('nome'), p_cognome: m.v('cognome'), p_email: m.v('email'), p_telefono: m.v('telefono'),
-        p_nascita: m.v('nascita'), p_instagram: m.v('instagram'), p_termini: true
-      }).then(function (r) {
-        bc.disabled = false; bc.textContent = etc;
-        r = r || {};
-        if (r.errore === 'troppi') return m.sbaglio(null, 'Troppi tentativi con questo numero: riprova tra un\'ora.');
-        if (r.errore === 'eta') return m.sbaglio(m.el.nascita, 'Il Maga Gala è solo per maggiorenni.');
-        if (r.errore) return m.sbaglio(null, 'Controlla i dati e riprova.');
-        if (typeof r.community !== 'boolean') return m.sbaglio(null, 'Verifica non riuscita: riprova tra poco.');
-        esitoCommunity(r);
-      }, function (e) {
-        bc.disabled = false; bc.textContent = etc;
-        m.sbaglio(null, e && e.lento ? LENTO : 'Verifica non riuscita: riprova tra poco.');
-      });
-    });
-  }
-
-  function esitoCommunity(r) {
-    var titolo = document.getElementById('c-esito-titolo');
-    var testo = document.getElementById('c-esito-testo');
-    var link = document.getElementById('c-esito-link');
-    var spento = document.getElementById('c-esito-spento');
-    var nota = document.getElementById('c-esito-nota');
-    var buono = typeof r.link === 'string' && /^https:\/\//.test(r.link);
-    var prezzo = parseInt(r.prezzo, 10);
-    if (r.community) {
-      titolo.textContent = 'Fai parte della community';
-      /* finché non c'è il link di Posto Riservato i dati restano salvati e ricontattiamo noi */
-      testo.textContent = buono ? 'Il biglietto a 45 € è tuo: lo compri su Posto Riservato.'
-        : 'Il biglietto a 45 € è tuo. Abbiamo salvato i tuoi dati: ti ricontattiamo noi con il link per comprarlo.';
-      link.textContent = 'Compra a 45 € su Posto Riservato';
-      nota.textContent = '';
-    } else {
-      titolo.textContent = buono ? 'Non fai parte della community' : 'Sei in lista d\'attesa per la 1ª release';
-      testo.textContent = buono ? 'Non ti troviamo tra chi è già venuto a una festa Magaparty.'
-        : 'Non ti troviamo tra chi è già venuto a una festa Magaparty, quindi ti abbiamo messo in lista d\'attesa per la 1ª release' + (prezzo ? ' a ' + prezzo + ' €' : '') + ': ti scriviamo appena apre.';
-      link.textContent = prezzo ? 'Clicca qui per il biglietto a ' + prezzo + ' €' : 'Clicca qui per il biglietto';
-      spento.textContent = (prezzo ? 'Biglietto a ' + prezzo + ' €' : 'Biglietto') + ' · link in arrivo';
-      nota.innerHTML = 'Sei già venuto ma non ti troviamo? Riprova con la stessa email e lo stesso numero usati allora, oppure <a href="https://www.instagram.com/_magaparty">scrivici su Instagram</a>.';
-    }
-    link.hidden = !buono;
-    spento.hidden = true;
-    if (buono) link.href = r.link;
-    document.getElementById('c-intro').hidden = true;
-    document.getElementById('c-riprova').hidden = r.community === true;
-    mostra(document.getElementById('form-community'), document.getElementById('c-esito'));
-  }
-
-  var riprova = document.getElementById('c-riprova');
-  if (riprova) riprova.addEventListener('click', function () {
-    document.getElementById('c-esito').hidden = true;
-    document.getElementById('c-intro').hidden = false;
-    var f = document.getElementById('form-community');
-    f.hidden = false;
-    f.elements.email.focus();
-  });
 
   /* richiesta info alloggi */
   var fa = document.getElementById('form-alloggi');
@@ -248,23 +172,6 @@
         mr.sbaglio(null, e && e.lento ? LENTO : 'Invio non riuscito: riprova tra poco.');
       });
     });
-  }
-
-  /* release che esce da sola (data-apertura): fino ad allora si vedono solo quelle esaurite, senza annunci.
-     Vale anche per chi ha la pagina aperta. L'orario lo controlla comunque il server (gala_config, release_dal) */
-  var lista = document.querySelector('.release[data-apertura]');
-  if (lista) {
-    var apertura = Date.parse(lista.getAttribute('data-apertura')), timer = 0;
-    var aggiornaApertura = function () {
-      clearTimeout(timer);
-      var manca = apertura - Date.now(), aperta = manca <= 0;
-      [].forEach.call(document.querySelectorAll('[data-prima-apertura]'), function (x) { x.hidden = aperta; });
-      [].forEach.call(document.querySelectorAll('[data-dopo-apertura]'), function (x) { x.hidden = !aperta; });
-      if (!aperta) timer = setTimeout(aggiornaApertura, Math.min(manca + 200, 60000));
-    };
-    aggiornaApertura();
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) aggiornaApertura(); });
-    window.addEventListener('pageshow', aggiornaApertura);
   }
 
   /* fasce di prezzo: toccandone una si apre solo il suo modulo e la pagina ci arriva */
