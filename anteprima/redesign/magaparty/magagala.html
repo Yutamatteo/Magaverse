@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="gala-finito">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script>/* ANTEPRIMA: blocca le scritture verso Supabase */(function(){var f=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(/supabase\.co/.test(s)&&!/\/rest\/v1\/(rpc\/(gala_verifica_community|richiedi_saltafila|gala_richiesta_alloggi|gala_richiesta_release)|pagamenti_contanti)(\?|$)/.test(s)&&o&&o.method&&o.method!=='GET'){console.warn('Anteprima: invio bloccato',s);return Promise.reject(new Error('Anteprima: invio disattivato'))}return f.apply(this,arguments)}})();</script>
@@ -106,14 +106,8 @@
 
     <section class="gv-conto-fascia" aria-labelledby="mezzanotte-titolo">
         <div class="gv-conto-carta" data-reveal>
-            <h2 id="mezzanotte-titolo" class="gv-conto-label">Alla mezzanotte mancano</h2>
-            <div class="conto" data-conto data-a="2027-01-01T00:00:00+01:00" role="timer" aria-live="off">
-                <div><span data-u="g">--</span><small>giorni</small></div>
-                <div><span data-u="o">--</span><small>ore</small></div>
-                <div><span data-u="m">--</span><small>minuti</small></div>
-                <div><span data-u="s">--</span><small>secondi</small></div>
-            </div>
-            <p class="gv-brindisi">Allo scoccare: fuochi d'artificio e un brindisi offerto da noi per l'anno nuovo.</p>
+            <h2 id="mezzanotte-titolo" class="gv-conto-label">Grazie a chi c’era</h2>
+            <p class="gv-brindisi">Il Maga Gala è finito. Buon anno dal Magaverse.</p>
         </div>
     </section>
 
@@ -224,7 +218,7 @@
         </article>
         <article class="gv-beat" data-level="giardino" data-focus-x="49.0" data-focus-y="35.7" data-pin="pin-controllo">
             <span class="gv-label">02 · Controllo biglietti</span>
-            <p>Qui si mostra il biglietto prima di entrare.</p>
+            <p>Qui si mostrava il biglietto prima di entrare.</p>
         </article>
         <article class="gv-beat" data-level="giardino" data-focus-x="72.0" data-focus-y="60.0" data-pin="pin-giardino">
             <span class="gv-label">03 · Giardino</span>
@@ -303,7 +297,7 @@
                     </svg>
                     <div class="pins">
           <button type="button" class="gv-pin pin--info" id="pin-cancello" style="left:67.5%; top:14.3%" data-kind="info" data-name="Cancello d'ingresso" data-desc="Il cancello del giardino: il primo punto della serata per chi arriva." aria-label="Cancello d'ingresso"></button>
-          <button type="button" class="gv-pin pin--info" id="pin-controllo" style="left:49.0%; top:35.7%" data-kind="info" data-name="Controllo biglietti" data-desc="Qui si mostra il biglietto prima di entrare." aria-label="Controllo biglietti"></button>
+          <button type="button" class="gv-pin pin--info" id="pin-controllo" style="left:49.0%; top:35.7%" data-kind="info" data-name="Controllo biglietti" data-desc="Qui si mostrava il biglietto prima di entrare." aria-label="Controllo biglietti"></button>
           <button type="button" class="gv-pin pin--info" id="pin-giardino" style="left:72.0%; top:60.0%" data-kind="info" data-name="Giardino" data-desc="Il giardino della villa." aria-label="Giardino"></button>
                     </div>
                 </div>
