@@ -148,7 +148,7 @@ grant select on magacard_premi_pubblica to anon;
 -- ============================================================
 create or replace function ruolo_utente()
 returns text as $$
-  select coalesce(auth.jwt() -> 'user_metadata' ->> 'ruolo', '');
+  select coalesce(auth.jwt() -> 'app_metadata' ->> 'ruolo', '');
 $$ language sql stable;
 
 drop policy if exists "staff legge tutto" on magacard_richieste;
@@ -311,11 +311,11 @@ grant execute on function aggiungi_punti(text, int) to authenticated;
 -- Crea prima gli account da Authentication > Users, poi esegui
 -- una di queste righe per ciascuno (sostituendo l'email):
 -- ============================================================
--- update auth.users set raw_user_meta_data = raw_user_meta_data || '{"ruolo":"bar"}'::jsonb
+-- update auth.users set raw_app_meta_data = raw_app_meta_data || '{"ruolo":"bar"}'::jsonb
 --   where email = 'bar@magaverse.it';
--- update auth.users set raw_user_meta_data = raw_user_meta_data || '{"ruolo":"ingresso"}'::jsonb
+-- update auth.users set raw_app_meta_data = raw_app_meta_data || '{"ruolo":"ingresso"}'::jsonb
 --   where email = 'ingresso@magaverse.it';
--- update auth.users set raw_user_meta_data = raw_user_meta_data || '{"ruolo":"admin"}'::jsonb
+-- update auth.users set raw_app_meta_data = raw_app_meta_data || '{"ruolo":"admin"}'::jsonb
 --   where email = 'admin@magaverse.it';
--- update auth.users set raw_user_meta_data = raw_user_meta_data || '{"ruolo":"superadmin"}'::jsonb
+-- update auth.users set raw_app_meta_data = raw_app_meta_data || '{"ruolo":"superadmin"}'::jsonb
 --   where email = 'tuo-account@magaverse.it';

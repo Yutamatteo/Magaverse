@@ -62,7 +62,7 @@ create policy "pubblico crea prenotazione battigia"
 -- ============================================================
 create or replace function ruolo_utente()
 returns text as $$
-  select coalesce(auth.jwt() -> 'user_metadata' ->> 'ruolo', '');
+  select coalesce(auth.jwt() -> 'app_metadata' ->> 'ruolo', '');
 $$ language sql stable;
 
 -- Staff ingresso (ruolo 'ingresso', più admin/superadmin) può leggere

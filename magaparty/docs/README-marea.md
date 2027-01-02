@@ -72,7 +72,7 @@ Se hai già account `ingresso`, `admin` o `superadmin` da MagaCard, non
 devi fare nulla: funzionano automaticamente anche per Marea. Se non ne hai
 ancora uno, crealo da *Authentication > Users* e assegna il ruolo:
 ```sql
-update auth.users set raw_user_meta_data = raw_user_meta_data || '{"ruolo":"ingresso"}'::jsonb
+update auth.users set raw_app_meta_data = raw_app_meta_data || '{"ruolo":"ingresso"}'::jsonb
   where email = 'ingresso@magaverse.it';
 ```
 

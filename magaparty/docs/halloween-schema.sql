@@ -75,7 +75,7 @@ create policy "pubblico crea richiesta halloween"
 -- ============================================================
 create or replace function ruolo_utente()
 returns text as $$
-  select coalesce(auth.jwt() -> 'user_metadata' ->> 'ruolo', '');
+  select coalesce(auth.jwt() -> 'app_metadata' ->> 'ruolo', '');
 $$ language sql stable;
 
 -- Staff (ruolo 'ingresso', 'admin' o 'superadmin') può leggere e

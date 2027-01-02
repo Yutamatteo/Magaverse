@@ -68,7 +68,7 @@ create policy "pubblico crea prenotazione marea"
 -- ============================================================
 create or replace function ruolo_utente()
 returns text as $$
-  select coalesce(auth.jwt() -> 'user_metadata' ->> 'ruolo', '');
+  select coalesce(auth.jwt() -> 'app_metadata' ->> 'ruolo', '');
 $$ language sql stable;
 
 -- Staff ingresso (ruolo 'ingresso', più admin/superadmin) può leggere
@@ -159,7 +159,7 @@ grant execute on function conteggio_marea(date) to anon, authenticated;
 -- Se non hai ancora nessun account con ruolo 'ingresso', crealo da
 -- Authentication > Users e poi:
 -- ============================================================
--- update auth.users set raw_user_meta_data = raw_user_meta_data || '{"ruolo":"ingresso"}'::jsonb
+-- update auth.users set raw_app_meta_data = raw_app_meta_data || '{"ruolo":"ingresso"}'::jsonb
 --   where email = 'ingresso@magaverse.it';
 
 -- ============================================================
