@@ -47,7 +47,7 @@ git commit -qm "$MSG
 
 Solo /anteprima/redesign: nessuna pagina pubblica modificata.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 "
 ALTRI=$(git diff --name-only HEAD~1 | grep -v "^anteprima/redesign/" | wc -l)
 [ "$ALTRI" = "0" ] || { echo "ATTENZIONE: tocca altri file, annullo"; git reset -q --hard HEAD~1; exit 1; }
