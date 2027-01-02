@@ -541,7 +541,7 @@
       return;
     }
 
-    ruolo = data.user.user_metadata?.ruolo;
+    ruolo = data.user.app_metadata?.ruolo; // app_metadata: chi ha un account non può cambiarselo
     const ruoliValidi = ['bar', 'ingresso', 'admin', 'superadmin'];
     if (!ruoliValidi.includes(ruolo)) {
       loginMsg.textContent = "Questo account non ha un ruolo assegnato. Contatta l'amministratore.";
