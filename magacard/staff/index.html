@@ -342,7 +342,7 @@
          modulo sulla pagina del Gala. A ogni richiesta parte un'email col QR non attivo; admin e
          superadmin lo attivano qui quando ricevono il pagamento. Al bar lo scanner lo riconosce. -->
     <div id="vista-saltafila" class="hidden">
-      <p class="vista-intro">Chi ha chiesto il saltafila (20 € in prevendita). Quando ricevi il pagamento premi <b>Pagato: attiva QR</b>: al bar lo scanner lo riconosce.</p>
+      <p class="vista-intro">Chi ha chiesto il saltafila (<span id="intro-prezzo-saltafila">20</span> € in prevendita). Quando ricevi il pagamento premi <b>Pagato: attiva QR</b>: al bar lo scanner lo riconosce.</p>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <input class="mc-search" type="text" id="search-saltafila" placeholder="Cerca per nome, telefono o etichetta..." style="flex:1; margin-bottom:0;">
         <select class="mc-select-evento mc-filtro-piccolo" id="filtro-stato-saltafila" style="margin-bottom:0;" aria-label="Stato">
@@ -463,6 +463,19 @@
   const SUPABASE_ANON_KEY = "sb_publishable_1FjHMhqLPVCC50fguLVmyw_XNfbv_9Q";
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+  // La serata in corso, in un punto solo. Per la prossima festa si cambiano questi valori e il nome del
+  // gruppo di schede. "id" è il valore della colonna "serata" in pagamenti_contanti e saltafila: dev'essere
+  // lo stesso che scrivono i moduli pubblici (es. gala-contanti.html).
+  const SERATA = {
+    id: 'maga-gala-2026',
+    nome: 'Maga Gala',
+    fine: Date.parse('2027-01-01T05:00:00+01:00'),
+    prezzoSaltafila: 20,
+  };
+  const serataFinita = () => Date.now() >= SERATA.fine;
+  document.getElementById('intro-prezzo-saltafila').textContent = SERATA.prezzoSaltafila;
+  document.getElementById('filtro-serata-contanti').value = SERATA.id;
+
   const MAREA_OPZIONE_LABEL = { promo: '🔥 Promo (Lettino + Drink)', lettino: '☀️ Solo Lettino', base: '🎟️ Ingresso Base' };
 
   let ruolo = null;          // ruolo reale dell'account: bar | ingresso | admin | superadmin
@@ -515,6 +528,10 @@
   let registroNomiMap = {};
 
   // ============================== LOGIN ==============================
+  // Invio (o "Vai" sulla tastiera del telefono) vale come il pulsante Entra
+  ['staff-email', 'staff-pass'].forEach(id => document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('btn-login').click();
+  }));
   document.getElementById('btn-login').addEventListener('click', async () => {
     const email = document.getElementById('staff-email').value.trim();
     const password = document.getElementById('staff-pass').value;
@@ -572,8 +589,8 @@
     const metti = (id, n) => { const el = document.getElementById(id); if (!el) return; el.hidden = !n; el.textContent = n ? String(n) : ''; };
     try {
       const [c, s, g] = await Promise.all([
-        sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').eq('stato', 'in_attesa'),
-        sb.from('saltafila').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').eq('stato', 'in_attesa'),
+        sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', SERATA.id).eq('stato', 'in_attesa'),
+        sb.from('saltafila').select('id', { count: 'exact', head: true }).eq('serata', SERATA.id).eq('stato', 'in_attesa'),
         sb.from('gala_richieste').select('id', { count: 'exact', head: true }),
       ]);
       metti('conta-contanti', c.count); metti('conta-saltafila', s.count); metti('conta-galarichieste', g.count);
@@ -590,24 +607,24 @@
     const testo = document.getElementById('ingressi-testo'), nota = document.getElementById('ingressi-nota');
     try {
       const [entrati, pagati] = await Promise.all([
-        sb.from('pagamenti_contanti').select('used_at', { count: 'exact' }).eq('serata', 'maga-gala-2026').eq('stato', 'usato').order('used_at', { ascending: false }).limit(1),
-        sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', 'maga-gala-2026').in('stato', ['confermato', 'usato']),
+        sb.from('pagamenti_contanti').select('used_at', { count: 'exact' }).eq('serata', SERATA.id).eq('stato', 'usato').order('used_at', { ascending: false }).limit(1),
+        sb.from('pagamenti_contanti').select('id', { count: 'exact', head: true }).eq('serata', SERATA.id).in('stato', ['confermato', 'usato']),
       ]);
       if (entrati.error || pagati.error) throw entrati.error || pagati.error;
       const ultimo = entrati.data?.[0]?.used_at;
       const ora = ultimo ? new Date(ultimo).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }) : '';
-      testo.innerHTML = `<b>${Number(entrati.count)}</b> entrat${entrati.count === 1 ? 'o' : 'i'} su ${Number(pagati.count)} pagati in contanti`;
+      testo.innerHTML = `${serataFinita() ? esc(SERATA.nome) + ', serata finita: ' : ''}<b>${Number(entrati.count)}</b> entrat${entrati.count === 1 ? 'o' : 'i'} su ${Number(pagati.count)} pagati in contanti`;
       nota.textContent = (ora ? `Ultimo ingresso alle ${ora}. ` : '') + 'Senza Posto Riservato.';
     } catch (e) {
       nota.textContent = 'Conteggio non aggiornato: controlla la connessione.';
     }
   }
-  // più telefoni all'ingresso: il numero si aggiorna da solo mentre lo scanner è aperto
+  // più telefoni all'ingresso: il numero si aggiorna da solo mentre lo scanner è aperto, fino a fine serata
   setInterval(() => {
-    if (!document.hidden && !panel.classList.contains('hidden') && !vistaScanner.classList.contains('hidden')) aggiornaIngressi();
+    if (!serataFinita() && !document.hidden && !panel.classList.contains('hidden') && !vistaScanner.classList.contains('hidden')) aggiornaIngressi();
   }, 30000);
   document.getElementById('btn-ingressi-lista').addEventListener('click', () => {
-    document.getElementById('filtro-serata-contanti').value = 'maga-gala-2026';
+    document.getElementById('filtro-serata-contanti').value = SERATA.id;
     document.getElementById('filtro-stato-contanti').value = 'entrato';
     document.getElementById('search-contanti').value = '';
     document.getElementById('tab-contanti').click();
@@ -1652,8 +1669,9 @@ Lì trovi anche la planimetria della villa, piano per piano.
     if (!t.startsWith('+')) t = '+39' + t.replace(/^0+/, '');
     return t.replace(/^\+/, '');
   }
+  // senza messaggio si apre la chat vuota
   function linkWhatsapp(telefono, messaggio) {
-    return `https://wa.me/${normalizzaTelefono(telefono)}?text=${encodeURIComponent(messaggio)}`;
+    return `https://wa.me/${normalizzaTelefono(telefono)}${messaggio ? '?text=' + encodeURIComponent(messaggio) : ''}`;
   }
   function linkInstagram(handle) {
     const h = (handle || '').trim().replace(/^@/, '');
@@ -1839,32 +1857,8 @@ Lì trovi anche la planimetria della villa, piano per piano.
   }
   window.salvaEtichetta = salvaEtichetta;
 
-  // Messaggio WhatsApp per chi ha lasciato i dati per il biglietto (4ª release a 70 €)
-  const LINK_GALA_RELEASE = 'https://www.postoriservato.it/biglietti/maga-gala-capodanno-da-sogno-31-dicembre-2026-magazzeno-pontecagnano-pontecagnano-35489.html';
   function inListaAttesaGala(r) {
     return r.tipo === 'release' || (r.tipo === 'community' && r.community === false);
-  }
-  const APERTURA_RELEASE_4 = Date.parse('2026-12-31T00:00:00+01:00');
-  function messaggioReleaseGala(r) {
-    const aperta = Date.now() >= APERTURA_RELEASE_4;
-    const primo = String(r.nome || '').trim().split(/\s+/)[0] || '';
-    const nome = primo ? primo.charAt(0).toUpperCase() + primo.slice(1).toLowerCase() : '';
-    return `Ciao${nome ? ' ' + nome : ''}, sono Matteo di Magaparty 👋
-
-Avevi lasciato i tuoi dati per il biglietto del *Maga Gala*: ti scrivo per dirti che le prime tre release sono sold out, ma ${aperta ? 'è aperta' : 'sta per uscire'} la 4ª!
-${aperta ? `
-Il biglietto della 4ª release costa *70 €* e lo prendi qui, su Posto Riservato:
-👉 ${LINK_GALA_RELEASE}
-` : ''}
-📍 Giovedì 31.12, dalle 23, in Via Maiori 1 a Magazzeno
-🍸 Open bar fino alle 5, fuochi d'artificio e brindisi a mezzanotte
-
-I posti della 4ª release sono limitati.
-
-Tutte le info: https://www.magaverse.it/magaparty/magagala.html
-
-Per qualsiasi dubbio scrivimi pure qui. Ci vediamo a Capodanno ✨
-Matteo`;
   }
   function tipoGala(r) {
     if (r.tipo === 'community') return r.community ? 'Community (45 €)' : 'Non community · lista d\'attesa';
@@ -1902,8 +1896,6 @@ Matteo`;
     else if (l === 'da_leggere') items = items.filter(r => r.stato !== 'letto');
     return items;
   }
-  // quando esce la 4ª release il messaggio WhatsApp cambia: chi ha il pannello aperto lo riceve aggiornato
-  if (Date.now() < APERTURA_RELEASE_4) setTimeout(() => { if (galaRichiesteTutte.length) disegnaGalaRichieste(); }, APERTURA_RELEASE_4 - Date.now() + 500);
   function disegnaGalaRichieste() {
     const items = filtraGalaRichieste();
     const lista = document.getElementById('lista-galarichieste');
@@ -1925,7 +1917,7 @@ Matteo`;
           ${htmlEtichetta('gala', r)}
         </div>
         <div class="azioni">
-          ${r.telefono && inListaAttesaGala(r) ? `<a class="btn-confirm btn-wa${letta ? ' gia-letto' : ''}" href="${esc(linkWhatsapp(r.telefono, messaggioReleaseGala(r)))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a ${esc(r.nome)} ${esc(r.cognome)}">WhatsApp</a>` : ''}
+          ${r.telefono && inListaAttesaGala(r) ? `<a class="btn-confirm btn-wa${letta ? ' gia-letto' : ''}" href="${esc(linkWhatsapp(r.telefono))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp a ${esc(r.nome)} ${esc(r.cognome)}">WhatsApp</a>` : ''}
           ${puoSegnare ? `<label class="spunta-letto"><input type="checkbox" ${letta ? 'checked' : ''} onchange="segnaLettoGala(${jsArg(r.id)}, this)"> Letto</label>` : ''}
         </div>
       </div>
@@ -1968,8 +1960,6 @@ Matteo`;
   // ============================== SALTAFILA (ingresso/admin/superadmin) ==============================
   // Richieste del saltafila del Maga Gala. Tutto lo staff con la scheda vede l'elenco; solo
   // admin/superadmin attivano il QR quando ricevono il pagamento (anche lato RLS).
-  const PREZZO_SALTAFILA = 20;
-
   // Prezzo scritto a mano in Saltafila e Contanti: 0 vale (omaggio), casella vuota o testo no (null)
   function leggiPrezzo(valore) {
     const testo = String(valore || '').replace(/[€\s]/g, '').replace(',', '.');
@@ -1988,7 +1978,7 @@ Matteo`;
     const { data, error } = await sb
       .from('saltafila')
       .select('id, nome, cognome, email, telefono, data_nascita, instagram, prezzo, stato, usi, etichetta, created_at')
-      .eq('serata', 'maga-gala-2026')
+      .eq('serata', SERATA.id)
       .order('created_at', { ascending: false });
     if (error) {
       lista.innerHTML = `<div class="mc-empty">Errore nel caricamento: ${esc(error.message)}</div>`;
@@ -2024,7 +2014,7 @@ Matteo`;
         </div>
         ${puoModificare && r.stato === 'in_attesa' ? `
         <div class="contanti-azioni">
-          <input type="text" inputmode="decimal" aria-label="Prezzo pagato" id="prezzo-saltafila-${esc(r.id)}" value="${PREZZO_SALTAFILA}">
+          <input type="text" inputmode="decimal" aria-label="Prezzo pagato" id="prezzo-saltafila-${esc(r.id)}" value="${SERATA.prezzoSaltafila}">
           <button class="btn-confirm" onclick="attivaSaltafila(${jsArg(r.id)})">Pagato: attiva QR</button>
         </div>` : ''}
       </div>
