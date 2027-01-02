@@ -124,7 +124,7 @@
   "voce": "Halloween",
   "tipo": "halloween",
   "tinta": "#FF9A3C",
-  "quando": "Appena passato · sabato 31 ottobre",
+  "quando": "Sabato 31 ottobre",
   "titolo": "Halloween <em>in Villa.</em>",
   "frase": "L'Atto 3 della stagione: dal beach club alla villa. Grazie a chi c'era, a chi si è travestito e a chi ha votato.",
   "extra": "\n                        <dl class=\"cap-numeri\"><div><dt>costumi in gara</dt><dd data-conta>14</dd></div><div><dt>voti del pubblico</dt><dd data-conta>460</dd></div><div><dt>categorie</dt><dd data-conta>3</dd></div></dl>",
@@ -145,19 +145,15 @@
   "voce": "Maga Gala",
   "tipo": "gala",
   "tinta": "#E9C77B",
-  "quando": "Giovedì 31.12 · dalle 23",
+  "quando": "",
   "titolo": "Maga Gala · Capodanno da sogno",
-  "frase": "Un brindisi a mezzanotte, i fuochi sopra la testa e l'open bar fino alle 5.",
+  "frase": "",
   "link": [
    [
-    "Biglietti e dettagli",
+    "Il Maga Gala",
     "/magaparty/magagala.html"
-   ],
-   [
-    "Avvisami su Instagram",
-    "https://www.instagram.com/_magaparty"
    ]
   ],
-  "extra": "\n                        <p class=\"gala-conto\" data-conto=\"2027-01-01T00:00:00+01:00\" aria-live=\"off\"><b data-u=\"g\">--</b> giorni <b data-u=\"h\">--</b> ore <b data-u=\"m\">--</b> minuti a mezzanotte</p>"
+  "extra": "\n                        <p class=\"gala-conto\">Grazie a chi c’era</p>"
  }
 ]
