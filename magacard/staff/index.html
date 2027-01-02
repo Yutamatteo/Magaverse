@@ -356,7 +356,7 @@
     </div>
 
     <!-- VISTA RICHIESTE GALA (ingresso/admin/superadmin): chi ha chiesto il biglietto community o della
-         1ª release dalla pagina del Maga Gala (da ricontattare finché non c'è il link di Posto Riservato)
+         1ª release dalla pagina del Maga Gala (Gala finito: elenco per eventuali contatti)
          e chi ha chiesto informazioni sugli alloggi. Solo lettura ed esportazione in Excel. -->
     <div id="vista-galarichieste" class="hidden">
       <p class="vista-intro">Chi ha chiesto il biglietto dalla pagina del Gala: community (con il link di Posto Riservato), richieste delle release (1ª a 50 €, 2ª a 55 €, 3ª a 60 €, 4ª a 70 €) e informazioni sugli alloggi. Da qui esporti l'elenco per ricontattarli.</p>
@@ -528,7 +528,7 @@
   let registroNomiMap = {};
 
   // ============================== LOGIN ==============================
-  // Invio (o "Vai" sulla tastiera del telefono) vale come il pulsante Entra
+  // Invio (o "Vai" sulla tastiera del telefono) vale come il pulsante Accedi
   ['staff-email', 'staff-pass'].forEach(id => document.getElementById(id).addEventListener('keydown', e => {
     if (e.key === 'Enter') document.getElementById('btn-login').click();
   }));
@@ -1520,81 +1520,6 @@
     'villa-belvedere': 'Villa Belvedere', 'lido-azzurro': 'Lido Azzurro',
   };
 
-  // Messaggio ufficiale fornito da Matteo, convertito per WhatsApp:
-  // "**bold**" -> "*bold*", "* " (elenco) -> "• ".
-  // Testo per chi prende il biglietto Community; per le altre fasce di
-  // prezzo (prima/seconda/terza) il messaggio è identico, cambia solo la
-  // riga su cui compare "← fascia attuale" (vedi costruisciMessaggioHalloween).
-  const MESSAGGIO_HALLOWEEN_TEMPLATE = `Ciao [nome] 🎃 Hai bussato alla porta giusta!
-
-*American Halloween Atto 3* è sabato 31 ottobre: house party in villa a Magazzeno (Pontecagnano), proprio come nei film americani. 🇺🇸
-
-🍸 *Open bar fino alle 06:00*, incluso nel biglietto
-🎶 *Due stage con musica diversa:* Maledictio al piano terra, Damnatio al primo piano
-🏓 In giardino beer pong e stage food, dentro calcetto e terrazzini per staccare
-🎭 *Contest costumi con premio:* sfoggia il tuo outfit più spaventoso!
-🩺 Infermeria attiva tutta la notte
-
-🎟️ *BIGLIETTI (a fasce, posti limitati)*
-
-• Community: 40€ ← fascia attuale
-• Prima release: 45€
-• Seconda release: 50€
-• Terza e ultima: 55€
-
-⚡ Se acquisti ora, risparmi fino a 15€ rispetto all'ultima fascia!
-
-⚠️ *Attenzione:* il prezzo Community è riservato a chi risulta effettivamente parte della Community. Se non risulti tra i membri, verrai inserito/a in waiting list per la fascia da 45€ e ricontattato/a su WhatsApp.
-
-Venite in gruppo? Gira questo messaggio agli altri: acquistando nella stessa fascia, pagherete tutti lo stesso prezzo!
-
-🚐 *NAVETTA + INGRESSO: 60€*
-Partenza alle 00:00 da Salerno, con fermate a Pontecagnano e Magazzeno. Ritorno alle 05:00 sullo stesso percorso. Orari fissi, non perderla!
-
-🛏️ *DORMI VICINO ALLA VILLA*
-Ingresso e open bar inclusi. Prezzi a persona:
-
-• 🏡 Appartamenti VIP dentro la villa: 90€ (min. 4 persone)
-• 🌊 Lido Azzurro, doppie con bagno in comune: 70€, min. 2 persone
-• 🏨 Villa Belvedere, hotel con bagno privato: 80€, min. 2 persone
-
-⚡ *SALTAFILA: 15€*
-Niente coda al bar: linea dedicata per ordinare da bere e tornare subito in pista. Posti limitati!
-
-🔞 Evento riservato ai maggiorenni. Porta con te un documento valido.
-
-👉 *Acquista il tuo biglietto qui:*
-https://www.postoriservato.it/biglietti/american-halloween-zombie-apocalypse-31-ottobre-2026-magazzeno-pontecagnano-pontecagnano-34106.html
-
-Lì trovi anche la planimetria della villa, piano per piano.
-
-👀 *P.S.* Lunedì qualcuno busserà alla villa... Tieni d'occhio il profilo!`;
-
-  // Nel template l'indicatore "← fascia attuale" è scritto sulla riga
-  // Community. Se la richiesta è per un'altra fascia (prima/seconda/terza
-  // release), lo spostiamo sulla riga corrispondente, così chi ha scelto
-  // una fascia diversa vede la freccia sul prezzo che ha davvero selezionato.
-  // Per i "tipo" che non sono una fascia di prezzo (saltafila, navetta,
-  // appartamenti-vip, villa-belvedere, lido-azzurro) la freccia resta sulla
-  // riga Community, come nel messaggio originale.
-  const FASCIA_ARROW = ' ← fascia attuale';
-  const FASCIA_RIGHE = {
-    community: '• Community: 40€',
-    prima: '• Prima release: 45€',
-    seconda: '• Seconda release: 50€',
-    terza: '• Terza e ultima: 55€',
-  };
-
-  function costruisciMessaggioHalloween(r) {
-    let msg = MESSAGGIO_HALLOWEEN_TEMPLATE.replace(/\[nome\]/g, r.nome || '');
-    const rigaSelezionata = FASCIA_RIGHE[r.tipo];
-    if (rigaSelezionata && rigaSelezionata !== FASCIA_RIGHE.community) {
-      msg = msg.replace(`${FASCIA_RIGHE.community}${FASCIA_ARROW}`, FASCIA_RIGHE.community);
-      msg = msg.replace(rigaSelezionata, `${rigaSelezionata}${FASCIA_ARROW}`);
-    }
-    return msg;
-  }
-
   // Config per evento: oggi solo Halloween ha una tabella di "richieste" in
   // attesa di un contatto staff (le prenotazioni di Tardeo/Marea/Battigia/
   // Ultima Onda sono invece già confermate al momento dell'invio del form,
@@ -1626,7 +1551,9 @@ Lì trovi anche la planimetria della villa, piano per piano.
         ];
         return parti.filter(Boolean).join(' · ');
       },
-      messaggio: costruisciMessaggioHalloween,
+      // Festa passata: WhatsApp apre la chat vuota. Per una serata nuova qui va la funzione che scrive il
+      // messaggio; quello di Halloween 2026 è nella storia di git (commit 80756b0).
+      messaggio: null,
       // Chiave per riconoscere la stessa persona su più richieste: nome +
       // cognome + telefono normalizzato + email, senza distinguere
       // maiuscole/minuscole o spazi. Le richieste che condividono questa
@@ -1798,7 +1725,7 @@ Lì trovi anche la planimetria della villa, piano per piano.
     let url;
     if (canale === 'whatsapp') {
       if (!r.telefono) return;
-      url = linkWhatsapp(r.telefono, cfg.messaggio(r));
+      url = linkWhatsapp(r.telefono, cfg.messaggio && cfg.messaggio(r));
     } else {
       if (!r.instagram) return;
       url = linkInstagram(r.instagram);
